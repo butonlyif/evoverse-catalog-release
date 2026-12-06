@@ -1,0 +1,42 @@
+/dts-v1/;
+#include "rk3588.dtsi"
+
+/*
+ * Initial board device-tree skeleton for wec-23588 revision v10.
+ * Derived only from confirmed schematic facts. Unknown compatible strings,
+ * clocks, resets, regulators, PHY settings, calibration, and driver
+ * properties remain unresolved and disabled where necessary; DDR training
+ * data, firmware, and vendor magic values are never derived here.
+ */
+
+/ {
+	model = "WEC-23588 (RK3588) (v10)";
+	/* compatible UNRESOLVED: the board-level compatible string must come
+	 * from the board vendor's BSP; a guessed string must not be used. */
+	/* compatible = "<vendor>,wec-23588", "rockchip,rk3588"; */
+
+	chosen {
+		/* debug UART: UART2 — bind to the BSP serial alias before use */
+	};
+
+	/* DDR topology (schematic fact, not training data): 2x LPDDR4/4x 32-bit packages; DDR channel CH0 = package dies A+B, CH1 = package dies C+D (page 7 net families DDR_CH0_*_A/DDR_CH0_*_B and DDR_CH1_*_C/DDR_CH1_*_D; page 1 block diagram shows two 'LPDDR4x 32bit' boxes wired to DDR_CH0_A+DDR_CH0_B and DDR_CH1_C+DDR_CH1_D); total bus 64-bit. DRAM part identity is not printed on the drawing (unverified - BOM input required). */
+	/* selected boot storage: eMMC */
+};
+
+/* gmac0-ethernet: endpoint confirmed by schematic; board properties unresolved. */
+&gmac0 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};
+
+/* gmac1-ethernet: endpoint confirmed by schematic; board properties unresolved. */
+&gmac1 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};
+
+/* uart2-debug_uart: endpoint confirmed by schematic; board properties unresolved. */
+&uart2 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};

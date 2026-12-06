@@ -1,0 +1,31 @@
+artifacts:
+  generated_docs: docs/generated
+  hardware: hardware.yaml
+  sources: sources.yaml
+composition:
+  mode: standalone
+development_targets:
+- adapter: rk3588
+  artifacts:
+    pinout: pinout/rk3588.csv
+    platform: platforms/rk3588/platform.yaml
+  device:
+    manufacturer: Rockchip
+    part: RK3588
+  environment_requirement:
+    profile_ref: platforms/rk3588/profile.template.json
+    state: REQUIRED
+  id: rk3588
+  source_refs:
+  - rk3588-authority
+  - rk3588-datasheet
+  - schematic-p13
+  type: soc
+  validation_state: CONFIRMED
+display_name: WEC-23588 (RK3588)
+id: wec-23588
+kind: standalone
+material_version: 1.0.0
+revision: v10
+schema_version: '1.0'
+status: draft
