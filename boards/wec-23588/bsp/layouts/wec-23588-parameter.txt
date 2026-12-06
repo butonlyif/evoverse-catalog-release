@@ -1,0 +1,11 @@
+FIRMWARE_VER: 1.0
+MACHINE_MODEL: WEC-23588
+MACHINE_ID: DEFAULT
+MANUFACTURER: EvoVerse
+MAGIC: 0x5041524B
+ATADATE: 2026-12-06 11:43:56
+# Units: 512-byte sectors (idbloader is written at sector 0x40 before the
+# partition table; first usable sector is 0x4000). boot is sized from the
+# measured ws-e2 vendor-kernel boot image (~42 MiB from the same
+# kernel/u-boot pins): 64 MiB keeps >16 MiB release margin.
+CMDLINE:mtdparts=rk29xxnand:0x00002000@0x00004000(uboot),0x00002000@0x00006000(misc),0x00020000@0x00008000(boot),-@0x00028000(rootfs:grow)

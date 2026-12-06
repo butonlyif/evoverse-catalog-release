@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1",
+  "boardId": "wec-23588",
+  "carrierId": "wec-23588",
+  "assembledOn": "2026-12-06",
+  "status": "CATALOG_DELIVERED",
+  "rootCommit": "7f42e53799e9580ba7f0b0944dea87158b689a50",
+  "bspVersion": "7f42e537",
+  "materialId": "rockchip-bsp-baseline",
+  "release": {
+    "delivery": "github-release-attachment",
+    "repository": "https://github.com/butonlyif/evoverse-catalog-release",
+    "tag": "bsp-wec-23588-7f42e537",
+    "urlPattern": "https://github.com/butonlyif/evoverse-catalog-release/releases/download/bsp-wec-23588-7f42e537/{file}",
+    "note": "Bundle bytes are GitHub Release assets (outside the git tree, not carried by catalog sync); this manifest is the in-repo identity - fetch each file by urlPattern and verify sha256 against bundleFiles."
+  },
+  "bundleFiles": [
+    {
+      "file": "superproject.bundle",
+      "bytes": 18735,
+      "sha256": "3c1f7c8e2b62d932641e136f8f23a09dee6b6e4fb00367fadc8d559ed5694679"
+    },
+    {
+      "file": "kernel.bundle",
+      "bytes": 286940015,
+      "sha256": "09607a57dc30371ffca16a0a823fd327226edaba6138808fb1e5f4252fec0028"
+    },
+    {
+      "file": "u-boot.bundle",
+      "bytes": 22276990,
+      "sha256": "be63643d743b0417bd07a47b4eea6dd73f0b778f8619244c6f6ad1a5d6f07d01"
+    },
+    {
+      "file": "buildroot.bundle",
+      "bytes": 9453748,
+      "sha256": "f32f08a31101efa5db3ae696167797219e880aef7dd19a89454811961bc511eb"
+    },
+    {
+      "file": "rkbin.bundle",
+      "bytes": 28469362,
+      "sha256": "1270178bc17a7a899778c7f11fbb0ad4d8a8d51dc4cd7cc141737cd8513407a9"
+    }
+  ],
+  "origin": "public-source assembly (authoritative public repositories, observed commits); superproject root + 4 submodules + board-wec-23588/ (BR2 external) + layouts/",
+  "components": {
+    "kernel": {
+      "url": "https://github.com/rockchip-linux/kernel",
+      "branch": "develop-6.1",
+      "commit": "77168c8d5ab82399f65a80e9f807b50ba37cf483"
+    },
+    "u-boot": {
+      "url": "https://github.com/rockchip-linux/u-boot",
+      "branch": "next-dev",
+      "commit": "1c535d65b8509f388d09e49fb6961f49fda35a1d"
+    },
+    "buildroot": {
+      "url": "https://github.com/buildroot/buildroot",
+      "tag": "2026.08.1",
+      "commit": "7fdeadb3b9f12f78e5fccca914d7fef47090ab9a"
+    },
+    "rkbin": {
+      "url": "https://github.com/rockchip-linux/rkbin",
+      "branch": "master",
+      "commit": "3e288fe814e059dd06833495f845cab04ac20a5c"
+    }
+  },
+  "buildMutablePaths": [
+    "kernel",
+    "u-boot",
+    "buildroot"
+  ],
+  "bspSelection": {
+    "repositoryUri": "catalog://wec-23588/rk3588-bsp",
+    "commit": "7f42e53799e9580ba7f0b0944dea87158b689a50",
+    "family": "rockchip-linux",
+    "licenses": [
+      {
+        "id": "linux-copying",
+        "redistribution": "allowed",
+        "source": "kernel/COPYING (GPL-2.0)"
+      },
+      {
+        "id": "u-boot-licenses",
+        "redistribution": "allowed",
+        "source": "u-boot/Licenses/README (GPL-2.0)"
+      },
+      {
+        "id": "buildroot-copying",
+        "redistribution": "allowed",
+        "source": "buildroot/COPYING (GPL-2.0+)"
+      },
+      {
+        "id": "rockchip-rkbin",
+        "redistribution": "allowed",
+        "source": "loaders/LICENSE (Rockchip license: use, copy, distribute granted; no decompiling; keep notices; AS IS)"
+      }
+    ],
+    "loader": {
+      "path": "loaders/rk3588_spl_v1.14.bin",
+      "sha256": "b811b90b6847dc251838e82036c328f00eaacefe94659432265a0ccb0fc8f4e5"
+    },
+    "partitionLayout": {
+      "path": "layouts/wec-23588-parameter.txt",
+      "sha256": "a4b7b520d6dbec30710536f13567d6c8fe059404ffb0fc03a0656d72a3428897"
+    },
+    "environment": {
+      "containerDigest": "sha256:696a10d13310476255b38fbbc5b1e37473750b07d5c779212be9e00b572dd759",
+      "toolchainTriple": "aarch64-buildroot-linux-gnu",
+      "toolchainSha256": "2a9b29fdd0d640a0ce59915339c96e229ac585e765be71ebf72c79c0a3600410",
+      "imageCapabilities": ["make", "gcc", "bison", "flex", "dtc", "pkg-config", "python3"]
+    }
+  },
+  "materialization": {
+    "superproject": "git clone superproject.bundle",
+    "components": "git clone <component>.bundle into the submodule path (gitlinks pin the SHAs above)",
+    "adapterCandidateRoots": [
+      "<EVOVERSE_HOME>/bsp/wec-23588/7f42e537",
+      "<standalone-board>/bsp/tree"
+    ],
+    "notes": "The pinned build container ships host tools only; the aarch64 cross toolchain is produced by the buildroot build itself (GCC 15.3.0, glibc 2.44 sysroot). toolchainSha256 attests out/host/bin/aarch64-linux-gcc (the CROSS_COMPILE entry wrapper) from the fw-20261206-wec23588-c1 build tree."
+  },
+  "notes": [
+    "Standalone board form: boards/wec-23588/ carries the platform material directly (carrierId == moduleId == boardId); there is no carriers/ layer.",
+    "rockchip-linux/buildroot does not exist (GitHub API 404, observed 2026-11-11 for ws-e2); buildroot is official upstream tag 2026.08.1.",
+    "Build receipt fw-20261206-wec23588-c1: update.img sha256 f7517e76..., bootQualified=false - compile/build gates only, no on-board boot validation (UNQUALIFIED_NO_BOOT).",
+    "The BSP source lock (evoverse-rockchip-platform bsp/wec-23588/bsp-source-lock.json) records the same superproject/component/binary identities; this manifest is the catalog-side qualification input."
+  ]
+}

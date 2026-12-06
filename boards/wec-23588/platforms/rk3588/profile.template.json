@@ -1,0 +1,18 @@
+{
+  "boardId": "wec-23588",
+  "boardRevision": "v10",
+  "bspBinding": "required",
+  "device": "RK3588",
+  "expectedDtb": "wec-23588.dtb",
+  "readiness": "PROFILE_READY",
+  "schemaVersion": "1.0",
+  "targetId": "rk3588",
+  "unresolvedFields": [
+    "sourceRoot",
+    "bspCommit",
+    "buildEnvironment",
+    "loader",
+    "partitionLayout",
+    "artifacts"
+  ]
+}

@@ -1,0 +1,256 @@
+schema_version: '1.0'
+sources:
+- id: es8311-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: ft232rl-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: ip4294cz10-tbr-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: klm4g1fete-b041-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- document_number: rockchip-rk3588-pinout-v1.1
+  id: rk3588-authority
+  location: RK3588_PinOut_V1.1_20220922.xlsx
+  observed_at: '2026-12-06'
+  owner: Rockchip
+  section: 04.Ball Map,05.PinOut List,06.PinOut Information
+  state: CONFIRMED
+  type: manufacturer_document
+  version: V1.1 (2022-09-22)
+- id: rk3588-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk806-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk860-2-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk860-3-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- branch: develop-6.1
+  commit: 77168c8d5ab82399f65a80e9f807b50ba37cf483
+  id: rockchip-linux-kernel-6.1
+  location: https://github.com/rockchip-linux/kernel
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Rockchip vendor kernel 6.1 (official first-party repo). Commit observed 2026-12-06 via git rev-parse in the SDK-installed BSP baseline (evoverse-sdk bsp/ws-e2 receipt b8f5dda5); HEAD matches the install manifest.
+  state: CONFIRMED
+  type: git_repository
+- id: rockchip-linux-sdk-org
+  location: https://github.com/rockchip-linux
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Official Rockchip Linux BSP organization (kernel BSP source, u-boot, rkbin firmware/tools) - the selected build-environment source identity; installation stays Adapter-owned and has not been performed.
+  state: CONFIRMED
+  type: web_page
+  version: master
+- branch: next-dev
+  commit: 1c535d65b8509f388d09e49fb6961f49fda35a1d
+  id: rockchip-linux-uboot
+  location: https://github.com/rockchip-linux/u-boot
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Rockchip vendor u-boot (official first-party repo; default branch is a development branch). Commit observed 2026-12-06 via git rev-parse in the SDK-installed BSP baseline (evoverse-sdk bsp/ws-e2 receipt b8f5dda5); HEAD matches the install manifest.
+  state: CONFIRMED
+  type: git_repository
+- id: rtl8211f-cg-sw-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: schematic-p1
+  location: wec23588-v11-schematic page 1
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p1
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p10
+  location: wec23588-v11-schematic page 10
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p10
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p11
+  location: wec23588-v11-schematic page 11
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p11
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p12
+  location: wec23588-v11-schematic page 12
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p12
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p13
+  location: wec23588-v11-schematic page 13
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p13
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p14
+  location: wec23588-v11-schematic page 14
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p14
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p15
+  location: wec23588-v11-schematic page 15
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p15
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p17
+  location: wec23588-v11-schematic page 17
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p17
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p2
+  location: wec23588-v11-schematic page 2
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p2
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p20
+  location: wec23588-v11-schematic page 20
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p20
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p21
+  location: wec23588-v11-schematic page 21
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p21
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p22
+  location: wec23588-v11-schematic page 22
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p22
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p24
+  location: wec23588-v11-schematic page 24
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p24
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p25
+  location: wec23588-v11-schematic page 25
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p25
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p26
+  location: wec23588-v11-schematic page 26
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p26
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p27
+  location: wec23588-v11-schematic page 27
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p27
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p3
+  location: wec23588-v11-schematic page 3
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p3
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p4
+  location: wec23588-v11-schematic page 4
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p4
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p6
+  location: wec23588-v11-schematic page 6
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p6
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p8
+  location: wec23588-v11-schematic page 8
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p8
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p9
+  location: wec23588-v11-schematic page 9
+  observed_at: '2026-12-06'
+  owner: board-owner
+  pages: p9
+  state: CONFIRMED
+  type: board_document
+- id: sit3232e-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: sit3485e-datasheet
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: user-confirmation
+  location: unresolved
+  observed_at: '2026-12-06'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
