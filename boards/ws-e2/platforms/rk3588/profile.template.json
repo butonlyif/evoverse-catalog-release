@@ -1,0 +1,18 @@
+{
+  "boardId": "ws-e2",
+  "boardRevision": "v1",
+  "bspBinding": "required",
+  "device": "RK3588",
+  "expectedDtb": "ws-e2.dtb",
+  "readiness": "PROFILE_READY",
+  "schemaVersion": "1.0",
+  "targetId": "rk3588",
+  "unresolvedFields": [
+    "sourceRoot",
+    "bspCommit",
+    "buildEnvironment",
+    "loader",
+    "partitionLayout",
+    "artifacts"
+  ]
+}

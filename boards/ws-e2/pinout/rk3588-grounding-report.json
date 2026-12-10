@@ -1,0 +1,2825 @@
+{
+  "ball_grounding_available": true,
+  "rows": [
+    {
+      "attached_labels": [
+        "RK_HDMITX0_HPDIN_M0_1V8",
+        "RK_HDMITX1_HPDIN_M0_1V8",
+        "RK_HP_DET_L_1V8",
+        "RK_MIPI_CAM3_PWREN_H_1V8",
+        "RK_QSE0_EN0_1V8",
+        "RK_QSE0_EN1_1V8",
+        "RK_QSE0_SCL0_1V8",
+        "RK_QSE0_SCL1_1V8",
+        "RK_QSE0_SDA0_1V8",
+        "RK_QSE0_SDA1_1V8",
+        "RK_QSE1_EN0_1V8",
+        "RK_QSE1_EN1_1V8",
+        "RK_QSE1_MCLK0_1V8",
+        "RK_QSE1_MCLK1_1V8",
+        "RK_QSE1_SCL1_1V8",
+        "RK_QSE1_SDA1_1V8",
+        "RK_SATA_DEVSLP_1V8",
+        "RK_USER_KEY3_1V8"
+      ],
+      "ball": "A27",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SDA_M2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "A30",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_TX0N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "A32",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_RX0N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AA27",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_HPD_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AA29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXD2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AA30",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXD3",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "AA32",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D5",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "AA33",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D3",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_DATA_STROBE",
+        "eMMC_RSTn"
+      ],
+      "ball": "AA34",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_RSTN",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXDV_CRS",
+        "RK3588_SPI_CLK",
+        "RK3588_SPI_CS",
+        "RK3588_SPI_MISO",
+        "RK3588_SPI_MOSI"
+      ],
+      "ball": "AB33",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_MDIO",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXDV_CRS",
+        "RK3588_SPI_CLK",
+        "RK3588_SPI_CS",
+        "RK3588_SPI_MISO",
+        "RK3588_SPI_MOSI"
+      ],
+      "ball": "AB34",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_MDC",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AC28",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXD0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AC29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXD1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXD2",
+        "GMAC0_RXD3"
+      ],
+      "ball": "AC31",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXD3",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXD2",
+        "GMAC0_RXD3"
+      ],
+      "ball": "AC32",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXD2",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AC33",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXD2",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AC34",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXD3",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "SDMMC0_CLK"
+      ],
+      "ball": "AD1",
+      "interface": "uart2-debug_uart",
+      "page": 6,
+      "row_functions": [],
+      "signal": "UART2_RX_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "SDMMC0_CLK"
+      ],
+      "ball": "AD2",
+      "interface": "uart2-debug_uart",
+      "page": 6,
+      "row_functions": [],
+      "signal": "UART2_TX_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AD27",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXD2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AD28",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXCLK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AD29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_TXEN",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXD0",
+        "GMAC0_RXD1",
+        "GMAC0_TXEN",
+        "RK3588_GPIO03",
+        "RK3588_GPIO04"
+      ],
+      "ball": "AD31",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXD1",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXD0",
+        "GMAC0_RXD1",
+        "GMAC0_TXEN",
+        "RK3588_GPIO03",
+        "RK3588_GPIO04"
+      ],
+      "ball": "AD32",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXD0",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AD33",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXD0",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AD34",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXD1",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AE27",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXD3",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AE29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_MCLKINOUT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXDV_CRS",
+        "RK3588_SPI_CLK",
+        "RK3588_SPI_CS",
+        "RK3588_SPI_MISO",
+        "RK3588_SPI_MOSI"
+      ],
+      "ball": "AE31",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXDV_CRS",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AE32",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_RXCLK",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXCLK",
+        "GMAC0_TXCLK",
+        "GMAC0_TXD0",
+        "GMAC0_TXD1",
+        "GMAC0_TXD2",
+        "GMAC0_TXD3",
+        "RK3588_GPIO01",
+        "RK3588_GPIO02"
+      ],
+      "ball": "AE33",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXCLK",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXD0",
+        "GMAC0_RXD1",
+        "GMAC0_TXEN",
+        "RK3588_GPIO03",
+        "RK3588_GPIO04"
+      ],
+      "ball": "AE34",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXEN",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXDV_CRS",
+        "RK3588_SPI_CLK",
+        "RK3588_SPI_CS",
+        "RK3588_SPI_MISO",
+        "RK3588_SPI_MOSI"
+      ],
+      "ball": "AF33",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_TXER",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "GMAC0_RXDV_CRS",
+        "RK3588_SPI_CLK",
+        "RK3588_SPI_CS",
+        "RK3588_SPI_MISO",
+        "RK3588_SPI_MOSI"
+      ],
+      "ball": "AF34",
+      "interface": "gmac0-ethernet",
+      "page": 8,
+      "row_functions": [],
+      "signal": "GMAC0_MCLKINOUT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AG1",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SBDN/EDP_TX0_AUXN",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AG14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [
+        "TYPEC0_DP0_VDDH_1V8"
+      ],
+      "signal": "TYPEC0_DP0_VDDH_1V8",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AG2",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SBDP/EDP_TX0_AUXP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AG26",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SCL_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AG28",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXD1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AG29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXD0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D0N",
+        "MIPI_CSI1_RX_D0P"
+      ],
+      "ball": "AG31",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D0N",
+        "MIPI_CSI1_RX_D0P"
+      ],
+      "ball": "AG32",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D0N",
+        "MIPI_CSI0_RX_D0P"
+      ],
+      "ball": "AG33",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D0N",
+        "MIPI_CSI0_RX_D0P"
+      ],
+      "ball": "AG34",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HOST0_REXT"
+      ],
+      "ball": "AG9",
+      "interface": "usb2_host0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST0_REXT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [
+        "1uF",
+        "6.3V",
+        "C0201",
+        "C1400",
+        "TYPEC0_DP0_VDDA_0V85",
+        "TYPEC0_DP0_VDD_0V85",
+        "X7R"
+      ],
+      "signal": "TYPEC0_DP0_VDDA_0V85",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH16",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [
+        "TYPEC0_DP0_REXT",
+        "TYPEC0_REXT"
+      ],
+      "signal": "TYPEC0_DP0_REXT",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX3P_PORT/eDP0_TX_D3P"
+      ],
+      "ball": "AH2",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D3N/EDP_TX0_D3N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH24",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SDA_M2",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH25",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SDA_M1",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AH26",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_CEC_M2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AH29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXDV_CRS",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX3P_PORT/eDP0_TX_D3P"
+      ],
+      "ball": "AH3",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D3P/EDP_TX0_D3P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AH30",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_RXCLK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH31",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D1P",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AH32",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D1N",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D1N",
+        "MIPI_CSI0_RX_D1P"
+      ],
+      "ball": "AH33",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D1P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D1N",
+        "MIPI_CSI0_RX_D1P"
+      ],
+      "ball": "AH34",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D1N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HOST1_REXT"
+      ],
+      "ball": "AH9",
+      "interface": "usb2_host1-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST1_REXT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX0N_PORT/eDP0_TX_D0N",
+        "HDMI0_TX0P_PORT/eDP0_TX_D0P"
+      ],
+      "ball": "AJ1",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D0N/EDP_TX0_D0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AJ14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_DP0_VDD_0V85",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX0N_PORT/eDP0_TX_D0N",
+        "HDMI0_TX0P_PORT/eDP0_TX_D0P"
+      ],
+      "ball": "AJ2",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D0P/EDP_TX0_D0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "AJ24",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SCL_M2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AJ25",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SDA_M0",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "PCIE30X4_PERSTn_M1_L_3V3",
+        "RK_HDMITX0_SCL_M0_3V3",
+        "RK_HDMITX0_SDA_M0_3V3/32/",
+        "RK_PHY0_ETH_INT_3V3",
+        "RK_TYPEC0_5V_PWREN_H_3V3",
+        "RK_TYPEC0_SBU1_DC_3V3",
+        "RK_TYPEC0_SBU2_DC_3V3",
+        "RK_TYPEC1_5V_PWREN_H_3V3",
+        "RK_TYPEC1_CC_INT_L_3V3",
+        "RK_UART8_RX_M0_3V3",
+        "RK_UART8_TX_M0_3V3",
+        "RK_XL9555_INT_3V3"
+      ],
+      "ball": "AJ28",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SCL_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_CLK0N",
+        "MIPI_CSI1_RX_CLK0P"
+      ],
+      "ball": "AJ31",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_CLK0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_CLK0N",
+        "MIPI_CSI1_RX_CLK0P"
+      ],
+      "ball": "AJ32",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_CLK0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_CLK0N",
+        "MIPI_CSI0_RX_CLK0P"
+      ],
+      "ball": "AJ33",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_CLK0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_CLK0N",
+        "MIPI_CSI0_RX_CLK0P"
+      ],
+      "ball": "AJ34",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_CLK0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX1N_PORT/eDP0_TX_D1N",
+        "HDMI0_TX1P_PORT/eDP0_TX_D1P"
+      ],
+      "ball": "AK2",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D1N/EDP_TX0_D1N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "PCIE30X4_PERSTn_M1_L_3V3",
+        "RK_HDMITX0_SCL_M0_3V3",
+        "RK_HDMITX0_SDA_M0_3V3/32/",
+        "RK_PHY0_ETH_INT_3V3",
+        "RK_TYPEC0_5V_PWREN_H_3V3",
+        "RK_TYPEC0_SBU1_DC_3V3",
+        "RK_TYPEC0_SBU2_DC_3V3",
+        "RK_TYPEC1_5V_PWREN_H_3V3",
+        "RK_TYPEC1_CC_INT_L_3V3",
+        "RK_UART8_RX_M0_3V3",
+        "RK_UART8_TX_M0_3V3",
+        "RK_XL9555_INT_3V3"
+      ],
+      "ball": "AK24",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_CEC_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX1N_PORT/eDP0_TX_D1N",
+        "HDMI0_TX1P_PORT/eDP0_TX_D1P"
+      ],
+      "ball": "AK3",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D1P/EDP_TX0_D1P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D2N",
+        "MIPI_CSI1_RX_D2P"
+      ],
+      "ball": "AK31",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D2P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D2N",
+        "MIPI_CSI1_RX_D2P"
+      ],
+      "ball": "AK32",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D2N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D2N",
+        "MIPI_CSI0_RX_D2P"
+      ],
+      "ball": "AK33",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D2P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D2N",
+        "MIPI_CSI0_RX_D2P"
+      ],
+      "ball": "AK34",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D2N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AK6",
+      "interface": "usb2_host0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST0_DP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX2N_PORT/eDP0_TX_D2N",
+        "HDMI0_TX2P_PORT/eDP0_TX_D2P"
+      ],
+      "ball": "AL1",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D2N/EDP_TX0_D2N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AL12",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_USB20_OTG_DP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TP_0.5",
+        "TYPEC0_USB20_OTG_ID_1V8"
+      ],
+      "ball": "AL14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_USB20_OTG_ID",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AL15",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SBU1/DP0_AUXP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI0_TX2N_PORT/eDP0_TX_D2N",
+        "HDMI0_TX2P_PORT/eDP0_TX_D2P"
+      ],
+      "ball": "AL2",
+      "interface": "hdmi_tx0-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX0_D2P/EDP_TX0_D2P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D3N",
+        "MIPI_CSI1_RX_D3P",
+        "VDD_0V75_S0"
+      ],
+      "ball": "AL31",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D3P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI1_RX_D3N",
+        "MIPI_CSI1_RX_D3P",
+        "VDD_0V75_S0"
+      ],
+      "ball": "AL32",
+      "interface": "mipi_csi1-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI1_D3N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D3N",
+        "MIPI_CSI0_RX_D3P"
+      ],
+      "ball": "AL33",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D3P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "MIPI_CSI0_RX_D3N",
+        "MIPI_CSI0_RX_D3P"
+      ],
+      "ball": "AL34",
+      "interface": "mipi_csi0-camera",
+      "page": 9,
+      "row_functions": [],
+      "signal": "MIPI_CSI0_D3N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AL6",
+      "interface": "usb2_host0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST0_DM",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AL7",
+      "interface": "usb2_host1-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST1_DP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AM12",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_USB20_OTG_DM",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "VCCA_3V3_S0"
+      ],
+      "ball": "AM14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_USB20_VBUSDET",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AM15",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SBU2/DP0_AUXN",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX3P_PORT/eDP1_TX_D3P"
+      ],
+      "ball": "AM3",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D3P/EDP_TX1_D3P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX1N_PORT/eDP1_TX_D1N",
+        "HDMI1_TX1P_PORT/eDP1_TX_D1P"
+      ],
+      "ball": "AM5",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D1P/EDP_TX1_D1P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AM7",
+      "interface": "usb2_host1-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "USB20_HOST1_DM",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSRX1N",
+        "TYPEC0_SSRX1P"
+      ],
+      "ball": "AN13",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSRX1P/DP0_TX0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSTX1N",
+        "TYPEC0_SSTX1P"
+      ],
+      "ball": "AN14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSTX1N/DP0_TX1N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSRX2N",
+        "TYPEC0_SSRX2P"
+      ],
+      "ball": "AN15",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSRX2P/DP0_TX2P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSTX2N",
+        "TYPEC0_SSTX2P"
+      ],
+      "ball": "AN16",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSTX2N/DP0_TX3N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AN2",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SBDP/EDP_TX1_AUXP",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX3P_PORT/eDP1_TX_D3P"
+      ],
+      "ball": "AN3",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D3N/EDP_TX1_D3N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX0N_PORT/eDP1_TX_D0N",
+        "HDMI1_TX0P_PORT/eDP1_TX_D0P"
+      ],
+      "ball": "AN4",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D0P/EDP_TX1_D0P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX1N_PORT/eDP1_TX_D1N",
+        "HDMI1_TX1P_PORT/eDP1_TX_D1P"
+      ],
+      "ball": "AN5",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D1N/EDP_TX1_D1N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX2N_PORT/eDP1_TX_D2N",
+        "HDMI1_TX2P_PORT/eDP1_TX_D2P"
+      ],
+      "ball": "AN6",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D2P/EDP_TX1_D2P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "OTG0_REXT"
+      ],
+      "ball": "AP12",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_USB20_OTG0_REXT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSRX1N",
+        "TYPEC0_SSRX1P"
+      ],
+      "ball": "AP13",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSRX1N/DP0_TX0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSTX1N",
+        "TYPEC0_SSTX1P"
+      ],
+      "ball": "AP14",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSTX1P/DP0_TX1P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSRX2N",
+        "TYPEC0_SSRX2P"
+      ],
+      "ball": "AP15",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSRX2N/DP0_TX2N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "TYPEC0_SSTX2N",
+        "TYPEC0_SSTX2P"
+      ],
+      "ball": "AP16",
+      "interface": "typec_otg0-usb",
+      "page": 7,
+      "row_functions": [],
+      "signal": "TYPEC0_SSTX2P/DP0_TX3P",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "AP2",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SBDN/EDP_TX1_AUXN",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX0N_PORT/eDP1_TX_D0N",
+        "HDMI1_TX0P_PORT/eDP1_TX_D0P"
+      ],
+      "ball": "AP4",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D0N/EDP_TX1_D0N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMI1_TX2N_PORT/eDP1_TX_D2N",
+        "HDMI1_TX2P_PORT/eDP1_TX_D2P"
+      ],
+      "ball": "AP6",
+      "interface": "hdmi_tx1-display",
+      "page": 10,
+      "row_functions": [],
+      "signal": "HDMI_TX1_D2N/EDP_TX1_D2N",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_HDMITX0_HPDIN_M0_1V8",
+        "RK_HDMITX1_HPDIN_M0_1V8",
+        "RK_HP_DET_L_1V8",
+        "RK_MIPI_CAM3_PWREN_H_1V8",
+        "RK_QSE0_EN0_1V8",
+        "RK_QSE0_EN1_1V8",
+        "RK_QSE0_SCL0_1V8",
+        "RK_QSE0_SCL1_1V8",
+        "RK_QSE0_SDA0_1V8",
+        "RK_QSE0_SDA1_1V8",
+        "RK_QSE1_EN0_1V8",
+        "RK_QSE1_EN1_1V8",
+        "RK_QSE1_MCLK0_1V8",
+        "RK_QSE1_MCLK1_1V8",
+        "RK_QSE1_SCL1_1V8",
+        "RK_QSE1_SDA1_1V8",
+        "RK_SATA_DEVSLP_1V8",
+        "RK_USER_KEY3_1V8"
+      ],
+      "ball": "B25",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_SCL_M2",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_HDMITX0_HPDIN_M0_1V8",
+        "RK_HDMITX1_HPDIN_M0_1V8",
+        "RK_HP_DET_L_1V8",
+        "RK_MIPI_CAM3_PWREN_H_1V8",
+        "RK_QSE0_EN0_1V8",
+        "RK_QSE0_EN1_1V8",
+        "RK_QSE0_SCL0_1V8",
+        "RK_QSE0_SCL1_1V8",
+        "RK_QSE0_SDA0_1V8",
+        "RK_QSE0_SDA1_1V8",
+        "RK_QSE1_EN0_1V8",
+        "RK_QSE1_EN1_1V8",
+        "RK_QSE1_MCLK0_1V8",
+        "RK_QSE1_MCLK1_1V8",
+        "RK_QSE1_SCL1_1V8",
+        "RK_QSE1_SDA1_1V8",
+        "RK_SATA_DEVSLP_1V8",
+        "RK_USER_KEY3_1V8"
+      ],
+      "ball": "B26",
+      "interface": "hdmi_tx0-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX0_HPD_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "B29",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_TX1N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "B30",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_TX0P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "B31",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_RX1N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "B32",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_RX0P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_HDMITX0_HPDIN_M0_1V8",
+        "RK_HDMITX1_HPDIN_M0_1V8",
+        "RK_HP_DET_L_1V8",
+        "RK_MIPI_CAM3_PWREN_H_1V8",
+        "RK_QSE0_EN0_1V8",
+        "RK_QSE0_EN1_1V8",
+        "RK_QSE0_SCL0_1V8",
+        "RK_QSE0_SCL1_1V8",
+        "RK_QSE0_SDA0_1V8",
+        "RK_QSE0_SDA1_1V8",
+        "RK_QSE1_EN0_1V8",
+        "RK_QSE1_EN1_1V8",
+        "RK_QSE1_MCLK0_1V8",
+        "RK_QSE1_MCLK1_1V8",
+        "RK_QSE1_SCL1_1V8",
+        "RK_QSE1_SDA1_1V8",
+        "RK_SATA_DEVSLP_1V8",
+        "RK_USER_KEY3_1V8"
+      ],
+      "ball": "C24",
+      "interface": "hdmi_tx1-display",
+      "page": 12,
+      "row_functions": [],
+      "signal": "HDMI_TX1_HPD_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "C29",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_TX1P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "C31",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT1_RX1P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "C33",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_TX1P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "C34",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_TX1N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HP_DET_L_1V8",
+        "MIPI_CAM1_PWREN_H_1V8",
+        "RK_I2S0_SDI0_1V8",
+        "RK_QSE1_SCL0_1V8",
+        "RK_QSE1_SDA0_1V8",
+        "RK_USER_LED1_1V8"
+      ],
+      "ball": "D28",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_SDI0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMIIRX_DET_L_1V8",
+        "RK3588_IIC_SCL",
+        "RK3588_IIC_SDA",
+        "RK_I2S0_LRCK_1V8",
+        "RK_I2S0_MCLK_1V8",
+        "RK_I2S0_SCLK_1V8",
+        "RK_I2S0_SDO0_1V8",
+        "RK_PWM11_IR_M2_1V8"
+      ],
+      "ball": "D30",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_LRCK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "D32",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_TX0P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "D33",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_TX0N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "HP_DET_L_1V8",
+        "MIPI_CAM1_PWREN_H_1V8",
+        "RK_I2S0_SDI0_1V8",
+        "RK_QSE1_SCL0_1V8",
+        "RK_QSE1_SDA0_1V8",
+        "RK_USER_LED1_1V8"
+      ],
+      "ball": "E28",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_SDI1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMIIRX_DET_L_1V8",
+        "RK3588_IIC_SCL",
+        "RK3588_IIC_SDA",
+        "RK_I2S0_LRCK_1V8",
+        "RK_I2S0_MCLK_1V8",
+        "RK_I2S0_SCLK_1V8",
+        "RK_I2S0_SDO0_1V8",
+        "RK_PWM11_IR_M2_1V8"
+      ],
+      "ball": "E29",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_SDO0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMIIRX_DET_L_1V8",
+        "RK3588_IIC_SCL",
+        "RK3588_IIC_SDA",
+        "RK_I2S0_LRCK_1V8",
+        "RK_I2S0_MCLK_1V8",
+        "RK_I2S0_SCLK_1V8",
+        "RK_I2S0_SDO0_1V8",
+        "RK_PWM11_IR_M2_1V8"
+      ],
+      "ball": "E31",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_SCLK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HP_DET_L_1V8",
+        "MIPI_CAM1_PWREN_H_1V8",
+        "RK_I2S0_SDI0_1V8",
+        "RK_QSE1_SCL0_1V8",
+        "RK_QSE1_SDA0_1V8",
+        "RK_USER_LED1_1V8"
+      ],
+      "ball": "F26",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_SDO1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "HDMIIRX_DET_L_1V8",
+        "RK3588_IIC_SCL",
+        "RK3588_IIC_SDA",
+        "RK_I2S0_LRCK_1V8",
+        "RK_I2S0_MCLK_1V8",
+        "RK_I2S0_SCLK_1V8",
+        "RK_I2S0_SDO0_1V8",
+        "RK_PWM11_IR_M2_1V8"
+      ],
+      "ball": "F30",
+      "interface": "i2s0-audio",
+      "page": 8,
+      "row_functions": [],
+      "signal": "I2S0_MCLK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "F32",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_RX1P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "F33",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_RX1N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "G30",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_REFCLKN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "G31",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_REFCLKP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "G33",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_RX0P",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "G34",
+      "interface": "pcie30-pcie",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE30_PORT0_RX0N",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "H29",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_TXN/SATA30_2_TXN/USB30_2_SSTXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "H30",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_TXP/SATA30_2_TXP/USB30_2_SSTXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "H32",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_REFCLKP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "H33",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_REFCLKN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "J30",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_RXN/SATA30_2_RXN/USB30_2_SSRXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "J31",
+      "interface": "combo_mux2-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_2_RXP/SATA30_2_RXP/USB30_2_SSRXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "J33",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_RXP/SATA30_1_RXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "J34",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_RXN/SATA30_1_RXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "K33",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_TXP/SATA30_1_TXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "K34",
+      "interface": "combo_mux1-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_1_TXN/SATA30_1_TXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "L32",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_REFCLKP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "L33",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_REFCLKN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "M33",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_TXN/SATA30_0_TXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "M34",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_TXP/SATA30_0_TXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "N33",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_RXP/SATA30_0_RXP",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "N34",
+      "interface": "combo_mux0-combo_phy",
+      "page": 0,
+      "row_functions": [],
+      "signal": "PCIE20_0_RXN/SATA30_0_RXN",
+      "verdict": "NO_STUB_DATA",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_UART2_TX_M0_DEBUG_3V3"
+      ],
+      "ball": "P29",
+      "interface": "uart2-debug_uart",
+      "page": 4,
+      "row_functions": [],
+      "signal": "UART2_TX_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "CPU_BIG0_VSEL",
+        "PMIC_INT_L",
+        "PMIC_PWR_CTRL1",
+        "PMIC_SPI_CLK",
+        "PMIC_SPI_CS",
+        "PMIC_SPI_MOSI",
+        "RK_USER_KEY0_1V8",
+        "RK_USER_KEY1_1V8",
+        "RK_USER_KEY2_1V8",
+        "SDMMC_DET_L_1V8",
+        "SPI2_CLK_M2",
+        "TSADC_SHUT_H"
+      ],
+      "ball": "P31",
+      "interface": "sdmmc0-storage_sd",
+      "page": 4,
+      "row_functions": [],
+      "signal": "SDMMC_DET",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_UART2_RX_M0_DEBUG_3V3"
+      ],
+      "ball": "R29",
+      "interface": "uart2-debug_uart",
+      "page": 4,
+      "row_functions": [],
+      "signal": "UART2_RX_M0",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "V28",
+      "interface": "hdmi_tx0-display",
+      "page": 4,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SCL_M1",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "I2C1_SCL_M2"
+      ],
+      "ball": "V29",
+      "interface": "hdmi_tx0-display",
+      "page": 4,
+      "row_functions": [],
+      "signal": "HDMI_TX0_SDA_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "V32",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D2",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "V33",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D7",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_DATA_STROBE",
+        "eMMC_RSTn"
+      ],
+      "ball": "V34",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_CLKOUT",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [],
+      "ball": "W29",
+      "interface": "hdmi_tx1-display",
+      "page": 4,
+      "row_functions": [],
+      "signal": "HDMI_TX1_CEC_M1",
+      "verdict": "STUB_UNGROUNDED",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "I2C0_SCL_M2"
+      ],
+      "ball": "W30",
+      "interface": "hdmi_tx0-display",
+      "page": 4,
+      "row_functions": [],
+      "signal": "HDMI_TX0_CEC_M1",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "W32",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D6",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "W33",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D1",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_DATA_STROBE",
+        "eMMC_RSTn"
+      ],
+      "ball": "W34",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_CMD",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "Y27",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_PPSCLK",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "Y29",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_PPSTRIG",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "Y30",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_MDIO",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "RK_GMAC1_RSTn_L_3V3",
+        "RK_GMAC1_RXCLK_3V3",
+        "RK_GMAC1_RXD0_3V3",
+        "RK_GMAC1_RXD1_3V3",
+        "RK_GMAC1_RXD2_3V3",
+        "RK_GMAC1_RXD3_3V3",
+        "RK_GMAC1_RXDV_CRS_3V3",
+        "RK_GMAC1_TXCLK_3V3",
+        "RK_GMAC1_TXD0_3V3",
+        "RK_GMAC1_TXD1_3V3",
+        "RK_GMAC1_TXD2_3V3",
+        "RK_GMAC1_TXD3_3V3",
+        "RK_GMAC1_TXEN_3V3",
+        "RK_GPIO3_A6_3V3",
+        "RK_HDMIIRX_HPDOUT_H_3V3",
+        "RK_HDMITX1_SCL_M1_3V3",
+        "RK_HDMITX1_SDA_M1_3V3/32/",
+        "RK_HDMI_RX_CEC_3V3",
+        "RK_HDMI_RX_SCL_M1_3V3",
+        "RK_HDMI_RX_SDA_M1_3V3/32/",
+        "RK_I2C5_SCL_M0_3V3",
+        "RK_I2C5_SDA_M0_3V3",
+        "RK_TYPEC1_SBU1_DC_3V3",
+        "RK_TYPEC1_SBU2_DC_3V3",
+        "RK_UART7_RX_M1_3V3",
+        "RK_UART7_TX_M1_3V3",
+        "RK_USER_LED0_3V3"
+      ],
+      "ball": "Y31",
+      "interface": "gmac1-ethernet",
+      "page": 12,
+      "row_functions": [],
+      "signal": "GMAC1_MDC",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "Y32",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D4",
+      "verdict": "ATTACHED_OTHER_NET",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_D0/FSPI_D0",
+        "eMMC_D1/FSPI_D1",
+        "eMMC_D2/FSPI_D2",
+        "eMMC_D3/FSPI_D3",
+        "eMMC_D6/FSPI_CS0"
+      ],
+      "ball": "Y33",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_D0",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    },
+    {
+      "attached_labels": [
+        "eMMC_DATA_STROBE",
+        "eMMC_RSTn"
+      ],
+      "ball": "Y34",
+      "interface": "emmc-boot_storage",
+      "page": 6,
+      "row_functions": [],
+      "signal": "EMMC_DATA_STROBE",
+      "verdict": "GROUND_VERIFIED",
+      "verification_status": "CONFIRMED"
+    }
+  ],
+  "schema_version": "2",
+  "target_id": "rk3588"
+}

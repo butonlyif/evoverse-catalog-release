@@ -1,0 +1,1280 @@
+# TJ-Series TJ375 N1156X Development Board -- hardware facts
+#
+# Evidence policy: every fact names the document page it was read from.
+# `validation_state: CONFIRMED` means the part text / refdes / net is present in
+# the controlled first-party documents listed in sources.yaml. Where a
+# manufacturer is attributed only from a part-number family convention (no
+# vendor datasheet was inspected in this run) the component carries
+# `manufacturer_state: UNVERIFIED` and the manual repeats that caveat.
+schema_version: '1.0'
+components:
+- id: fpga-u10
+  category: fpga
+  manufacturer: Elitestek
+  part: TJ375N1156X
+  refdes: U10
+  package: 1156-ball FBGA
+  timing_model: C4
+  notes: Multi-part symbol U10-1..U10-16 across schematic sheets 4-12.
+  source_refs:
+  - schematic-p04
+  - schematic-p05
+  - schematic-p06
+  - schematic-p07
+  - schematic-p08
+  - schematic-p09
+  - schematic-p10
+  - schematic-p11
+  - ug-p06
+  - ug-p07
+  - efinity-pinout-report
+  validation_state: CONFIRMED
+- id: lpddr4-u19
+  category: lpddr
+  manufacturer: Micron
+  manufacturer_state: UNVERIFIED
+  part: MT53E256M32D2
+  refdes: U19
+  capacity_gbit: 8
+  channels: 2
+  source_refs:
+  - schematic-p08
+  - ug-p05
+  validation_state: CONFIRMED
+- id: lpddr4-u20
+  category: lpddr
+  manufacturer: Micron
+  manufacturer_state: UNVERIFIED
+  part: MT53E256M32D2
+  refdes: U20
+  capacity_gbit: 8
+  channels: 2
+  source_refs:
+  - schematic-p09
+  - ug-p05
+  validation_state: CONFIRMED
+- id: nor-u13
+  category: nor
+  manufacturer: GigaDevice
+  manufacturer_state: UNVERIFIED
+  part: GD25LB512MEYIGR
+  refdes: U13
+  capacity_mbit: 512
+  notes: Configuration flash; the UG names no refdes for the flash device.
+  source_refs:
+  - schematic-p05
+  - ug-p09
+  validation_state: CONFIRMED
+- id: nor-u14
+  category: nor
+  manufacturer: GigaDevice
+  manufacturer_state: UNVERIFIED
+  part: GD25LB512MEYIGR
+  refdes: U14
+  capacity_mbit: 512
+  source_refs:
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: emmc-u15
+  category: emmc
+  manufacturer: SK hynix
+  manufacturer_state: UNVERIFIED
+  part: EMMC-H26M41208HPRI
+  refdes: U15
+  capacity_gb: 8
+  notes: Schematic shows U15A/U15B; HSIO bank 4A per UG Table 2.
+  source_refs:
+  - schematic-p05
+  - ug-p11
+  validation_state: CONFIRMED
+- id: regulator-u1
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS548C26RXXR
+  refdes: U1
+  rail: VCC_0V85
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u2
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS56C230RJER
+  refdes: U2
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u3
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS566238PRQFR
+  refdes: U3
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u4
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS566238PRQFR
+  refdes: U4
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u5
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS566238PRQFR
+  refdes: U5
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u6
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPSM863257
+  refdes: U6
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u7
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPSM863257
+  refdes: U7
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u8
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPSM863257
+  refdes: U8
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: regulator-u9
+  category: regulator
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: TPS566238PRQFR
+  refdes: U9
+  source_refs:
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: clock-generator
+  category: clock_generator
+  manufacturer: Silicon Labs
+  manufacturer_state: UNVERIFIED
+  part: Si5338A-CUSTOM
+  refdes: ''
+  i2c_address: '0x70'
+  notes: Programmable oscillator with I2C control; refdes not resolvable in the schematic text layer of
+    sheet 10.
+  source_refs:
+  - schematic-p10
+  validation_state: CONFIRMED
+- id: clock-fanout-u16
+  category: clock_fanout
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: LMK1C1104PWR
+  refdes: U16
+  source_refs:
+  - schematic-p10
+  validation_state: CONFIRMED
+- id: clock-fanout-u17
+  category: clock_fanout
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: LMK1C1104PWR
+  refdes: U17
+  source_refs:
+  - schematic-p10
+  validation_state: CONFIRMED
+- id: ethernet-phy
+  category: ethernet_phy
+  manufacturer: Realtek
+  part: RTL8211FI-CG
+  refdes: U29
+  interface: RGMII
+  source_refs:
+  - schematic-p18
+  - ug-p38
+  - ug-p39
+  validation_state: CONFIRMED
+- id: debug-device
+  category: debug_device
+  manufacturer: FTDI
+  part: FT4232H-56Q
+  refdes: U25
+  notes: USB type-C (USB1) to JTAG bridge; SPI-active signals are not routed to this device, flash programming
+    goes through the JTAG bridge.
+  source_refs:
+  - schematic-p17
+  - ug-p09
+  - ug-p39
+  validation_state: CONFIRMED
+- id: eeprom-u26
+  category: boot_device
+  manufacturer: Microchip
+  manufacturer_state: UNVERIFIED
+  part: 93LC56BT-I/OT
+  refdes: U26
+  notes: FT4232H configuration EEPROM.
+  source_refs:
+  - schematic-p17
+  validation_state: CONFIRMED
+- id: level-shifter-u28
+  category: level_shifter
+  manufacturer: Texas Instruments
+  manufacturer_state: UNVERIFIED
+  part: SN74AXC8T245RJWR
+  refdes: U28
+  source_refs:
+  - schematic-p17
+  validation_state: CONFIRMED
+- id: regulator-u32
+  category: supporting_ic
+  manufacturer: ''
+  manufacturer_state: UNVERIFIED
+  part: TPBL9198-18BAPRN
+  refdes: U32
+  notes: USB-side LDO. Only the reference designator and part text are visible in the controlled documents;
+    no first-party datasheet was inspected, so the part is recorded as a supporting device rather than
+    a principal regulator.
+  source_refs:
+  - schematic-p17
+  validation_state: UNVERIFIED
+- id: reset-controller-u12
+  category: supporting_ic
+  manufacturer: ''
+  manufacturer_state: UNVERIFIED
+  part: R3117K153C
+  refdes: U12
+  notes: Voltage detector on the board rails. Only the reference designator and part text are visible
+    in the controlled documents; no first-party datasheet was inspected.
+  source_refs:
+  - schematic-p19
+  validation_state: UNVERIFIED
+- id: temperature-sensor
+  category: sensor
+  software_visible: true
+  manufacturer: Analog Devices
+  manufacturer_state: UNVERIFIED
+  part: DS18B20U
+  refdes: U18
+  source_refs:
+  - schematic-p19
+  validation_state: CONFIRMED
+- id: analog-switch-u22
+  category: analog_switch
+  manufacturer: ''
+  manufacturer_state: UNVERIFIED
+  part: RS2166XC5
+  refdes: U22
+  notes: FMC signal-path switch; part identity from the schematic part text only.
+  source_refs:
+  - schematic-p15
+  - schematic-p16
+  validation_state: CONFIRMED
+- id: analog-switch-u23
+  category: analog_switch
+  manufacturer: ''
+  manufacturer_state: UNVERIFIED
+  part: RS2166XC5
+  refdes: U23
+  source_refs:
+  - schematic-p15
+  - schematic-p16
+  validation_state: CONFIRMED
+- id: pcie-edge
+  category: connector
+  part: PCIE_X4
+  refdes: P5
+  source_refs:
+  - schematic-p13
+  - ug-p17
+  validation_state: CONFIRMED
+- id: sfp-j9
+  category: connector
+  part: 2170088-1
+  refdes: J9
+  lane: SFP0
+  source_refs:
+  - schematic-p14
+  - ug-p20
+  validation_state: CONFIRMED
+- id: sfp-j10
+  category: connector
+  part: 2170088-1
+  refdes: J10
+  lane: SFP1
+  source_refs:
+  - schematic-p14
+  - ug-p21
+  validation_state: CONFIRMED
+- id: sfp-j11
+  category: connector
+  part: 2170088-1
+  refdes: J11
+  lane: SFP2
+  source_refs:
+  - schematic-p14
+  - ug-p21
+  validation_state: CONFIRMED
+- id: sfp-j12
+  category: connector
+  part: 2170088-1
+  refdes: J12
+  lane: SFP3
+  source_refs:
+  - schematic-p14
+  - ug-p22
+  validation_state: CONFIRMED
+- id: fmc-a
+  category: connector
+  part: FMC HPC
+  refdes: J14
+  source_refs:
+  - schematic-p15
+  - ug-p23
+  validation_state: CONFIRMED
+- id: fmc-b
+  category: connector
+  part: FMC HPC
+  refdes: J15
+  source_refs:
+  - schematic-p16
+  - ug-p30
+  validation_state: CONFIRMED
+- id: qse-p1
+  category: connector
+  part: QSE-020-01-L-D-A-K-TR
+  refdes: P1
+  function: MIPI_TX
+  source_refs:
+  - schematic-p06
+  - ug-p13
+  validation_state: CONFIRMED
+- id: qse-p2
+  category: connector
+  part: QSE-020-01-L-D-A-K-TR
+  refdes: P2
+  function: MIPI_RX
+  source_refs:
+  - schematic-p07
+  - ug-p14
+  validation_state: CONFIRMED
+- id: qse-p3
+  category: connector
+  part: QSE-020-01-L-D-A-K-TR
+  refdes: P3
+  function: MIPI_TX
+  source_refs:
+  - schematic-p06
+  - ug-p15
+  validation_state: CONFIRMED
+- id: qse-p4
+  category: connector
+  part: QSE-020-01-L-D-A-K-TR
+  refdes: P4
+  function: MIPI_RX
+  source_refs:
+  - schematic-p07
+  - ug-p16
+  validation_state: CONFIRMED
+- id: micro-sd
+  category: connector
+  part: TF-01A
+  refdes: J4
+  source_refs:
+  - schematic-p07
+  - ug-p19
+  validation_state: CONFIRMED
+- id: jtag-header
+  category: connector
+  part: CON 2X5
+  refdes: J16
+  source_refs:
+  - schematic-p17
+  - ug-p37
+  validation_state: CONFIRMED
+- id: usb-type-c
+  category: connector
+  part: TYPE_C_16PIN
+  refdes: USB1
+  source_refs:
+  - schematic-p17
+  - ug-p39
+  validation_state: CONFIRMED
+- id: ethernet-jack
+  category: connector
+  part: HR911130A
+  refdes: RJ1
+  source_refs:
+  - schematic-p18
+  validation_state: CONFIRMED
+- id: boot-switch-sw1
+  category: switch
+  part: SS-12D11G5R
+  refdes: SW1
+  function: power
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+- id: reset-switch-sw2
+  category: switch
+  part: GT-TC048D-H025-L1
+  refdes: SW2
+  function: CRESET_N
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+device_behaviors:
+- id: led-user-0
+  component_ref: ''
+  device_type: led
+  refdes: LED1
+  active_level: high
+  derivation: 'UG Table 43: LED1 on 4B_GPIOB_N_41 is active high; Efinity must configure the pin as an
+    output.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-user-1
+  component_ref: ''
+  device_type: led
+  refdes: LED2
+  active_level: high
+  derivation: 'UG Table 43: LED2 on 4B_GPIOB_P_42 is active high.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-user-2
+  component_ref: ''
+  device_type: led
+  refdes: LED3
+  active_level: high
+  derivation: 'UG Table 43: LED3 on 4B_GPIOB_N_42 is active high.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-user-3
+  component_ref: ''
+  device_type: led
+  refdes: LED4
+  active_level: high
+  derivation: 'UG Table 43: LED4 on 4B_GPIOB_P_33 is active high.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-user-4
+  component_ref: ''
+  device_type: led
+  refdes: LED5
+  active_level: high
+  derivation: 'UG Table 43: LED5 on 4B_GPIOB_P_34 is active high.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-user-5
+  component_ref: ''
+  device_type: led
+  refdes: LED6
+  active_level: high
+  derivation: 'UG Table 43: LED6 on 4B_GPIOB_P_35 is active high.'
+  source_refs:
+  - ug-p39
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: led-power-good
+  component_ref: ''
+  device_type: led
+  refdes: LED7
+  active_level: high
+  derivation: 'UG p9: the power-good LEDs (LED7) illuminate once all rails are stable; the LED is driven
+    by board power sequencing, not by the FPGA.'
+  source_refs:
+  - ug-p09
+  - schematic-p03
+  validation_state: CONFIRMED
+- id: led-cdone
+  component_ref: ''
+  device_type: led
+  refdes: LED8
+  active_level: high
+  derivation: 'UG p9: CDONE (ball F2) drives LED8; it turns on when the FPGA enters user mode after successful
+    configuration.'
+  source_refs:
+  - ug-p09
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: btn-user-0
+  component_ref: ''
+  device_type: push_button
+  refdes: SW3
+  active_level: low
+  derivation: 'UG Table 44: SW3 on 4B_GPIOB_P_31 reads low when pressed; an internal pull-up must be enabled
+    in Interface Designer.'
+  source_refs:
+  - ug-p40
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: btn-user-1
+  component_ref: ''
+  device_type: push_button
+  refdes: SW4
+  active_level: low
+  derivation: 'UG Table 44: SW4 on 4B_GPIOB_P_32 reads low when pressed; an internal pull-up must be enabled
+    in Interface Designer.'
+  source_refs:
+  - ug-p40
+  - schematic-p05
+  validation_state: CONFIRMED
+interfaces:
+- id: pcie-gen4-x4
+  type: PCIE
+  lanes: 4
+  generation: Gen4
+  role: endpoint
+  connector: P5
+  serdes_quad: Q0
+  refclk: PCIE_EDGE_REFCLK_P/N (edge connector) or CLK_100M_P/N (on-board)
+  notes: Schematic sheet 10 annotates the Q0 lane order as reversed; the OOB reference design (quad_pcie
+    q0, x4 Gen4 endpoint, BAR0 4 KB) is built on this topology.
+  source_refs:
+  - schematic-p10
+  - schematic-p13
+  - ug-p17
+  - oob-peri-xml
+  validation_state: CONFIRMED
+  protocol: PCIe Gen4 x4
+  direction: INOUT
+  endpoints:
+  - fpga:Q0
+  - P5:edge connector
+- id: sfp-plus-x4
+  type: SERDES
+  lanes: 4
+  serdes_quad: Q1
+  connectors:
+  - J9
+  - J10
+  - J11
+  - J12
+  source_refs:
+  - schematic-p14
+  - ug-p20
+  - ug-p21
+  - ug-p22
+  validation_state: CONFIRMED
+  protocol: SerDes
+  direction: INOUT
+  endpoints:
+  - fpga:Q1
+  - J9/J10/J11/J12:SFP+ cages
+- id: fmc-a
+  type: FMC
+  connector: J14
+  serdes_quad: Q3
+  la_banks:
+  - 2A
+  - 2B
+  - 2C
+  source_refs:
+  - schematic-p15
+  - ug-p23
+  validation_state: CONFIRMED
+  protocol: FMC HPC (LA + transceiver)
+  direction: INOUT
+  endpoints:
+  - fpga:Q3 + banks 2A/2B/2C
+  - J14
+- id: fmc-b
+  type: FMC
+  connector: J15
+  serdes_quad: Q2
+  source_refs:
+  - schematic-p16
+  - ug-p30
+  validation_state: CONFIRMED
+  protocol: FMC HPC (LA + transceiver)
+  direction: INOUT
+  endpoints:
+  - fpga:Q2
+  - J15
+- id: qse-mipi-tx
+  type: MIPI
+  direction: OUT
+  connectors:
+  - P1
+  - P3
+  source_refs:
+  - schematic-p06
+  - ug-p12
+  - ug-p13
+  - ug-p15
+  validation_state: CONFIRMED
+  protocol: MIPI D-PHY
+  endpoints:
+  - fpga:MIPI hard TX
+  - P1/P3
+- id: qse-mipi-rx
+  type: MIPI
+  direction: IN
+  connectors:
+  - P2
+  - P4
+  source_refs:
+  - schematic-p07
+  - ug-p12
+  - ug-p14
+  - ug-p16
+  validation_state: CONFIRMED
+  protocol: MIPI D-PHY
+  endpoints:
+  - fpga:MIPI hard RX
+  - P2/P4
+- id: emmc
+  type: EMMC
+  target: U15
+  fpga_bank: 4A
+  source_refs:
+  - schematic-p05
+  - ug-p11
+  validation_state: CONFIRMED
+  protocol: eMMC 5.1
+  direction: INOUT
+  endpoints:
+  - fpga:bank 4A
+  - U15
+- id: micro-sd
+  type: SDIO
+  connector: J4
+  fpga_bank: TL1_TL5
+  source_refs:
+  - schematic-p07
+  - ug-p19
+  validation_state: CONFIRMED
+  protocol: SDIO
+  direction: INOUT
+  endpoints:
+  - fpga:bank TL1_TL5
+  - J4
+- id: rgmii-ethernet
+  type: ETHERNET
+  phy: U29
+  fpga_banks:
+  - BR0
+  - BR1
+  source_refs:
+  - schematic-p18
+  - ug-p38
+  - ug-p39
+  validation_state: CONFIRMED
+  protocol: RGMII
+  direction: INOUT
+  endpoints:
+  - fpga:banks BR0/BR1
+  - U29
+- id: jtag
+  type: JTAG
+  debug_device: U25
+  connector: J16
+  source_refs:
+  - schematic-p17
+  - ug-p37
+  validation_state: CONFIRMED
+  protocol: JTAG
+  direction: INOUT
+  endpoints:
+  - U25:FT4232H
+  - fpga:bank BR4 + J16
+- id: configuration-spi
+  type: SPI
+  mode: SPI_ACTIVE
+  max_width: 8
+  devices:
+  - U13
+  - U14
+  notes: SPI active x1/x4/x8 through the JTAG bridge; x2 is not supported by the fitted flashes and remote/internal
+    reconfiguration is not supported.
+  source_refs:
+  - ug-p09
+  - schematic-p05
+  validation_state: CONFIRMED
+  protocol: SPI (configuration)
+  direction: INOUT
+  endpoints:
+  - fpga:bank 4B configuration pins
+  - U13/U14
+power_domains:
+- id: vcc-12v
+  source: DC jack / ATX 12 V input
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 12.0 V
+  consumers:
+  - U1
+  - U2
+  - U6
+  - U7
+  - U8
+- id: vcc-5v
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 5.0 V
+  consumers:
+  - board peripherals
+- id: vcc-3v3
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 3.3 V
+  consumers:
+  - VCCIO 3.3 V banks
+  - FMC VADJ source
+  - USB/JTAG
+- id: vcc-1v8
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - VCCIO 1.8 V banks
+  - VCCAUX / VDDA_H
+  - QSE / MIPI I/O
+- id: vcc-1v2
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 1.2 V
+  consumers:
+  - LPDDR4 VDD1 / VDD2
+- id: vcc-1v1
+  source_refs:
+  - schematic-p03
+  - ug-p09
+  validation_state: CONFIRMED
+  voltage: 1.1 V
+  consumers:
+  - VDDA_C / VDDA_D
+  - DDR_VDDQ source
+- id: vcc-0v95
+  notes: VCCA_BL/BR/TL/TR bank supply.
+  source_refs:
+  - schematic-p03
+  - schematic-p11
+  validation_state: CONFIRMED
+  voltage: 0.95 V
+  consumers:
+  - VCCA_BL/BR/TL/TR
+- id: vcc-0v85
+  notes: FPGA core, VDD_PLL and VCC_SERDES.
+  source_refs:
+  - schematic-p03
+  - schematic-p11
+  validation_state: CONFIRMED
+  voltage: 0.85 V
+  consumers:
+  - FPGA core
+  - VDD_PLL
+  - VCC_SERDES
+- id: ddr-vddq
+  notes: LPDDR4 VDDQ / VDDQ_CK; the exact rail voltage follows the fitted LPDDR4 variant and was not independently
+    measured.
+  source_refs:
+  - schematic-p11
+  validation_state: UNVERIFIED
+  voltage: 1.1 V
+  consumers:
+  - LPDDR4 VDDQ
+- id: vccio-qse
+  selectable_v:
+  - 1.8
+  - 3.3
+  jumper: J6
+  banks:
+  - BL1
+  - BL3
+  - TL0
+  source_refs:
+  - schematic-p12
+  - ug-p19
+  - ug-p37
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - BL1/BL3/TL0 VCCIO
+- id: vccio-mipi
+  selectable_v:
+  - 1.8
+  - 1.2
+  jumper: J7
+  banks:
+  - 4D
+  source_refs:
+  - schematic-p12
+  - ug-p20
+  - ug-p37
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - 4D VCCIO
+- id: vccio-bl0
+  selectable_v:
+  - 1.8
+  - 3.3
+  jumper: J18
+  banks:
+  - BL0
+  source_refs:
+  - schematic-p12
+  - ug-p37
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - BL0 VCCIO
+- id: fmc-vadj
+  selectable_v:
+  - 1.8
+  - 1.5
+  - 1.35
+  - 1.2
+  jumper: J3
+  banks:
+  - 2A
+  - 2B
+  - 2C
+  source_refs:
+  - schematic-p12
+  - ug-p37
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - 2A/2B/2C VCCIO
+- id: vqps
+  jumper: J5
+  source_refs:
+  - schematic-p12
+  - ug-p37
+  validation_state: CONFIRMED
+  voltage: 1.8 V
+  consumers:
+  - VQPS pin
+clocks:
+- id: clk-25m-0
+  fpga_pin: TR1_GPIOR_97
+  function: MIPI2 PLL reference
+  source_refs:
+  - ug-p10
+  - schematic-p06
+  validation_state: CONFIRMED
+  frequency: 25.0 MHz
+  consumers:
+  - MIPI2 PLL
+- id: clk-25m-1
+  fpga_pin: TL1_GPIOL_46
+  function: MIPI1 PLL reference
+  source_refs:
+  - ug-p10
+  - schematic-p07
+  validation_state: CONFIRMED
+  frequency: 25.0 MHz
+  consumers:
+  - MIPI1 PLL
+- id: clk-25m-2
+  fpga_pin: TR1_GPIOR_88
+  function: PLLIN1
+  source_refs:
+  - ug-p10
+  - schematic-p06
+  validation_state: CONFIRMED
+  frequency: 25.0 MHz
+  consumers:
+  - PLLIN1
+- id: clk-25m-3
+  fpga_pin: BL2_GPIOL_23
+  function: MIPI0 PLL reference
+  source_refs:
+  - ug-p10
+  - schematic-p05
+  validation_state: CONFIRMED
+  frequency: 25.0 MHz
+  consumers:
+  - MIPI0 PLL
+- id: clk-33m33
+  fpga_pin: BR1_GPIOR_145
+  function: PLLIN1
+  notes: OOB design clock gpio_inst3 / pll_inst2 reference (33.33 MHz).
+  source_refs:
+  - ug-p10
+  - schematic-p06
+  - oob-peri-xml
+  validation_state: CONFIRMED
+  frequency: 33.33 MHz
+  consumers:
+  - PLLIN1
+  - OOB PLL pll_inst2
+- id: clk-74m25
+  fpga_pin: TR0_GPIOR_93
+  function: PLLIN1 / video clock
+  source_refs:
+  - ug-p10
+  - schematic-p07
+  validation_state: CONFIRMED
+  frequency: 74.25 MHz
+  consumers:
+  - PLLIN1
+  - video timing
+- id: clk-100m-0
+  fpga_pin: TL0_GPIOL_52
+  function: PLLIN1
+  source_refs:
+  - ug-p10
+  - schematic-p05
+  validation_state: CONFIRMED
+  frequency: 100.0 MHz
+  consumers:
+  - PLLIN1
+- id: clk-100m-1
+  fpga_pin: TR2_GPIOR_101
+  function: PLLIN1; OOB design PLL pllep reference
+  source_refs:
+  - ug-p10
+  - schematic-p06
+  - oob-peri-xml
+  validation_state: CONFIRMED
+  frequency: 100.0 MHz
+  consumers:
+  - PLLIN1
+  - OOB PLL pllep
+- id: clk-100m-2
+  fpga_pin: BL0_GPIOL_25
+  function: PLLIN1
+  source_refs:
+  - ug-p10
+  - schematic-p05
+  validation_state: CONFIRMED
+  frequency: 100.0 MHz
+  consumers:
+  - PLLIN1
+- id: clk-100m-hcsl
+  refdes: Y5
+  output: Q0_REFCLK1
+  notes: On-board 100 MHz HCSL oscillator feeding the PCIe quad reference.
+  source_refs:
+  - ug-p10
+  - schematic-p10
+  validation_state: CONFIRMED
+  frequency: 100.0 MHz
+  consumers:
+  - Q0_REFCLK1 (PCIe)
+- id: clk-156m25-hcsl
+  refdes: Y6
+  output: Q1_REFCLK0
+  source_refs:
+  - ug-p10
+  - schematic-p10
+  validation_state: CONFIRMED
+  frequency: 156.25 MHz
+  consumers:
+  - Q1_REFCLK0 (SFP+ quad)
+- id: clk-si5338
+  part: Si5338A-CUSTOM
+  i2c_address: '0x70'
+  outputs:
+  - Q1_REFCLK1
+  - Q2_REFCLK1
+  - Q3_REFCLK1
+  - FPGA_SI5338_CLK
+  source_refs:
+  - schematic-p10
+  - ug-p10
+  validation_state: CONFIRMED
+  frequency: UNVERIFIED
+  consumers:
+  - Q1/Q2/Q3_REFCLK1
+  - FPGA_SI5338_CLK
+- id: clk-12m-ftdi
+  refdes: Y8
+  part: YSX321SL12MHZ
+  function: FT4232H reference
+  source_refs:
+  - schematic-p17
+  validation_state: CONFIRMED
+  frequency: 12.0 MHz
+  consumers:
+  - U25 FT4232H
+- id: clk-25m-eth
+  refdes: Y9
+  function: Ethernet PHY reference
+  source_refs:
+  - schematic-p18
+  validation_state: CONFIRMED
+  frequency: 25.0 MHz
+  consumers:
+  - U29 RTL8211FI
+memories:
+- id: lpddr4-0
+  type: LPDDR4
+  device: U19
+  fpga_ddr_interface: DDR0
+  data_width: 32
+  source_refs:
+  - schematic-p08
+  - ug-p05
+  validation_state: CONFIRMED
+- id: lpddr4-1
+  type: LPDDR4
+  device: U20
+  fpga_ddr_interface: DDR1
+  data_width: 32
+  source_refs:
+  - schematic-p09
+  - ug-p05
+  validation_state: CONFIRMED
+- id: emmc-storage
+  type: eMMC
+  device: U15
+  capacity_gb: 8
+  source_refs:
+  - schematic-p05
+  - ug-p11
+  validation_state: CONFIRMED
+- id: config-flash-0
+  type: SPI_NOR
+  device: U13
+  capacity_mbit: 512
+  source_refs:
+  - schematic-p05
+  - ug-p09
+  validation_state: CONFIRMED
+- id: config-flash-1
+  type: SPI_NOR
+  device: U14
+  capacity_mbit: 512
+  source_refs:
+  - schematic-p05
+  validation_state: CONFIRMED
+debug_chains:
+- id: jtag-chain
+  type: JTAG
+  host: U25 (FT4232H)
+  fpga_pins:
+    TCK: H5
+    TDI: G5
+    TDO: J6
+    TMS: J5
+  header: J16
+  source_refs:
+  - schematic-p17
+  - ug-p37
+  validation_state: CONFIRMED
+- id: config-reset
+  type: RESET
+  signal: FPGA_CRESET_N
+  fpga_ball: G4
+  switch: SW2
+  notes: CRESET_N has a board pull-up; a press gives the required high-low-high transition.
+  source_refs:
+  - ug-p09
+  - schematic-p05
+  validation_state: CONFIRMED
+- id: config-done
+  type: STATUS
+  signal: CDONE
+  fpga_ball: F2
+  led: LED8
+  source_refs:
+  - ug-p09
+  - schematic-p05
+  validation_state: CONFIRMED
+capabilities:
+- id: pcie-endpoint
+  value: Gen4 x4 endpoint on quad Q0
+  source_refs:
+  - schematic-p13
+  - ug-p17
+  - oob-peri-xml
+  validation_state: CONFIRMED
+- id: serdes-quads
+  value: 4
+  source_refs:
+  - schematic-p10
+  - ug-p20
+  validation_state: CONFIRMED
+- id: sfp-ports
+  value: 4
+  source_refs:
+  - schematic-p14
+  - ug-p20
+  validation_state: CONFIRMED
+- id: mipi-hard-tx
+  value: 4
+  source_refs:
+  - ug-p05
+  - ug-p12
+  validation_state: CONFIRMED
+- id: mipi-hard-rx
+  value: 4
+  source_refs:
+  - ug-p05
+  - ug-p12
+  validation_state: CONFIRMED
+- id: user-leds
+  value: 6
+  source_refs:
+  - ug-p39
+  validation_state: CONFIRMED
+- id: user-buttons
+  value: 2
+  source_refs:
+  - ug-p40
+  validation_state: CONFIRMED
+- id: ethernet
+  value: 10/100/1000 RGMII via RTL8211FI
+  source_refs:
+  - ug-p38
+  - schematic-p18
+  validation_state: CONFIRMED
+- id: configuration-modes
+  value: JTAG; SPI active x1/x4/x8 via JTAG bridge
+  source_refs:
+  - ug-p09
+  validation_state: CONFIRMED
+cross_chip_links:
+- id: link-ddr0
+  from: fpga (bank DDR0)
+  to: U19
+  protocol: LPDDR4
+  width: 32
+  source_refs:
+  - schematic-p08
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-ddr1
+  from: fpga (bank DDR1)
+  to: U20
+  protocol: LPDDR4
+  width: 32
+  source_refs:
+  - schematic-p09
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-emmc
+  from: fpga (bank 4A)
+  to: U15
+  protocol: eMMC
+  source_refs:
+  - schematic-p05
+  - ug-p11
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-config-flash
+  from: fpga (bank 4B configuration pins)
+  to: U13/U14
+  protocol: SPI
+  source_refs:
+  - schematic-p05
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-rgmii
+  from: fpga (banks BR0/BR1)
+  to: U29
+  protocol: RGMII
+  source_refs:
+  - schematic-p18
+  - ug-p38
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-pcie
+  from: fpga (quad Q0)
+  to: P5
+  protocol: PCIe Gen4
+  lanes: 4
+  source_refs:
+  - schematic-p13
+  - ug-p17
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-sfp
+  from: fpga (quad Q1)
+  to: J9/J10/J11/J12
+  protocol: SerDes
+  lanes: 4
+  source_refs:
+  - schematic-p14
+  - ug-p20
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-fmca
+  from: fpga (quad Q3 + banks 2A/2B/2C)
+  to: J14
+  protocol: FMC
+  source_refs:
+  - schematic-p15
+  - ug-p23
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-fmcb
+  from: fpga (quad Q2)
+  to: J15
+  protocol: FMC
+  source_refs:
+  - schematic-p16
+  - ug-p30
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-qse
+  from: fpga (MIPI hard cores)
+  to: P1/P2/P3/P4
+  protocol: MIPI
+  source_refs:
+  - schematic-p06
+  - schematic-p07
+  - ug-p12
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED
+- id: link-jtag
+  from: U25
+  to: fpga
+  protocol: JTAG
+  source_refs:
+  - schematic-p17
+  - ug-p37
+  validation_state: CONFIRMED
+  direction: INOUT
+  validation_status: CONFIRMED

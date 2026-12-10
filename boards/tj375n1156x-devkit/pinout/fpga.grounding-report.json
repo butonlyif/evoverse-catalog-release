@@ -1,0 +1,4428 @@
+{
+  "part": "TJ375N1156X",
+  "pins_grounded": 516,
+  "pins_not_seen": [],
+  "pins_row_paired": 26,
+  "pins_total": 1156,
+  "pins_unattached": [
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "A1"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "A10"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "A11"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "A12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "A13"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "A14"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "A2"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "A8"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "A9"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AA1"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "AA10"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "AA11"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AA24"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AA25"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AA26"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "AA27"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AA29"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AA3"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AA30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AA31"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AA32"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AA34"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AA4"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AA5"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AA6"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "AA8"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "AA9"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB1"
+    },
+    {
+      "bank": "",
+      "page": 8,
+      "pin": "AB10"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "AB11"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB2"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AB23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AB24"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AB25"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AB27"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "AB28"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AB29"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB3"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AB30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AB32"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AB33"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "AB34"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB4"
+    },
+    {
+      "bank": "4D",
+      "page": 8,
+      "pin": "AB5"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB6"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB7"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AB8"
+    },
+    {
+      "bank": "BL2",
+      "page": 6,
+      "pin": "AB9"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC1"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "AC10"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "AC11"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC2"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AC23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AC25"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AC26"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AC27"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "AC28"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AC31"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AC32"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AC33"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC4"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC5"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC6"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AC7"
+    },
+    {
+      "bank": "BL2",
+      "page": 6,
+      "pin": "AC9"
+    },
+    {
+      "bank": "BL2",
+      "page": 6,
+      "pin": "AD10"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "AD11"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AD12"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AD2"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AD23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AD24"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AD25"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AD26"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AD28"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AD29"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AD3"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AD30"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AD31"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AD33"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AD34"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AD4"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AD5"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "AD7"
+    },
+    {
+      "bank": "BL2",
+      "page": 6,
+      "pin": "AD9"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AE1"
+    },
+    {
+      "bank": "BL2",
+      "page": 6,
+      "pin": "AE10"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AE11"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AE12"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AE2"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AE27"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "AE28"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AE3"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AE31"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AE32"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AE33"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AE34"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AE5"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AE6"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AE7"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AE8"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AF1"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AF10"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AF11"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AF18"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AF29"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AF3"
+    },
+    {
+      "bank": "2A",
+      "page": 4,
+      "pin": "AF31"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AF4"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AF5"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AF6"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AF8"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AF9"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AG1"
+    },
+    {
+      "bank": "BL0",
+      "page": 6,
+      "pin": "AG11"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AG13"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AG14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AG16"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AG19"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AG2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AG20"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AG3"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AG4"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AG6"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AG8"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AG9"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AH1"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH15"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH16"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH17"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH19"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AH2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AH20"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AH21"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AH22"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AH24"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AH4"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AH5"
+    },
+    {
+      "bank": "BL",
+      "page": 6,
+      "pin": "AH6"
+    },
+    {
+      "bank": "BL3",
+      "page": 6,
+      "pin": "AH7"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ10"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ12"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ13"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ14"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ15"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AJ17"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AJ18"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AJ19"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AJ20"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AJ28"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AJ32"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AJ9"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK1"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK10"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK11"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK13"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK14"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK15"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK16"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AK18"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK19"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK2"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AK21"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK24"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AK26"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AK27"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AK28"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK29"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK34"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK4"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK5"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK6"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK7"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AK8"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AK9"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL11"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL12"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL13"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL14"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL16"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL17"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AL18"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL22"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AL24"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AL26"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL27"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AL28"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AL29"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL3"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL4"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL6"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AL7"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AL8"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM1"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM10"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM11"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM12"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM15"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM17"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM19"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM20"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM22"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM25"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM26"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM27"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AM29"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM30"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM33"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AM5"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM6"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AM7"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN10"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN12"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN13"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN15"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN17"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN18"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN19"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN2"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN20"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN22"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN23"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN25"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN28"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN29"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN32"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN33"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AN34"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN4"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN5"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AN6"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AN8"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP1"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP10"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP11"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP12"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP13"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP15"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP16"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP17"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AP18"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP20"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP22"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP25"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP29"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP3"
+    },
+    {
+      "bank": "DDR1",
+      "page": 9,
+      "pin": "AP33"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP34"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP4"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP5"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP6"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP7"
+    },
+    {
+      "bank": "DDR0",
+      "page": 8,
+      "pin": "AP8"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "AP9"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "B1"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "B10"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "B11"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "B12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "B13"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "B14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B15"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B17"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B19"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B21"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B23"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B25"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B27"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B29"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B31"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "B33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "B34"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "B7"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "B8"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "B9"
+    },
+    {
+      "bank": "",
+      "page": 3,
+      "pin": "C22"
+    },
+    {
+      "bank": "",
+      "page": 3,
+      "pin": "C26"
+    },
+    {
+      "bank": "",
+      "page": 3,
+      "pin": "C4"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "C7"
+    },
+    {
+      "bank": "Q1",
+      "page": 8,
+      "pin": "D11"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "D12"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "D13"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "D14"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "D2"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "D3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "D33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "D34"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "D4"
+    },
+    {
+      "bank": "Q1",
+      "page": 8,
+      "pin": "D9"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "E1"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E10"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E12"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "E13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E16"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E18"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E20"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E22"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E24"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E26"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E28"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "E3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E30"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E32"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "E33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "E34"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E6"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "E8"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "E9"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "F10"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "F12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "F13"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "F14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F15"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F17"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F19"
+    },
+    {
+      "bank": "4A",
+      "page": 3,
+      "pin": "F2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F21"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F23"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F24"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F25"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F26"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F27"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F28"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F29"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "F3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F30"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F31"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F32"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "F33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "F34"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "F5"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F6"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "F7"
+    },
+    {
+      "bank": "Q0",
+      "page": 8,
+      "pin": "F8"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "G1"
+    },
+    {
+      "bank": "Q0",
+      "page": 5,
+      "pin": "G10"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "G12"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "G13"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "G14"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "G2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "G23"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "G24"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "G26"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "G27"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "G28"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "G29"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "G3"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "G30"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "G31"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "G33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "G34"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "G4"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "G5"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "G6"
+    },
+    {
+      "bank": "Q0",
+      "page": 8,
+      "pin": "G8"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 8,
+      "pin": "G9"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "H1"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "H12"
+    },
+    {
+      "bank": "Q1",
+      "page": 5,
+      "pin": "H13"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "H14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H15"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H19"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "H2"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H23"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "H25"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "H26"
+    },
+    {
+      "bank": "TR5",
+      "page": 7,
+      "pin": "H27"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "H28"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H29"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "H3"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "H30"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "H31"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "H32"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "H33"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H34"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "H4"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "H5"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H6"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "H7"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 8,
+      "pin": "H8"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "J1"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "J10"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "J12"
+    },
+    {
+      "bank": "Q0_Q1",
+      "page": 5,
+      "pin": "J13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "J14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J16"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J18"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J20"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J21"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J22"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J23"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "J24"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "J25"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J27"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "J28"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "J29"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "J30"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "J31"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "J32"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "J33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "J34"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "J4"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "J5"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "K10"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "K12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "K13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "K14"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "K17"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "K19"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "K2"
+    },
+    {
+      "bank": "TR2",
+      "page": 7,
+      "pin": "K24"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "K25"
+    },
+    {
+      "bank": "TR2",
+      "page": 7,
+      "pin": "K26"
+    },
+    {
+      "bank": "TR3",
+      "page": 7,
+      "pin": "K27"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "K29"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "K3"
+    },
+    {
+      "bank": "",
+      "page": 12,
+      "pin": "K30"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "K32"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "K33"
+    },
+    {
+      "bank": "TR",
+      "page": 7,
+      "pin": "K34"
+    },
+    {
+      "bank": "",
+      "page": 8,
+      "pin": "K4"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "K5"
+    },
+    {
+      "bank": "BR3",
+      "page": 5,
+      "pin": "K6"
+    },
+    {
+      "bank": "BR3",
+      "page": 5,
+      "pin": "K7"
+    },
+    {
+      "bank": "BR3",
+      "page": 5,
+      "pin": "K8"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "K9"
+    },
+    {
+      "bank": "BR4",
+      "page": 7,
+      "pin": "L11"
+    },
+    {
+      "bank": "BR",
+      "page": 10,
+      "pin": "L12"
+    },
+    {
+      "bank": "",
+      "page": 10,
+      "pin": "L13"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L15"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L16"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L17"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L19"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L20"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "L21"
+    },
+    {
+      "bank": "TR2",
+      "page": 7,
+      "pin": "L22"
+    },
+    {
+      "bank": "TR2",
+      "page": 7,
+      "pin": "L23"
+    },
+    {
+      "bank": "TR2",
+      "page": 7,
+      "pin": "L24"
+    },
+    {
+      "bank": "TR2",
+      "page": 14,
+      "pin": "L25"
+    },
+    {
+      "bank": "TR1",
+      "page": 14,
+      "pin": "L26"
+    },
+    {
+      "bank": "TR3",
+      "page": 14,
+      "pin": "L27"
+    },
+    {
+      "bank": "",
+      "page": 14,
+      "pin": "L28"
+    },
+    {
+      "bank": "2E",
+      "page": 14,
+      "pin": "L29"
+    },
+    {
+      "bank": "4A",
+      "page": 5,
+      "pin": "L3"
+    },
+    {
+      "bank": "2E",
+      "page": 14,
+      "pin": "L30"
+    },
+    {
+      "bank": "2E",
+      "page": 14,
+      "pin": "L31"
+    },
+    {
+      "bank": "TR",
+      "page": 14,
+      "pin": "L32"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "L34"
+    },
+    {
+      "bank": "4A",
+      "page": 3,
+      "pin": "L5"
+    },
+    {
+      "bank": "BR3",
+      "page": 3,
+      "pin": "L7"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M1"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "M10"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "M11"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "M12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "M13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "M14"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "M16"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "M18"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M2"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "M20"
+    },
+    {
+      "bank": "TR0",
+      "page": 7,
+      "pin": "M22"
+    },
+    {
+      "bank": "TR0",
+      "page": 7,
+      "pin": "M23"
+    },
+    {
+      "bank": "TR0",
+      "page": 7,
+      "pin": "M24"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "M25"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "M27"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "M28"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M3"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "M30"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "M32"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "M33"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "M34"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M4"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M5"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "M6"
+    },
+    {
+      "bank": "BR3",
+      "page": 5,
+      "pin": "M7"
+    },
+    {
+      "bank": "BR3",
+      "page": 5,
+      "pin": "M8"
+    },
+    {
+      "bank": "BR4",
+      "page": 5,
+      "pin": "M9"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N1"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "N10"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "N11"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "N12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "N13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "N14"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "N15"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "N17"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "N19"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N2"
+    },
+    {
+      "bank": "TR0",
+      "page": 7,
+      "pin": "N22"
+    },
+    {
+      "bank": "TR0",
+      "page": 7,
+      "pin": "N24"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "N25"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "N26"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "N27"
+    },
+    {
+      "bank": "TR1",
+      "page": 7,
+      "pin": "N28"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N3"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "N30"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "N31"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "N32"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "N33"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N4"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N5"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "N6"
+    },
+    {
+      "bank": "BR1",
+      "page": 5,
+      "pin": "N7"
+    },
+    {
+      "bank": "BR1",
+      "page": 5,
+      "pin": "N8"
+    },
+    {
+      "bank": "BR1",
+      "page": 5,
+      "pin": "N9"
+    },
+    {
+      "bank": "",
+      "page": 6,
+      "pin": "P1"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "P11"
+    },
+    {
+      "bank": "BR0",
+      "page": 5,
+      "pin": "P12"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "P13"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "P14"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "P16"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "P18"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "P20"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "P23"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "P24"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "P25"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "P26"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P28"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P29"
+    },
+    {
+      "bank": "4B",
+      "page": 7,
+      "pin": "P3"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P30"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P31"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P33"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "P34"
+    },
+    {
+      "bank": "4B",
+      "page": 7,
+      "pin": "P4"
+    },
+    {
+      "bank": "",
+      "page": 5,
+      "pin": "P6"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "P7"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "P8"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "P9"
+    },
+    {
+      "bank": "",
+      "page": 3,
+      "pin": "R13"
+    },
+    {
+      "bank": "2E",
+      "page": 3,
+      "pin": "R31"
+    },
+    {
+      "bank": "4C",
+      "page": 3,
+      "pin": "R7"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "T1"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "T10"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "T11"
+    },
+    {
+      "bank": "4C",
+      "page": 8,
+      "pin": "T12"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "T14"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "T16"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "T18"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "T20"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "T22"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "T24"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "T25"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "T26"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "T27"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "T29"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "T3"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "T30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "T31"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "T32"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "T34"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "T4"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "T5"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "T9"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "U11"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "U13"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "U15"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "U19"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "U22"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "U23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "U24"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "U25"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "U27"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "U28"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "U30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "U32"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "U33"
+    },
+    {
+      "bank": "2E",
+      "page": 4,
+      "pin": "U34"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "U7"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "U8"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "V1"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "V10"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "V11"
+    },
+    {
+      "bank": "SOC",
+      "page": 8,
+      "pin": "V12"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "V14"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "V16"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "V18"
+    },
+    {
+      "bank": "4B",
+      "page": 5,
+      "pin": "V2"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "V20"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "V23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "V25"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "V26"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "V27"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "V28"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "V30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "V31"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "V32"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "V33"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "V4"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "V5"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "V6"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "V7"
+    },
+    {
+      "bank": "4C",
+      "page": 8,
+      "pin": "V8"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "V9"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "W10"
+    },
+    {
+      "bank": "",
+      "page": 8,
+      "pin": "W11"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "W2"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "W20"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "W23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "W24"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "W25"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "W26"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W28"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W29"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "W3"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W30"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W31"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W33"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "W34"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "W4"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "W5"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "W7"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "W8"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "W9"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "Y1"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "Y10"
+    },
+    {
+      "bank": "BL1",
+      "page": 6,
+      "pin": "Y11"
+    },
+    {
+      "bank": "",
+      "page": 8,
+      "pin": "Y12"
+    },
+    {
+      "bank": "",
+      "page": 11,
+      "pin": "Y13"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "Y2"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "Y23"
+    },
+    {
+      "bank": "2B",
+      "page": 4,
+      "pin": "Y24"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "Y26"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "Y27"
+    },
+    {
+      "bank": "2D",
+      "page": 4,
+      "pin": "Y28"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "Y29"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "Y3"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "Y31"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "Y32"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "Y33"
+    },
+    {
+      "bank": "2C",
+      "page": 4,
+      "pin": "Y34"
+    },
+    {
+      "bank": "4D",
+      "page": 5,
+      "pin": "Y5"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "Y7"
+    },
+    {
+      "bank": "4C",
+      "page": 5,
+      "pin": "Y8"
+    }
+  ],
+  "policy": "candidate rows are UNVERIFIED; BOARD_NC claims still need an explicit schematic NC marker and DEVICE_NC needs the exact device authority (SKILL.md package-audit rules)",
+  "rows": 516,
+  "unattached_labels": [
+    "ACBUS0@p17",
+    "ACBUS1@p17",
+    "ACBUS2@p17",
+    "ACBUS3@p17",
+    "ACBUS4@p17",
+    "ACBUS5@p17",
+    "ACBUS6@p17",
+    "ACBUS7@p17",
+    "ADBUS0@p17",
+    "ADBUS1@p17",
+    "ADBUS2@p17",
+    "ADBUS3@p17",
+    "ADBUS4@p17",
+    "ADBUS5@p17",
+    "ADBUS6@p17",
+    "ADBUS7@p17",
+    "AGND@p3",
+    "ASP-134486-01@p15",
+    "AVDD10_1@p18",
+    "AVDD10_2@p18",
+    "AVDD10_3@p18",
+    "AVDD33_1@p18",
+    "AVDD33_2@p18",
+    "AVDD_3V3_PHY@p18",
+    "BCBUS0@p17",
+    "BCBUS1@p17",
+    "BCBUS2@p17",
+    "BCBUS3@p17",
+    "BCBUS4@p17",
+    "BCBUS5@p17",
+    "BCBUS6@p17",
+    "BCBUS7@p17",
+    "BDBUS0@p17",
+    "BDBUS1@p17",
+    "BDBUS2@p17",
+    "BDBUS3@p17",
+    "BDBUS4@p17",
+    "BDBUS5@p17",
+    "BDBUS6@p17",
+    "BDBUS7@p17",
+    "BLM18KG121TN1D@p3",
+    "BLM21SN300SN1D@p11",
+    "CA0_A@p8",
+    "CA0_B@p8",
+    "CA1_A@p8",
+    "CA1_B@p8",
+    "CA2_B@p8",
+    "CA3_A@p8",
+    "CA3_B@p8",
+    "CA4_B@p8",
+    "CA5_B@p8",
+    "CAGE_GND@p14",
+    "CAGE_GND_A@p14",
+    "CD@p7",
+    "CD/DAT3@p7",
+    "CDONE@p5",
+    "CE@p17",
+    "CKE0_A@p8",
+    "CKE0_B@p8",
+    "CKE1_A@p8",
+    "CKE1_B@p8",
+    "CK_C_B@p8",
+    "CK_T_B@p8",
+    "CLK@p7",
+    "CLK-@p10",
+    "CLK0_M2C_N@p15",
+    "CLK0_M2C_P@p15",
+    "CLK1_M2C_N@p15",
+    "CLK1_M2C_P@p15",
+    "CLK2_BIDIR_N@p15",
+    "CLK2_BIDIR_P@p15",
+    "CLK3_BIDIR_N@p15",
+    "CLK3_BIDIR_P@p15",
+    "CLKIN_N@p10",
+    "CLKIN_P@p10",
+    "CLKOUT@p18",
+    "CLK_100M@p7",
+    "CLK_100M_1@p7",
+    "CLK_100M_2@p6",
+    "CLK_100M_N@p10",
+    "CLK_100M_P@p10",
+    "CLK_156.25M_N@p10",
+    "CLK_156.25M_P@p10",
+    "CLK_25M@p7",
+    "CLK_25M_0@p7",
+    "CLK_25M_1@p7",
+    "CLK_25M_2@p7",
+    "CLK_25M_3@p6",
+    "CLK_33.33M@p6",
+    "CLK_74.25M@p7",
+    "CLK_DIR@p15",
+    "CLOCK_I2C_SCL@p6",
+    "CLOCK_I2C_SDA@p6",
+    "CMD@p7",
+    "CON@p12",
+    "CRESET_JTAG_N@p5",
+    "CS@p17",
+    "CS#@p5",
+    "CS0_A@p8",
+    "CS0_B@p8",
+    "CS1_A@p8",
+    "CS1_B@p8",
+    "Config.@p18",
+    "DC-053D-25A@p3",
+    "DDR0_A0@p8",
+    "DDR0_A1@p8",
+    "DDR0_A2@p8",
+    "DDR0_A3@p8",
+    "DDR0_A4@p8",
+    "DDR0_A5@p8",
+    "DDR0_CKE0@p8",
+    "DDR0_CK_P@p8",
+    "DDR0_CS_0_A@p8",
+    "DDR0_CS_0_B@p8",
+    "DDR0_CS_1_A@p8",
+    "DDR0_CS_1_B@p8",
+    "DDR0_DM0@p8",
+    "DDR0_DM1@p8",
+    "DDR0_DM2@p8",
+    "DDR0_DM3@p8",
+    "DDR0_DQ0@p8",
+    "DDR0_DQ1@p8",
+    "DDR0_DQ12@p8",
+    "DDR0_DQ13@p8",
+    "DDR0_DQ14@p8",
+    "DDR0_DQ16@p8",
+    "DDR0_DQ17@p8",
+    "DDR0_DQ18@p8",
+    "DDR0_DQ19@p8",
+    "DDR0_DQ2@p8",
+    "DDR0_DQ20@p8",
+    "DDR0_DQ21@p8",
+    "DDR0_DQ22@p8",
+    "DDR0_DQ24@p8",
+    "DDR0_DQ25@p8",
+    "DDR0_DQ26@p8",
+    "DDR0_DQ27@p8",
+    "DDR0_DQ28@p8",
+    "DDR0_DQ30@p8",
+    "DDR0_DQ5@p8",
+    "DDR0_DQ6@p8",
+    "DDR0_DQ8@p8",
+    "DDR0_DQS0_N@p8",
+    "DDR0_DQS0_P@p8",
+    "DDR0_DQS2_N@p8",
+    "DDR0_DQS2_P@p8",
+    "DDR0_DQS3_N@p8",
+    "DDR0_DQS3_P@p8",
+    "DDR1_A0@p9",
+    "DDR1_CKE1@p9",
+    "DDR1_CK_P@p9",
+    "DDR1_CS_1_A@p9",
+    "DDR1_DM1@p9",
+    "DDR1_DQ0@p9",
+    "DDR1_DQ1@p9",
+    "DDR1_DQ10@p9",
+    "DDR1_DQ11@p9",
+    "DDR1_DQ12@p9",
+    "DDR1_DQ13@p9",
+    "DDR1_DQ14@p9",
+    "DDR1_DQ16@p9",
+    "DDR1_DQ17@p9",
+    "DDR1_DQ18@p9",
+    "DDR1_DQ19@p9",
+    "DDR1_DQ2@p9",
+    "DDR1_DQ20@p9",
+    "DDR1_DQ21@p9",
+    "DDR1_DQ22@p9",
+    "DDR1_DQ24@p9",
+    "DDR1_DQ25@p9",
+    "DDR1_DQ26@p9",
+    "DDR1_DQ27@p9",
+    "DDR1_DQ28@p9",
+    "DDR1_DQ29@p9",
+    "DDR1_DQ3@p9",
+    "DDR1_DQ30@p9",
+    "DDR1_DQ4@p9",
+    "DDR1_DQ5@p9",
+    "DDR1_DQ6@p9",
+    "DDR1_DQ8@p9",
+    "DDR1_DQ9@p9",
+    "DDR1_DQS0_P@p9",
+    "DI@p17",
+    "DM@p17",
+    "DMI0_A@p8",
+    "DMI0_B@p8",
+    "DMI1_A@p8",
+    "DMI1_B@p8",
+    "DNC@p3",
+    "DNU_10@p8",
+    "DNU_11@p8",
+    "DNU_12@p8",
+    "DNU_2@p8",
+    "DNU_3@p8",
+    "DNU_4@p8",
+    "DNU_5@p8",
+    "DNU_6@p8",
+    "DNU_7@p8",
+    "DNU_8@p8",
+    "DNU_9@p8",
+    "DO@p17",
+    "DP@p17",
+    "DP0_C2M_N@p15",
+    "DP0_C2M_P@p15",
+    "DP0_M2C_N@p15",
+    "DP0_M2C_P@p15",
+    "DP1_C2M_N@p15",
+    "DP1_C2M_P@p15",
+    "DP1_M2C_N@p15",
+    "DP1_M2C_P@p15",
+    "DP2_C2M_N@p15",
+    "DP2_C2M_P@p15",
+    "DP2_M2C_N@p15",
+    "DP2_M2C_P@p15",
+    "DP3_C2M_N@p15",
+    "DP3_C2M_P@p15",
+    "DP3_M2C_N@p15",
+    "DP3_M2C_P@p15",
+    "DP4_C2M_N@p15",
+    "DP4_C2M_P@p15",
+    "DP4_M2C_N@p15",
+    "DP4_M2C_P@p15",
+    "DP5_C2M_N@p15",
+    "DP5_C2M_P@p15",
+    "DP5_M2C_N@p15",
+    "DP5_M2C_P@p15",
+    "DP6_C2M_N@p15",
+    "DP6_C2M_P@p15",
+    "DP6_M2C_N@p15",
+    "DP6_M2C_P@p15",
+    "DP7_C2M_N@p15",
+    "DP7_C2M_P@p15",
+    "DP7_M2C_N@p15",
+    "DP7_M2C_P@p15",
+    "DP8_C2M_N@p15",
+    "DP8_C2M_P@p15",
+    "DP8_M2C_N@p15",
+    "DP8_M2C_P@p15",
+    "DP9_C2M_N@p15",
+    "DP9_C2M_P@p15",
+    "DP9_M2C_N@p15",
+    "DP9_M2C_P@p15",
+    "DQ0_A@p8",
+    "DQ10_A@p8",
+    "DQ10_B@p8",
+    "DQ11_A@p8",
+    "DQ11_B@p8",
+    "DQ12_A@p8",
+    "DQ12_B@p8",
+    "DQ13_A@p8",
+    "DQ13_B@p8",
+    "DQ14_A@p8",
+    "DQ14_B@p8",
+    "DQ15_A@p8",
+    "DQ15_B@p8",
+    "DQ1_A@p8",
+    "DQ1_B@p8",
+    "DQ2_A@p8",
+    "DQ2_B@p8",
+    "DQ3_A@p8",
+    "DQ3_B@p8",
+    "DQ4_A@p8",
+    "DQ4_B@p8",
+    "DQ5_A@p8",
+    "DQ5_B@p8",
+    "DQ6_A@p8",
+    "DQ6_B@p8",
+    "DQ7_A@p8",
+    "DQ7_B@p8",
+    "DQ8_A@p8",
+    "DQ8_B@p8",
+    "DQ9_A@p8",
+    "DQ9_B@p8",
+    "DQS0_C_A@p8",
+    "DQS0_C_B@p8",
+    "DQS0_T_A@p8",
+    "DQS0_T_B@p8",
+    "DQS1_C_A@p8",
+    "DQS1_C_B@p8",
+    "DQS1_T_A@p8",
+    "DQS1_T_B@p8",
+    "DS18B20U@p7",
+    "DVDD10@p18",
+    "DVDD33@p18",
+    "DVDD_ETHIO@p18",
+    "DVDD_RG@p18",
+    "EECLK@p17",
+    "EECS@p17",
+    "EEDTA@p17",
+    "EMMC_CLK@p5",
+    "EMMC_CMD@p5",
+    "EMMC_DATA1@p5",
+    "EMMC_DATA2@p5",
+    "EMMC_DATA3@p5",
+    "EMMC_DATA4@p5",
+    "EMMC_DATA5@p5",
+    "EMMC_DATA6@p5",
+    "EMMC_DATA7@p5",
+    "EMMC_RSTn@p5",
+    "EN@p3",
+    "EN_12V@p3",
+    "EP@p5",
+    "EPAD@p10",
+    "ETH_CLK@p6",
+    "ETH_INT@p6",
+    "ETH_MDC@p5",
+    "ETH_MDIO@p5",
+    "ETH_RSTN@p6",
+    "Enable/Disable@p18",
+    "FDBK_N@p10",
+    "FDBK_P@p10",
+    "FMCA_C2M_PG@p7",
+    "FMCA_CLK0_M2C_N@p4",
+    "FMCA_CLK0_M2C_P@p4",
+    "FMCA_CLK1_M2C_N@p4",
+    "FMCA_CLK1_M2C_P@p4",
+    "FMCA_DP0_C2M_N@p10",
+    "FMCA_DP0_C2M_P@p10",
+    "FMCA_DP0_M2C_N@p10",
+    "FMCA_DP0_M2C_P@p10",
+    "FMCA_DP1_C2M_N@p10",
+    "FMCA_DP1_C2M_P@p10",
+    "FMCA_DP1_M2C_N@p10",
+    "FMCA_DP1_M2C_P@p10",
+    "FMCA_DP2_C2M_N@p10",
+    "FMCA_DP2_C2M_P@p10",
+    "FMCA_DP2_M2C_N@p10",
+    "FMCA_DP2_M2C_P@p10",
+    "FMCA_DP3_C2M_N@p10",
+    "FMCA_DP3_C2M_P@p10",
+    "FMCA_DP3_M2C_N@p10",
+    "FMCA_DP3_M2C_P@p10",
+    "FMCA_GA0@p7",
+    "FMCA_GA1@p7",
+    "FMCA_GBTCLK_M2C_N@p10",
+    "FMCA_GBTCLK_M2C_P@p10",
+    "FMCA_LA0_CC_N@p4",
+    "FMCA_LA0_CC_P@p4",
+    "FMCA_LA10_N@p4",
+    "FMCA_LA10_P@p4",
+    "FMCA_LA11_N@p4",
+    "FMCA_LA11_P@p4",
+    "FMCA_LA12_N@p4",
+    "FMCA_LA12_P@p4",
+    "FMCA_LA13_N@p4",
+    "FMCA_LA13_P@p4",
+    "FMCA_LA14_N@p4",
+    "FMCA_LA14_P@p4",
+    "FMCA_LA15_N@p4",
+    "FMCA_LA15_P@p4",
+    "FMCA_LA16_N@p4",
+    "FMCA_LA16_P@p4",
+    "FMCA_LA17_N@p4",
+    "FMCA_LA17_N_T@p15",
+    "FMCA_LA17_P@p4",
+    "FMCA_LA17_P_T@p15",
+    "FMCA_LA18_CC_N@p4",
+    "FMCA_LA18_CC_N_T@p15",
+    "FMCA_LA18_CC_P@p4",
+    "FMCA_LA18_CC_P_T@p15",
+    "FMCA_LA19_N@p4",
+    "FMCA_LA19_N_T@p15",
+    "FMCA_LA19_P@p4",
+    "FMCA_LA19_P_T@p15",
+    "FMCA_LA1_CC_N@p4",
+    "FMCA_LA1_CC_P@p4",
+    "FMCA_LA20_N@p4",
+    "FMCA_LA20_N_T@p15",
+    "FMCA_LA20_P@p4",
+    "FMCA_LA20_P_T@p15",
+    "FMCA_LA21_N@p4",
+    "FMCA_LA21_N_T@p15",
+    "FMCA_LA21_P@p4",
+    "FMCA_LA21_P_T@p15",
+    "FMCA_LA22_N@p4",
+    "FMCA_LA22_P@p4",
+    "FMCA_LA23_N@p4",
+    "FMCA_LA23_P@p4",
+    "FMCA_LA24_N@p4",
+    "FMCA_LA24_N_T@p15",
+    "FMCA_LA24_P@p4",
+    "FMCA_LA24_P_T@p15",
+    "FMCA_LA25_N@p4",
+    "FMCA_LA25_P@p4",
+    "FMCA_LA26_N@p4",
+    "FMCA_LA26_P@p4",
+    "FMCA_LA27_N@p4",
+    "FMCA_LA27_P@p4",
+    "FMCA_LA28_N@p4",
+    "FMCA_LA28_P@p4",
+    "FMCA_LA29_N@p4",
+    "FMCA_LA29_P@p4",
+    "FMCA_LA2_N@p4",
+    "FMCA_LA2_P@p4",
+    "FMCA_LA3_N@p4",
+    "FMCA_LA3_P@p4",
+    "FMCA_LA4_N@p4",
+    "FMCA_LA4_P@p4",
+    "FMCA_LA5_N@p4",
+    "FMCA_LA5_P@p4",
+    "FMCA_LA6_N@p4",
+    "FMCA_LA6_P@p4",
+    "FMCA_LA7_N@p4",
+    "FMCA_LA7_P@p4",
+    "FMCA_LA8_N@p4",
+    "FMCA_LA8_P@p4",
+    "FMCA_LA9_N@p4",
+    "FMCA_LA9_P@p4",
+    "FMCA_PRSNT@p7",
+    "FMCA_SCL@p6",
+    "FMCA_SDA@p6",
+    "FMCB_C2M_PG@p7",
+    "FMCB_CLK0_M2C_N@p4",
+    "FMCB_CLK0_M2C_P@p4",
+    "FMCB_CLK1_M2C_N@p4",
+    "FMCB_CLK1_M2C_P@p4",
+    "FMCB_DP0_C2M_N@p10",
+    "FMCB_DP0_C2M_P@p10",
+    "FMCB_DP0_M2C_N@p10",
+    "FMCB_DP0_M2C_P@p10",
+    "FMCB_DP1_C2M_N@p10",
+    "FMCB_DP1_C2M_P@p10",
+    "FMCB_DP1_M2C_N@p10",
+    "FMCB_DP1_M2C_P@p10",
+    "FMCB_DP2_C2M_N@p10",
+    "FMCB_DP2_C2M_P@p10",
+    "FMCB_DP2_M2C_N@p10",
+    "FMCB_DP2_M2C_P@p10",
+    "FMCB_DP3_C2M_N@p10",
+    "FMCB_DP3_C2M_P@p10",
+    "FMCB_DP3_M2C_N@p10",
+    "FMCB_DP3_M2C_P@p10",
+    "FMCB_GA0@p7",
+    "FMCB_GA1@p7",
+    "FMCB_GBTCLK_M2C_N@p10",
+    "FMCB_GBTCLK_M2C_P@p10",
+    "FMCB_LA0_CC_N@p4",
+    "FMCB_LA0_CC_P@p4",
+    "FMCB_LA10_N@p4",
+    "FMCB_LA10_P@p4",
+    "FMCB_LA11_N@p4",
+    "FMCB_LA11_P@p4",
+    "FMCB_LA12_N@p4",
+    "FMCB_LA12_P@p4",
+    "FMCB_LA13_N@p4",
+    "FMCB_LA13_P@p4",
+    "FMCB_LA14_N@p4",
+    "FMCB_LA14_P@p4",
+    "FMCB_LA15_N@p4",
+    "FMCB_LA15_P@p4",
+    "FMCB_LA16_N@p4",
+    "FMCB_LA16_P@p4",
+    "FMCB_LA17_N@p4",
+    "FMCB_LA17_P@p4",
+    "FMCB_LA18_CC_N@p4",
+    "FMCB_LA18_CC_P@p4",
+    "FMCB_LA19_N@p4",
+    "FMCB_LA19_P@p4",
+    "FMCB_LA1_CC_N@p4",
+    "FMCB_LA1_CC_P@p4",
+    "FMCB_LA20_N@p4",
+    "FMCB_LA20_P@p4",
+    "FMCB_LA21_N@p4",
+    "FMCB_LA21_P@p4",
+    "FMCB_LA22_N@p4",
+    "FMCB_LA22_P@p4",
+    "FMCB_LA23_N@p4",
+    "FMCB_LA23_P@p4",
+    "FMCB_LA24_N@p4",
+    "FMCB_LA24_P@p4",
+    "FMCB_LA25_N@p4",
+    "FMCB_LA25_P@p4",
+    "FMCB_LA26_N@p4",
+    "FMCB_LA26_P@p4",
+    "FMCB_LA27_N@p4",
+    "FMCB_LA27_P@p4",
+    "FMCB_LA28_N@p4",
+    "FMCB_LA28_P@p4",
+    "FMCB_LA29_N@p4",
+    "FMCB_LA29_P@p4",
+    "FMCB_LA2_N@p4",
+    "FMCB_LA2_P@p4",
+    "FMCB_LA3_N@p4",
+    "FMCB_LA3_P@p4",
+    "FMCB_LA4_N@p4",
+    "FMCB_LA4_P@p4",
+    "FMCB_LA5_N@p4",
+    "FMCB_LA5_P@p4",
+    "FMCB_LA6_N@p4",
+    "FMCB_LA6_P@p4",
+    "FMCB_LA7_N@p4",
+    "FMCB_LA7_P@p4",
+    "FMCB_LA8_N@p4",
+    "FMCB_LA8_P@p4",
+    "FMCB_LA9_N@p4",
+    "FMCB_LA9_P@p4",
+    "FMCB_PRSNT@p7",
+    "FMCB_SCL@p7",
+    "FMCB_SDA@p7",
+    "FPGA@p8",
+    "FPGA_CCK@p5",
+    "FPGA_CDI0@p5",
+    "FPGA_CDI1@p5",
+    "FPGA_CDI2@p5",
+    "FPGA_CDI3@p5",
+    "FPGA_CDI4@p5",
+    "FPGA_CDI5@p5",
+    "FPGA_CDI6@p5",
+    "FPGA_CDI7@p5",
+    "FPGA_CDONE@p5",
+    "FPGA_CRESET_N@p5",
+    "FPGA_CSI@p5",
+    "FPGA_RST_D@p5",
+    "FPGA_SI5338_CLK_N@p5",
+    "FPGA_SI5338_CLK_P@p5",
+    "FPGA_SS@p5",
+    "FPGA_SSL@p5",
+    "FPGA_SSU@p5",
+    "FT_RST@p17",
+    "FX10_CCK@p15",
+    "FX10_CDI0@p15",
+    "FX10_CDI1@p15",
+    "FX10_CDI2@p15",
+    "FX10_CDI3@p15",
+    "FX10_CDI4@p15",
+    "FX10_CDI5@p15",
+    "FX10_CDI6@p15",
+    "FX10_CDI7@p15",
+    "FX10_CDONE@p15",
+    "FX10_CRESET_N@p15",
+    "FX10_CSI@p15",
+    "FX10_P0SCL@p6",
+    "FX10_P0SDA@p6",
+    "FX10_P1SCL@p6",
+    "FX10_P1SDA@p6",
+    "FX10_SSL_N@p15",
+    "FX10_SSU_N@p15",
+    "GBTCLK0_M2C_N@p15",
+    "GBTCLK0_M2C_P@p15",
+    "GBTCLK1_M2C_N@p15",
+    "GBTCLK1_M2C_P@p15",
+    "GND_1@p7",
+    "GND_2@p7",
+    "GND_3@p7",
+    "GND_4@p7",
+    "GND_CAGE@p14",
+    "GOSNS@p3",
+    "GPIOL_46/MIPI1_PLL_REFCLK@p7",
+    "GPIOR_140_PLLIN1@p6",
+    "GPIOR_141_PERST_Q0_N@p6",
+    "GPIOR_142_CLK8@p6",
+    "GPIOR_143_CLK9@p6",
+    "GPIOR_144_PERST_Q2_N@p6",
+    "GPIOR_145_PLLIN1@p6",
+    "GPIOR_150@p6",
+    "GPIOR_151@p6",
+    "GPIOR_152@p6",
+    "GPIOR_153@p6",
+    "GPIOR_154@p6",
+    "GPIOR_165_PLLIN1@p6",
+    "GPIOR_166@p6",
+    "GPIOR_167@p6",
+    "GPIOR_168@p6",
+    "GPIOR_169@p6",
+    "GPIOR_170@p6",
+    "GPIOR_171@p6",
+    "GPIOR_175@p6",
+    "GPIOR_176@p6",
+    "GPIOR_177@p6",
+    "GPIOR_178@p6",
+    "GPIOR_180@p6",
+    "GT-TC048D-H025-L1@p5",
+    "HA_N0_CC@p15",
+    "HA_N10@p15",
+    "HA_N11@p15",
+    "HA_N12@p15",
+    "HA_N13@p15",
+    "HA_N14@p15",
+    "HA_N15@p15",
+    "HA_N16@p15",
+    "HA_N17_CC@p15",
+    "HA_N18@p15",
+    "HA_N19@p15",
+    "HA_N1_CC@p15",
+    "HA_N2@p15",
+    "HA_N20@p15",
+    "HA_N21@p15",
+    "HA_N22@p15",
+    "HA_N23@p15",
+    "HA_N3@p15",
+    "HA_N4@p15",
+    "HA_N5@p15",
+    "HA_N6@p15",
+    "HA_N7@p15",
+    "HA_N8@p15",
+    "HA_N9@p15",
+    "HA_P0_CC@p15",
+    "HA_P10@p15",
+    "HA_P11@p15",
+    "HA_P12@p15",
+    "HA_P13@p15",
+    "HA_P14@p15",
+    "HA_P15@p15",
+    "HA_P16@p15",
+    "HA_P17_CC@p15",
+    "HA_P18@p15",
+    "HA_P19@p15",
+    "HA_P1_CC@p15",
+    "HA_P2@p15",
+    "HA_P20@p15",
+    "HA_P21@p15",
+    "HA_P22@p15",
+    "HA_P23@p15",
+    "HA_P3@p15",
+    "HA_P4@p15",
+    "HA_P5@p15",
+    "HA_P6@p15",
+    "HA_P7@p15",
+    "HA_P8@p15",
+    "HA_P9@p15",
+    "HB_N0_CC@p15",
+    "HB_N1@p15",
+    "HB_N10@p15",
+    "HB_N11@p15",
+    "HB_N12@p15",
+    "HB_N13@p15",
+    "HB_N14@p15",
+    "HB_N15@p15",
+    "HB_N16@p15",
+    "HB_N17_CC@p15",
+    "HB_N18@p15",
+    "HB_N19@p15",
+    "HB_N2@p15",
+    "HB_N20@p15",
+    "HB_N21@p15",
+    "HB_N3@p15",
+    "HB_N4@p15",
+    "HB_N5@p15",
+    "HB_N6_CC@p15",
+    "HB_N7@p15",
+    "HB_N8@p15",
+    "HB_N9@p15",
+    "HB_P0_CC@p15",
+    "HB_P1@p15",
+    "HB_P10@p15",
+    "HB_P11@p15",
+    "HB_P12@p15",
+    "HB_P13@p15",
+    "HB_P14@p15",
+    "HB_P15@p15",
+    "HB_P16@p15",
+    "HB_P17_CC@p15",
+    "HB_P18@p15",
+    "HB_P19@p15",
+    "HB_P2@p15",
+    "HB_P20@p15",
+    "HB_P21@p15",
+    "HB_P3@p15",
+    "HB_P4@p15",
+    "HB_P5@p15",
+    "HB_P6_CC@p15",
+    "HB_P7@p15",
+    "HB_P8@p15",
+    "HB_P9@p15",
+    "HCSL@p10",
+    "HOLE125@p19",
+    "HR911130A@p18",
+    "HS_MIPI_RXDN0@p5",
+    "HS_MIPI_RXDN1@p5",
+    "HS_MIPI_RXDN2@p5",
+    "HS_MIPI_RXDN3@p5",
+    "HS_MIPI_RXDN4@p5",
+    "HS_MIPI_RXDP0@p5",
+    "HS_MIPI_RXDP1@p5",
+    "HS_MIPI_RXDP2@p5",
+    "HS_MIPI_RXDP3@p5",
+    "HS_MIPI_RXDP4@p5",
+    "HS_MIPI_TXDN0@p5",
+    "HS_MIPI_TXDN1@p5",
+    "HS_MIPI_TXDN2@p5",
+    "HS_MIPI_TXDN3@p5",
+    "HS_MIPI_TXDN4@p5",
+    "HS_MIPI_TXDP0@p5",
+    "HS_MIPI_TXDP1@p5",
+    "HS_MIPI_TXDP2@p5",
+    "HS_MIPI_TXDP3@p5",
+    "HS_MIPI_TXDP4@p5",
+    "I2C_LSB@p10",
+    "INTB/PMEB@p18",
+    "INTERFACE@p8",
+    "JTAG_TCK@p13",
+    "JTAG_TDI@p13",
+    "JTAG_TDO@p13",
+    "JTAG_TMS@p13",
+    "JTAG_TRSTN@p13",
+    "July@p1",
+    "LA_N0_CC@p15",
+    "LA_N10@p15",
+    "LA_N11@p15",
+    "LA_N12@p15",
+    "LA_N13@p15",
+    "LA_N14@p15",
+    "LA_N15@p15",
+    "LA_N16@p15",
+    "LA_N17@p15",
+    "LA_N18_CC@p15",
+    "LA_N19@p15",
+    "LA_N1_CC@p15",
+    "LA_N2@p15",
+    "LA_N20@p15",
+    "LA_N21@p15",
+    "LA_N22@p15",
+    "LA_N23@p15",
+    "LA_N24@p15",
+    "LA_N25@p15",
+    "LA_N26@p15",
+    "LA_N27@p15",
+    "LA_N28@p15",
+    "LA_N29@p15",
+    "LA_N3@p15",
+    "LA_N30@p15",
+    "LA_N31@p15",
+    "LA_N32@p15",
+    "LA_N33@p15",
+    "LA_N4@p15",
+    "LA_N5@p15",
+    "LA_N6@p15",
+    "LA_N7@p15",
+    "LA_N8@p15",
+    "LA_N9@p15",
+    "LA_P0_CC@p15",
+    "LA_P10@p15",
+    "LA_P11@p15",
+    "LA_P12@p15",
+    "LA_P13@p15",
+    "LA_P14@p15",
+    "LA_P15@p15",
+    "LA_P16@p15",
+    "LA_P17@p15",
+    "LA_P18_CC@p15",
+    "LA_P19@p15",
+    "LA_P1_CC@p15",
+    "LA_P2@p15",
+    "LA_P20@p15",
+    "LA_P21@p15",
+    "LA_P22@p15",
+    "LA_P23@p15",
+    "LA_P24@p15",
+    "LA_P25@p15",
+    "LA_P26@p15",
+    "LA_P27@p15",
+    "LA_P28@p15",
+    "LA_P29@p15",
+    "LA_P3@p15",
+    "LA_P30@p15",
+    "LA_P31@p15",
+    "LA_P32@p15",
+    "LA_P33@p15",
+    "LA_P4@p15",
+    "LA_P5@p15",
+    "LA_P6@p15",
+    "LA_P7@p15",
+    "LA_P8@p15",
+    "LA_P9@p15",
+    "LED-GREEN@p3",
+    "LED-RED@p5",
+    "LED0/CFG_EXT@p18",
+    "LED0_10M/CFG_EXT@p18",
+    "LED1/CFG_LDO0@p18",
+    "LED1_100M/CFG_LDO0@p18",
+    "LED2/CFG_LDO1@p18",
+    "LED2_1000M/CFG_LDO1@p18",
+    "LMK1C1104PWR@p7",
+    "LPDDR4/4X@p8",
+    "LQM21PZ4R7MGRD@p14",
+    "LVDS@p10",
+    "MDC@p18",
+    "MDIN0@p18",
+    "MDIN1@p18",
+    "MDIN2@p18",
+    "MDIN3@p18",
+    "MDIO@p18",
+    "MDIP0@p18",
+    "MDIP1@p18",
+    "MDIP2@p18",
+    "MDIP3@p18",
+    "MID@p3",
+    "MIPI0_RXDN0@p6",
+    "MIPI0_RXDN1@p6",
+    "MIPI0_RXDN2@p6",
+    "MIPI0_RXDN3@p6",
+    "MIPI0_RXDN4@p6",
+    "MIPI0_RXDP0@p6",
+    "MIPI0_RXDP1@p6",
+    "MIPI0_RXDP2@p6",
+    "MIPI0_RXDP3@p6",
+    "MIPI0_RXDP4@p6",
+    "MIPI0_TXDN0@p6",
+    "MIPI0_TXDN1@p6",
+    "MIPI0_TXDN2@p6",
+    "MIPI0_TXDN3@p6",
+    "MIPI0_TXDN4@p6",
+    "MIPI0_TXDP0@p6",
+    "MIPI0_TXDP1@p6",
+    "MIPI0_TXDP2@p6",
+    "MIPI0_TXDP3@p6",
+    "MIPI0_TXDP4@p6",
+    "MIPI2_RXDN0@p7",
+    "MIPI2_RXDN1@p7",
+    "MIPI2_RXDN2@p7",
+    "MIPI2_RXDN3@p7",
+    "MIPI2_RXDN4@p7",
+    "MIPI2_RXDP0@p7",
+    "MIPI2_RXDP1@p7",
+    "MIPI2_RXDP2@p7",
+    "MIPI2_RXDP3@p7",
+    "MIPI2_RXDP4@p7",
+    "MIPI2_TXDN0@p7",
+    "MIPI2_TXDN1@p7",
+    "MIPI2_TXDN2@p7",
+    "MIPI2_TXDN3@p7",
+    "MIPI2_TXDN4@p7",
+    "MIPI2_TXDP0@p7",
+    "MIPI2_TXDP1@p7",
+    "MIPI2_TXDP2@p7",
+    "MIPI2_TXDP3@p7",
+    "MIPI2_TXDP4@p7",
+    "MMBT3904T-7-F@p5",
+    "MOD_ABS@p14",
+    "NC@p3",
+    "NC_4@p8",
+    "NC_5@p8",
+    "NC_6@p8",
+    "NC_9@p8",
+    "ODT_CA_B@p8",
+    "OE@p6",
+    "OFF@p3",
+    "ON@p3",
+    "OSCI@p17",
+    "OSCO@p17",
+    "OUT@p6",
+    "P/N@p15",
+    "PAGE@p1",
+    "PCIE_EDGE_PERSTn@p6",
+    "PCIE_EDGE_REFCLK_N@p10",
+    "PCIE_EDGE_REFCLK_P@p10",
+    "PCIE_EDGE_WAKEn@p6",
+    "PCIE_PRSNT2n_x1@p13",
+    "PCIE_PRSNT2n_x4@p13",
+    "PCIE_RX0_N@p10",
+    "PCIE_RX0_P@p10",
+    "PCIE_RX1_N@p10",
+    "PCIE_RX1_P@p10",
+    "PCIE_RX2_N@p10",
+    "PCIE_RX2_P@p10",
+    "PCIE_RX3_N@p10",
+    "PCIE_RX3_P@p10",
+    "PCIE_TX0_C_N@p13",
+    "PCIE_TX0_N@p10",
+    "PCIE_TX0_P@p10",
+    "PCIE_TX1_C_N@p13",
+    "PCIE_TX1_N@p10",
+    "PCIE_TX1_P@p10",
+    "PCIE_TX2_C_N@p13",
+    "PCIE_TX2_N@p10",
+    "PCIE_TX2_P@p10",
+    "PCIE_TX3_C_N@p13",
+    "PCIE_TX3_N@p10",
+    "PCIE_TX3_P@p10",
+    "PCIE_X4@p13",
+    "PERST_N@p13",
+    "PGND@p3",
+    "PG_1V8@p3",
+    "PG_C2M@p15",
+    "PG_M2C@p15",
+    "PHASE@p3",
+    "PHYRSTB@p18",
+    "PHY_AD0@p18",
+    "PHY_AD1@p18",
+    "PHY_AD2@p18",
+    "PLLOFF@p18",
+    "POWER_ON_RESET_n@p5",
+    "PRSNT1_N@p13",
+    "PRSNT2_N_X1@p13",
+    "PRSNT2_N_X4@p13",
+    "PRSNT_M2C_L@p15",
+    "PVIN@p3",
+    "PWREN#@p17",
+    "Pincount@p15",
+    "Q0_CAL_RES@p10",
+    "Q0_REFCLK0_N@p10",
+    "Q0_REFCLK0_P@p10",
+    "Q0_REFCLK1_N@p10",
+    "Q0_REFCLK1_P@p10",
+    "Q0_RXDN0@p10",
+    "Q0_RXDN1@p10",
+    "Q0_RXDN2@p10",
+    "Q0_RXDN3@p10",
+    "Q0_RXDP0@p10",
+    "Q0_RXDP1@p10",
+    "Q0_RXDP2@p10",
+    "Q0_RXDP3@p10",
+    "Q0_TXDN0@p10",
+    "Q0_TXDN1@p10",
+    "Q0_TXDN2@p10",
+    "Q0_TXDP0@p10",
+    "Q0_TXDP1@p10",
+    "Q0_TXDP2@p10",
+    "Q0_TXDP3@p10",
+    "Q1_CAL_RES@p10",
+    "Q1_REFCLK0_N@p10",
+    "Q1_REFCLK0_P@p10",
+    "Q1_REFCLK1_N@p10",
+    "Q1_REFCLK1_P@p10",
+    "Q1_RXDN0@p10",
+    "Q1_RXDN1@p10",
+    "Q1_RXDN2@p10",
+    "Q1_RXDP0@p10",
+    "Q1_RXDP1@p10",
+    "Q1_RXDP2@p10",
+    "Q1_TXDN0@p10",
+    "Q1_TXDN1@p10",
+    "Q1_TXDN2@p10",
+    "Q1_TXDP0@p10",
+    "Q1_TXDP1@p10",
+    "Q1_TXDP2@p10",
+    "Q1_TXDP3@p10",
+    "Q2_REFCLK0_P@p10",
+    "Q2_TXDP0@p10",
+    "Q2_TXDP1@p10",
+    "Q2_TXDP2@p10",
+    "Q2_TXDP3@p10",
+    "Q3_REFCLK0_P@p10",
+    "Q3_TXDP0@p10",
+    "Q3_TXDP1@p10",
+    "Q3_TXDP2@p10",
+    "Q3_TXDP3@p10",
+    "QSE0_GPIO_1@p7",
+    "QSE0_GPIO_2@p7",
+    "QSE0_GPIO_3@p7",
+    "QSE0_GPIO_4@p7",
+    "QSE0_GPIO_5@p7",
+    "QSE0_GPIO_6@p7",
+    "QSE1_GPIO_1@p7",
+    "QSE1_GPIO_2@p7",
+    "QSE1_GPIO_3@p7",
+    "QSE1_GPIO_4@p7",
+    "QSE1_GPIO_6@p6",
+    "QSE2_GPIO_1@p6",
+    "QSE2_GPIO_2@p6",
+    "QSE2_GPIO_3@p6",
+    "QSE2_GPIO_4@p6",
+    "QSE2_GPIO_5@p6",
+    "QSE2_GPIO_6@p6",
+    "QSE3_GPIO_1@p6",
+    "QSE3_GPIO_2@p6",
+    "QSE3_GPIO_3@p6",
+    "QSE3_GPIO_4@p6",
+    "QSE3_GPIO_5@p6",
+    "QSE3_GPIO_6@p6",
+    "Quad@p10",
+    "RD_N@p14",
+    "RD_P@p14",
+    "REF@p17",
+    "REFCLK-@p13",
+    "REG_OUT/LDO_OUT@p18",
+    "REG_OUT_1.0V@p18",
+    "RESET#@p5",
+    "RESET_N@p8",
+    "RGMII0_CLK@p5",
+    "RGMII0_RXCK@p5",
+    "RGMII0_RXD0@p5",
+    "RGMII0_RXD1@p5",
+    "RGMII0_RXD2@p5",
+    "RGMII0_RXD3@p5",
+    "RGMII0_RXDV@p5",
+    "RGMII0_TXD0@p5",
+    "RGMII0_TXD1@p5",
+    "RGMII0_TXD2@p5",
+    "RGMII0_TXD3@p5",
+    "RGMII0_TXEN@p5",
+    "RS2166XC5@p15",
+    "RSET@p18",
+    "RSICV_TCK@p7",
+    "RSICV_TDI@p7",
+    "RSICV_TDO@p7",
+    "RSICV_TMS@p7",
+    "RSVD1@p13",
+    "RSVD2@p13",
+    "RSVD3@p13",
+    "RSVD4@p13",
+    "RSVD_GND@p10",
+    "RTL8211FI-CG@p18",
+    "RXC/PHYAD1@p18",
+    "RXCTL/PHY_AD2@p18",
+    "RXD0/RXDLY@p18",
+    "RXD1/TXDLY@p18",
+    "RXD2/PLLOFF@p18",
+    "RXD3/PHYAD0@p18",
+    "RXDLY@p18",
+    "RX_LOS@p14",
+    "SCL@p10",
+    "SCLK@p5",
+    "SDA@p10",
+    "SDIO_CK@p7",
+    "SDIO_CMD@p7",
+    "SDIO_D0@p7",
+    "SDIO_D1@p7",
+    "SDIO_D2@p7",
+    "SDIO_D3@p7",
+    "SEL@p15",
+    "SENSE@p5",
+    "SFP_A_MOD@p6",
+    "SFP_A_RS0@p6",
+    "SFP_A_RS1@p6",
+    "SFP_A_RX_LOS@p6",
+    "SFP_A_RX_N@p10",
+    "SFP_A_RX_P@p10",
+    "SFP_A_SCL@p6",
+    "SFP_A_SDA@p6",
+    "SFP_A_TX_DISABLE@p6",
+    "SFP_A_TX_FAULT@p6",
+    "SFP_A_TX_N@p10",
+    "SFP_A_TX_P@p10",
+    "SFP_B_MOD@p6",
+    "SFP_B_RS0@p6",
+    "SFP_B_RS1@p6",
+    "SFP_B_RX_LOS@p6",
+    "SFP_B_RX_N@p10",
+    "SFP_B_RX_P@p10",
+    "SFP_B_SCL@p6",
+    "SFP_B_SDA@p6",
+    "SFP_B_TX_DISABLE@p6",
+    "SFP_B_TX_FAULT@p6",
+    "SFP_B_TX_N@p10",
+    "SFP_B_TX_P@p10",
+    "SFP_C_MOD@p7",
+    "SFP_C_RS0@p7",
+    "SFP_C_RS1@p7",
+    "SFP_C_RX_LOS@p7",
+    "SFP_C_RX_N@p10",
+    "SFP_C_RX_P@p10",
+    "SFP_C_SCL@p7",
+    "SFP_C_SDA@p7",
+    "SFP_C_TX_DISABLE@p7",
+    "SFP_C_TX_N@p10",
+    "SFP_C_TX_P@p10",
+    "SFP_D_MOD@p7",
+    "SFP_D_RS0@p7",
+    "SFP_D_RS1@p7",
+    "SFP_D_RX_LOS@p7",
+    "SFP_D_RX_N@p10",
+    "SFP_D_RX_P@p10",
+    "SFP_D_SCL@p7",
+    "SFP_D_SDA@p7",
+    "SFP_D_TX_DISABLE@p7",
+    "SFP_D_TX_N@p10",
+    "SFP_D_TX_P@p10",
+    "SHIELD1@p17",
+    "SHIELD2@p17",
+    "SHIELD3@p17",
+    "SHIELD4@p17",
+    "SMAJ16A@p3",
+    "SMCLK@p13",
+    "SMDAT@p13",
+    "SN74LVC2G08DCUR@p5",
+    "SPI1_CDI4@p5",
+    "SPI1_CDI5@p5",
+    "SPI1_CDI7@p5",
+    "SRV05-4@p17",
+    "SS@p3",
+    "SS-12D11G5R@p3",
+    "SUSPEND#@p17",
+    "SW@p3",
+    "Sheet@p1",
+    "TCK@p6",
+    "TCK_FMCA@p15",
+    "TCK_FMCB@p16",
+    "TCK_FPGA@p6",
+    "TCK_FT@p17",
+    "TDI@p6",
+    "TDI_FT@p6",
+    "TDO_FMCA@p15",
+    "TDO_FPGA@p6",
+    "TDO_FT@p16",
+    "TD_N@p14",
+    "TD_P@p14",
+    "TEMP@p7",
+    "TEST@p17",
+    "TF-01A@p7",
+    "TFCard_Detect@p7",
+    "TMS@p6",
+    "TMS_FMCA@p15",
+    "TMS_FMCB@p16",
+    "TMS_FPGA@p6",
+    "TMS_FT@p17",
+    "TPBL9198-18BAPRN@p17",
+    "TPS548C26RXXR@p3",
+    "TPS566238PRQFR@p3",
+    "TPSM863257@p3",
+    "TRST@p15",
+    "TXCLK@p18",
+    "TXCTL@p18",
+    "TXDLY@p18",
+    "TX_DISABLE@p14",
+    "TX_FAULT@p14",
+    "TYPE_C_16PIN@p17",
+    "Thermal@p5",
+    "U10-9@p10",
+    "UART_RXD@p6",
+    "UART_TXD@p6",
+    "USER_LED0@p5",
+    "USER_LED1@p5",
+    "USER_LED2@p5",
+    "USER_LED3@p5",
+    "USER_LED4@p5",
+    "USER_LED5@p5",
+    "USER_SW0@p5",
+    "USER_SW1@p5",
+    "VADJ@p15",
+    "VBUS@p17",
+    "VCC18A_MIPI0_TX@p12",
+    "VCC18A_MIPI1_RX@p12",
+    "VCC18A_MIPI1_TX@p12",
+    "VCC18A_MIPI2_RX@p12",
+    "VCC18A_MIPI2_TX@p12",
+    "VCCA@p17",
+    "VCCA_BL@p11",
+    "VCCA_BL1@p11",
+    "VCCA_BR@p11",
+    "VCCA_TL@p11",
+    "VCCA_TL1@p11",
+    "VCCA_TR@p11",
+    "VCCB@p17",
+    "VCCIO@p17",
+    "VCCIO2B@p12",
+    "VCCIO2C@p12",
+    "VCCIO2D@p12",
+    "VCCIO2E@p12",
+    "VCCIO33_BL1@p12",
+    "VCCIO33_BL2@p12",
+    "VCCIO33_BL3@p12",
+    "VCCIO33_BR0@p12",
+    "VCCIO33_BR1@p12",
+    "VCCIO33_BR3@p12",
+    "VCCIO33_BR4@p12",
+    "VCCIO33_TL1_TL5@p12",
+    "VCCIO33_TR0@p12",
+    "VCCIO33_TR1@p12",
+    "VCCIO33_TR2@p12",
+    "VCCIO33_TR3@p12",
+    "VCCIO33_TR5@p12",
+    "VCCIO4A@p12",
+    "VCCIO4B@p12",
+    "VCCIO4C@p12",
+    "VCCIO_BL0@p12",
+    "VCCIO_QSE@p12",
+    "VCCR@p14",
+    "VCCT@p14",
+    "VCC_0V85_PG@p3",
+    "VCC_0V95_PG@p3",
+    "VCC_12V@p3",
+    "VCC_12V_IN@p3",
+    "VCC_1V8@p3",
+    "VCC_1V8_FT_D@p17",
+    "VCC_3V3_VPHY_D@p17",
+    "VCC_3V3_VPLL_D@p17",
+    "VCC_5VBUS_D@p17",
+    "VCC_SERDES@p11",
+    "VCC_SERDES23@p11",
+    "VCORE@p17",
+    "VDD@p5",
+    "VDDA_C@p11",
+    "VDDA_C_Q23@p11",
+    "VDDA_D@p11",
+    "VDDA_D_Q23@p11",
+    "VDDA_H@p12",
+    "VDDA_H_Q23@p12",
+    "VDDO0@p10",
+    "VDDO1@p10",
+    "VDDO2@p10",
+    "VDDO3@p10",
+    "VDDPLL_MCB_TOP_PHY_DDR1@p11",
+    "VDDQX_PHY_DDR1@p11",
+    "VDDQ_CK@p11",
+    "VDDQ_CK_PHY_DDR1@p11",
+    "VDDQ_PHY_DDR1@p11",
+    "VDDREG_3.3V@p18",
+    "VDD_PHY_DDR1@p11",
+    "VDD_PLL@p11",
+    "VDD_SOC@p11",
+    "VEER@p14",
+    "VEET@p14",
+    "VIN@p3",
+    "VIO_B_M2C@p15",
+    "VLBS1007083T-R20L@p3",
+    "VOSNS@p3",
+    "VOUT@p3",
+    "VPHY@p17",
+    "VPLL@p17",
+    "VQPS@p12",
+    "VQPS_EN@p17",
+    "VREF_A_M2C@p15",
+    "VREF_B_M2C@p15",
+    "VREGIN@p17",
+    "VREGOUT@p17",
+    "VSS@p5",
+    "WAKE_N@p13",
+    "XTAL_IN@p18",
+    "XTAL_OUT@p18",
+    "XTAL_OUT/EXT_CLK@p18",
+    "for@p3",
+    "of@p1",
+    "order@p10",
+    "reversed@p10"
+  ]
+}

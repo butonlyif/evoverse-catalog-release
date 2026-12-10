@@ -1,0 +1,483 @@
+capabilities:
+- endpoint: J13
+  id: combo_mux0-combo_phy
+  kind: combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p13
+  - schematic-p26
+  validation_state: CONFIRMED
+- endpoint: KLM4G1FETE-B041
+  id: emmc-boot_storage
+  kind: boot_storage
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p10
+  - schematic-p2
+  - schematic-p20
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: CON1
+  id: gmac0-ethernet
+  kind: ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p10
+  - schematic-p21
+  validation_state: CONFIRMED
+- endpoint: CON2
+  id: gmac1-ethernet
+  kind: ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p14
+  - schematic-p22
+  validation_state: CONFIRMED
+- endpoint: HDMI
+  id: hdmi_tx0-display
+  kind: display
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p12
+  - schematic-p14
+  - schematic-p24
+  - schematic-p6
+  validation_state: CONFIRMED
+- endpoint: TF-15X15
+  id: sdmmc0-storage_sd
+  kind: storage_sd
+  source_refs:
+  - rk3588-authority
+  - schematic-p27
+  - schematic-p6
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: 91-USB01-270
+  id: typec_otg0-usb
+  kind: usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p2
+  - schematic-p25
+  - schematic-p9
+  validation_state: CONFIRMED
+- endpoint: QFA1201P03AC
+  id: uart2-debug_uart
+  kind: debug_uart
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p14
+  - schematic-p27
+  - schematic-p6
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: J13
+  id: usb2_host1-usb
+  kind: usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p26
+  - schematic-p9
+  validation_state: CONFIRMED
+clocks: []
+components:
+- category: connector
+  id: 91-usb01-270
+  part: 91-USB01-270
+  source_refs:
+  - schematic-p25
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: con1
+  part: CON1
+  source_refs:
+  - schematic-p21
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: con2
+  part: CON2
+  source_refs:
+  - schematic-p22
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: dc-044a-25a
+  part: DC-044A-25A
+  source_refs:
+  - schematic-p15
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: power
+  id: es8311
+  part: ES8311
+  source_refs:
+  - es8311-datasheet
+  - schematic-p2
+  validation_state: CONFIRMED
+- category: power
+  id: ft232rl
+  part: FT232RL
+  source_refs:
+  - ft232rl-datasheet
+  - schematic-p2
+  validation_state: CONFIRMED
+- category: connector
+  id: hdmi
+  part: HDMI
+  source_refs:
+  - schematic-p24
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: interface
+  id: ip4294cz10-tbr
+  part: IP4294CZ10-TBR
+  source_refs:
+  - ip4294cz10-tbr-datasheet
+  - schematic-p25
+  validation_state: CONFIRMED
+- category: connector
+  id: j13
+  part: J13
+  source_refs:
+  - schematic-p26
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: kf2edgrm-3.5-2p
+  part: KF2EDGRM-3.5-2P
+  source_refs:
+  - schematic-p15
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: memory
+  id: klm4g1fete-b041
+  part: KLM4G1FETE-B041
+  source_refs:
+  - klm4g1fete-b041-datasheet
+  - schematic-p20
+  validation_state: CONFIRMED
+- category: connector
+  id: mirco-sim-klb-6p
+  part: MIRCO-SIM-KLB-6P
+  source_refs:
+  - schematic-p26
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: qfa1201p03ac
+  part: QFA1201P03AC
+  source_refs:
+  - schematic-p27
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: qha1251p02ac
+  part: QHA1251P02AC
+  source_refs:
+  - schematic-p15
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: qha1251p02ac-p27
+  part: QHA1251P02AC
+  source_refs:
+  - schematic-p27
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: power
+  id: rk806
+  part: RK806
+  source_refs:
+  - rk806-datasheet
+  - schematic-p17
+  validation_state: CONFIRMED
+- category: power
+  id: rk860-2
+  part: RK860-2
+  source_refs:
+  - rk860-2-datasheet
+  - schematic-p3
+  validation_state: CONFIRMED
+- category: power
+  id: rk860-3
+  part: RK860-3
+  source_refs:
+  - rk860-3-datasheet
+  - schematic-p3
+  validation_state: CONFIRMED
+- category: interface
+  id: rtl8211f-cg-sw
+  part: RTL8211F-CG(SW
+  source_refs:
+  - rtl8211f-cg-sw-datasheet
+  - schematic-p21
+  validation_state: CONFIRMED
+- category: interface
+  id: rtl8211f-cg-sw-p22
+  part: RTL8211F-CG(SW
+  source_refs:
+  - rtl8211f-cg-sw-datasheet
+  - schematic-p22
+  validation_state: CONFIRMED
+- category: clock_reset
+  id: sit3232e
+  part: SIT3232E
+  source_refs:
+  - schematic-p2
+  - sit3232e-datasheet
+  validation_state: CONFIRMED
+- category: clock_reset
+  id: sit3485e
+  part: SIT3485E
+  source_refs:
+  - schematic-p2
+  - sit3485e-datasheet
+  validation_state: CONFIRMED
+- category: connector
+  id: tf-15x15
+  part: TF-15X15
+  source_refs:
+  - schematic-p27
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: usb18-200s-r
+  part: usb18-200s-r
+  source_refs:
+  - schematic-p25
+  - user-confirmation
+  validation_state: CONFIRMED
+cross_chip_links: []
+debug_chains: []
+device_behaviors:
+- active_level: low
+  component_ref: qha1251p02ac-p27
+  derivation: J5 button shorts the PWR_BUT net to GND through a 22R/5% series resistor (page 27); PWR_BUT is wired to PMIC RK806-1 PWRON pin 4 on page 17 with C514 100nF/10V debounce to GND, so a pressed button pulls PWRON low (RK806 active-low power-on).
+  device_type: push_button
+  id: btn-pwr
+  source_refs:
+  - schematic-p27
+  - schematic-p17
+  validation_state: CONFIRMED
+- active_level: low
+  component_ref: qha1251p02ac-p27
+  derivation: J8 button shorts the RECOVERY_KEY net to GND through R116 22R/5% (page 27); the same net runs to RK3588 SARADC pin 27 on page 10 where R59 10K/5% ('Must be mounted') pulls it up to VCCA_1V8, so a pressed button reads low (boot-rom recovery sample level).
+  device_type: push_button
+  id: btn-recovery
+  source_refs:
+  - schematic-p27
+  - schematic-p10
+  validation_state: CONFIRMED
+- active_level: phy_driven
+  component_ref: rtl8211f-cg-sw
+  derivation: CON1/CON2 RJ45 link/activity LEDs are driven by the RTL8211F PHY LED pins, not user GPIO; pages 21/22 carry the LED speed configuration tables (LED1_1/LED1_0/LED0_1/LED0_0 rows for 10/100/1000 LinkTX states) and PHY0/PHY1 act/link net pairs to the connectors.
+  device_type: led
+  id: led-ethernet
+  source_refs:
+  - schematic-p21
+  - schematic-p22
+  validation_state: CONFIRMED
+- active_level: high
+  derivation: J7 PLD2-3A LED-B (心跳灯) anode sits on the VCC_3V3 rail and its cathode returns through R115 2K2/1% to the drain of Q20 SI2302CDS-T1-GE3 N-MOSFET (source to GND, gate driven by GPIO3_C6_Heart_LED through a 1K series resistor, page 27), so the heartbeat LED is lit when GPIO3_C6_Heart_LED drives high.
+  device_type: led
+  id: led-heartbeat
+  source_refs:
+  - schematic-p27
+  validation_state: CONFIRMED
+- active_level: high
+  derivation: J7 PLD2-3A LED-A (电源灯) anode sits on the VCC_3V3 rail and its cathode returns to GND directly through R114 2K2/1% (page 27), so the power LED is lit whenever VCC_3V3 is present.
+  device_type: led
+  id: led-power
+  source_refs:
+  - schematic-p27
+  validation_state: CONFIRMED
+interfaces:
+- connector: J13
+  controller: PCIE20_0/SATA30_0
+  id: combo_mux0-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p13
+  - schematic-p26
+  type: combo_phy
+  validation_state: CONFIRMED
+- controller: PCIE20_1/SATA30_1
+  id: combo_mux1-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p13
+  - schematic-p4
+  type: combo_phy
+  validation_state: UNVERIFIED
+- controller: PCIE20_2/SATA30_2/USB30_2
+  id: combo_mux2-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p13
+  - schematic-p4
+  type: combo_phy
+  validation_state: UNVERIFIED
+- controller: EMMC
+  id: emmc-boot_storage
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p10
+  - schematic-p2
+  - schematic-p20
+  - schematic-p8
+  type: boot_storage
+  validation_state: CONFIRMED
+- connector: CON1
+  controller: GMAC0
+  id: gmac0-ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p10
+  - schematic-p21
+  type: ethernet
+  validation_state: CONFIRMED
+- connector: CON2
+  controller: GMAC1
+  id: gmac1-ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p14
+  - schematic-p22
+  type: ethernet
+  validation_state: CONFIRMED
+- connector: HDMI
+  controller: HDMI_TX0
+  id: hdmi_tx0-display
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p12
+  - schematic-p14
+  - schematic-p24
+  - schematic-p6
+  type: display
+  validation_state: CONFIRMED
+- controller: HDMI_TX1
+  id: hdmi_tx1-display
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p14
+  - schematic-p6
+  type: display
+  validation_state: UNVERIFIED
+- controller: I2S0
+  id: i2s0-audio
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p10
+  type: audio
+  validation_state: UNVERIFIED
+- controller: MIPI_CSI0
+  id: mipi_csi0-camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p2
+  - schematic-p4
+  type: camera
+  validation_state: UNVERIFIED
+- controller: MIPI_CSI1
+  id: mipi_csi1-camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p2
+  type: camera
+  validation_state: UNVERIFIED
+- controller: PCIE30
+  id: pcie30-pcie
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p13
+  - schematic-p14
+  - schematic-p2
+  - schematic-p4
+  - schematic-p6
+  type: pcie
+  validation_state: UNVERIFIED
+- connector: TF-15X15
+  controller: SDMMC0
+  id: sdmmc0-storage_sd
+  source_refs:
+  - rk3588-authority
+  - schematic-p27
+  - schematic-p6
+  - schematic-p8
+  type: storage_sd
+  validation_state: CONFIRMED
+- connector: 91-USB01-270
+  controller: TYPEC0_USB3_OTG0
+  id: typec_otg0-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p2
+  - schematic-p25
+  - schematic-p9
+  type: usb
+  validation_state: CONFIRMED
+- connector: QFA1201P03AC
+  controller: UART2
+  id: uart2-debug_uart
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p14
+  - schematic-p27
+  - schematic-p6
+  - schematic-p8
+  type: debug_uart
+  validation_state: CONFIRMED
+- controller: USB2_HOST0
+  id: usb2_host0-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p4
+  - schematic-p9
+  type: usb
+  validation_state: UNVERIFIED
+- connector: J13
+  controller: USB2_HOST1
+  id: usb2_host1-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p1
+  - schematic-p26
+  - schematic-p9
+  type: usb
+  validation_state: CONFIRMED
+memories:
+- id: klm4g1fete-b041
+  kind: boot_storage
+  part: KLM4G1FETE-B041
+  source_refs:
+  - klm4g1fete-b041-datasheet
+  - schematic-p20
+  validation_state: CONFIRMED
+power_domains: []
+schema_version: '1.0'

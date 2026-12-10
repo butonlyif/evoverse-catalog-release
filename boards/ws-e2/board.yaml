@@ -1,0 +1,48 @@
+artifacts:
+  generated_docs: docs/generated
+  hardware: hardware.yaml
+  sources: sources.yaml
+composition:
+  carriers:
+  - rk3588j-evm
+  mode: module
+development_targets:
+- adapter: rk3588
+  artifacts:
+    pinout: pinout/rk3588.csv
+    platform: platforms/rk3588/platform.yaml
+  device:
+    manufacturer: Rockchip
+    part: RK3588
+  environment_requirement:
+    profile_ref: platforms/rk3588/profile.template.json
+    state: REQUIRED
+  id: rk3588
+  source_refs:
+  - rk3588-authority
+  - rk3588-datasheet
+  - schematic-p3
+  type: soc
+  validation_state: CONFIRMED
+- adapter: efinity
+  artifacts:
+    pinout: pinout/fpga.csv
+  device:
+    family: Titanium
+    manufacturer: Efinix
+    part: TJ375N1156X
+    timing_model: C4
+  id: fpga
+  source_refs:
+  - efinity-pinout-report
+  - tj375-authority
+  - ws-e2-som-schematic
+  type: fpga
+  validation_state: CONFIRMED
+display_name: WS-E2 RK3588 (TBS2009 SOM)
+id: ws-e2
+kind: module
+material_version: 1.0.0
+revision: v1
+schema_version: '1.0'
+status: draft

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "1",
+  "boardId": "ws-e2",
+  "carrierId": "rk3588j-evm",
+  "assembledOn": "2026-11-11",
+  "status": "CATALOG_DELIVERED",
+  "rootCommit": "7e9ff1f90d9ed748c5e1900c5412b0358a743f1e",
+  "bspVersion": "7e9ff1f9",
+  "materialId": "rockchip-bsp-baseline",
+  "baselineLock": {
+    "locked": true,
+    "state": "LOCK_READY",
+    "receipt": {
+      "tool": "manual re-pin re-attestation (evoverse-rockchip-platform bsp/ws-e2/bsp-source-lock.json lockReceipt, 2026-12-07)",
+      "tree": "superproject 7e9ff1f9 (bundle clone of the 99a56fe7 lock material + the corrected layouts/ws-e2-minimal-parameter.txt)",
+      "materialVersion": "7e9ff1f9",
+      "sha256": "7b1042f4c40508fbef8788323c0605f8fab5ae5566c97ed6ed320763929fad32",
+      "checkedAt": "2026-12-07T06:20:00+00:00",
+      "verdict": "LOCK_READY (re-pin: sole delta vs the 99a56fe7 material is the corrected partition layout — boot 0x20000 sectors per the 2026-11-17 partition-fit baseline; the four component gitlinks and bundles stay byte-identical; superseding build fw-20261207-wse2-c2)"
+    },
+    "reason": "Owner instruction 2026-12-07 (BSP re-pin 执行): the corrected 64MiB boot layout enters the BSP source, settling the 2026-11-17 partition-fit gate debt (\"the BSP superproject must ship this capacity on its next re-pin\"); bspVersion follows the new superproject commit. Prior 2026-11-14 clean-room verification of the unchanged component bundles remains in force (kconfig/shebang/sourceSample PASS, bytes identical)."
+  },
+  "release": {
+    "delivery": "github-release-attachment",
+    "repository": "https://github.com/butonlyif/evoverse-catalog-release",
+    "tag": "bsp-ws-e2-7e9ff1f9",
+    "urlPattern": "https://github.com/butonlyif/evoverse-catalog-release/releases/download/bsp-ws-e2-7e9ff1f9/{file}",
+    "note": "Bundle bytes are GitHub Release assets (outside the git tree, not carried by catalog sync); this manifest is the in-repo identity - fetch each file by urlPattern and verify sha256 against bundleFiles."
+  },
+  "bundleFiles": [
+    {
+      "file": "superproject.bundle",
+      "bytes": 14516,
+      "sha256": "7b1042f4c40508fbef8788323c0605f8fab5ae5566c97ed6ed320763929fad32"
+    },
+    {
+      "file": "kernel.bundle",
+      "bytes": 286940015,
+      "sha256": "09607a57dc30371ffca16a0a823fd327226edaba6138808fb1e5f4252fec0028"
+    },
+    {
+      "file": "u-boot.bundle",
+      "bytes": 22276990,
+      "sha256": "be63643d743b0417bd07a47b4eea6dd73f0b778f8619244c6f6ad1a5d6f07d01"
+    },
+    {
+      "file": "buildroot.bundle",
+      "bytes": 9453748,
+      "sha256": "f32f08a31101efa5db3ae696167797219e880aef7dd19a89454811961bc511eb"
+    },
+    {
+      "file": "rkbin.bundle",
+      "bytes": 28469362,
+      "sha256": "1270178bc17a7a899778c7f11fbb0ad4d8a8d51dc4cd7cc141737cd8513407a9"
+    }
+  ],
+  "origin": "public-source assembly (authoritative public repositories, observed commits); superproject root + 4 submodules + layouts/",
+  "components": {
+    "kernel": {
+      "url": "https://github.com/rockchip-linux/kernel",
+      "branch": "develop-6.1",
+      "commit": "77168c8d5ab82399f65a80e9f807b50ba37cf483"
+    },
+    "u-boot": {
+      "url": "https://github.com/rockchip-linux/u-boot",
+      "branch": "next-dev",
+      "commit": "1c535d65b8509f388d09e49fb6961f49fda35a1d"
+    },
+    "buildroot": {
+      "url": "https://github.com/buildroot/buildroot",
+      "tag": "2026.08.1",
+      "commit": "7fdeadb3b9f12f78e5fccca914d7fef47090ab9a"
+    },
+    "rkbin": {
+      "url": "https://github.com/rockchip-linux/rkbin",
+      "branch": "master",
+      "commit": "3e288fe814e059dd06833495f845cab04ac20a5c"
+    }
+  },
+  "buildMutablePaths": [
+    "kernel",
+    "u-boot",
+    "buildroot"
+  ],
+  "bspSelection": {
+    "repositoryUri": "catalog://ws-e2/rk3588-bsp",
+    "commit": "7e9ff1f90d9ed748c5e1900c5412b0358a743f1e",
+    "family": "rockchip-linux",
+    "licenses": [
+      {
+        "id": "linux-copying",
+        "redistribution": "allowed",
+        "source": "kernel/COPYING (GPL-2.0)"
+      },
+      {
+        "id": "u-boot-licenses",
+        "redistribution": "allowed",
+        "source": "u-boot/Licenses/README (GPL-2.0)"
+      },
+      {
+        "id": "buildroot-copying",
+        "redistribution": "allowed",
+        "source": "buildroot/COPYING (GPL-2.0+)"
+      },
+      {
+        "id": "rockchip-rkbin",
+        "redistribution": "allowed",
+        "source": "loaders/LICENSE (Rockchip license: use, copy, distribute granted; no decompiling; keep notices; AS IS)"
+      }
+    ],
+    "loader": {
+      "path": "loaders/rk3588_spl_v1.14.bin",
+      "sha256": "b811b90b6847dc251838e82036c328f00eaacefe94659432265a0ccb0fc8f4e5"
+    },
+    "partitionLayout": {
+      "path": "layouts/ws-e2-minimal-parameter.txt",
+      "sha256": "9acf612826f4c8bafb5c3600b1cc8e81a09269bdfc4e23f106dbb360c907de24"
+    },
+    "environment": {
+      "containerDigest": "sha256:199f9388bbb4793356dc997c7a3a69d684a869b05951f2011074200bf7c923cc",
+      "toolchainTriple": "aarch64-linux-gnu",
+      "toolchainSha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+      "imageCapabilities": ["make", "gcc", "bison", "flex", "dtc", "pkg-config", "python3"]
+    }
+  },
+  "materialization": {
+    "superproject": "git clone superproject.bundle",
+    "components": "git clone <component>.bundle into the submodule path (gitlinks pin the SHAs above)",
+    "adapterCandidateRoots": [
+      "<EVOVERSE_HOME>/bsp/ws-e2/99a56fe7",
+      "<carrier>/bsp/tree"
+    ],
+    "repack20261114": "integrity re-run: bundles re-created from the verified rebuild tree came out byte-identical (sha256 + size) to the 2026-11-11 bundleFiles below, proving the published release assets were never damaged; the census damage (CRLF blobs, front-truncated zconf.tab.c_shipped) lived in the Windows materialization step, not in the packaged bytes; tip-only cut points are recorded explicitly in the baselineLock receipt (--allow-shallow); full history stays traceable at the upstream repositories under components.*"
+  },
+  "notes": [
+    "rockchip-linux/buildroot does not exist (GitHub API 404, 2026-11-11); buildroot is official upstream tag 2026.08.1.",
+    "rkbin rk3588_spl_v1.14.bin sha256 is byte-identical to the legacy health-policy registration (b811b90b...fc8f4e5).",
+    "This manifest supersedes the sealed legacy identity b8f5dda5 for the requirement-based flow (C15 fix consumes it).",
+    "2026-11-14: baselineLock lifted to LOCK_READY by owner decision (version unchanged) — receipt recorded under baselineLock.receipt; imageCapabilities attest the rebuilt builder image sha256:199f9388… (pkg-config added 2026-11-14) against the runtime-project's requiredImageCapabilities; bundleFiles now point at the 2026-11-14 repack bytes verified through scripts/check_bsp_material.py.",
+    "2026-12-07: BSP re-pin 99a56fe7 -> 7e9ff1f9 (owner-authorized) — the superproject overlay layout now carries the corrected 64MiB boot partition (2026-11-17 partition-fit baseline); component commits/bundles unchanged; the GitHub release asset for the new superproject bundle is pending publication under tag bsp-ws-e2-7e9ff1f9."
+  ]
+}

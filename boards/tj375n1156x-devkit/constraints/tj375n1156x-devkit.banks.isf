@@ -1,0 +1,69 @@
+# TJ-Series TJ375 N1156X Development Board -- IO-bank voltages (board level)
+#
+# Source of truth for the bank voltages encoded here:
+#   * demos/tj375n1156x_oob/hardware/tj375n1156x_oob.peri.xml
+#     (iobank_info of the official out-of-box reference design, device_def
+#      TJ375N1156X; this is the configuration the shipped OOB bitstream was
+#      built with)
+#   * schematic sheet 12 (VCCIO distribution) and sheet 3 (board rails)
+#
+# NOTE -- several banks are jumper-selectable on this board, so this file
+# encodes ONE configuration (the OOB reference configuration), not the only
+# possible one:
+#   * VCCIO_QSE  -> banks BL1 / BL3 / TL0 : J6 selects 1.8 V or 3.3 V
+#   * VCCIO_MIPI -> bank 4D               : J7 selects 1.8 V or 1.2 V
+#   * VCCIO_BL0  -> bank BL0              : J18 selects 1.8 V or 3.3 V
+#   * FMC_VADJ   -> banks 2A / 2B / 2C    : J3 selects 1.8 / 1.5 / 1.35 / 1.2 V
+#   * VQPS       -> J5
+# Re-verify against the fitted jumper positions before any Efinity build;
+# a mismatched bank voltage fails Efinity DRC and can damage the device.
+#
+# Replay-safe: every statement below is an idempotent set_device_property.
+design.set_device_property("2A","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("2A","VOLTAGE","1.8","IOBANK")
+design.set_device_property("2B","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("2B","VOLTAGE","1.8","IOBANK")
+design.set_device_property("2C","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("2C","VOLTAGE","1.8","IOBANK")
+design.set_device_property("2D","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("2D","VOLTAGE","1.8","IOBANK")
+design.set_device_property("2E","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("2E","VOLTAGE","1.8","IOBANK")
+design.set_device_property("4A","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("4A","VOLTAGE","1.8","IOBANK")
+design.set_device_property("4B","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("4B","VOLTAGE","1.8","IOBANK")
+design.set_device_property("4C","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("4C","VOLTAGE","1.8","IOBANK")
+design.set_device_property("4D","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("4D","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BL0","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BL0","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BL1","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BL1","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BL2","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BL2","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BL3","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BL3","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BR0","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BR0","VOLTAGE","3.3","IOBANK")
+design.set_device_property("BR1","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BR1","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BR3","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BR3","VOLTAGE","1.8","IOBANK")
+design.set_device_property("BR4","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("BR4","VOLTAGE","1.8","IOBANK")
+design.set_device_property("TL0","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TL0","VOLTAGE","1.8","IOBANK")
+design.set_device_property("TL1_TL5","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TL1_TL5","VOLTAGE","1.8","IOBANK")
+design.set_device_property("TR0","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TR0","VOLTAGE","3.3","IOBANK")
+design.set_device_property("TR1","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TR1","VOLTAGE","1.8","IOBANK")
+design.set_device_property("TR2","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TR2","VOLTAGE","3.3","IOBANK")
+design.set_device_property("TR3","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TR3","VOLTAGE","1.8","IOBANK")
+design.set_device_property("TR5","DYNAMIC_VOLTAGE","0","IOBANK")
+design.set_device_property("TR5","VOLTAGE","1.8","IOBANK")
