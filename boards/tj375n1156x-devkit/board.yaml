@@ -1,0 +1,32 @@
+schema_version: "1.0"
+id: tj375n1156x-devkit
+kind: standalone
+display_name: "TJ-Series TJ375 N1156X Development Board"
+revision: "A1"
+material_version: "1.0.0"
+status: draft
+composition:
+  mode: standalone
+development_targets:
+  - id: fpga
+    type: fpga
+    adapter: efinity
+    device:
+      manufacturer: Efinix
+      part: TJ375N1156X
+      family: Titanium
+      timing_model: C4
+    artifacts:
+      pinout: pinout/fpga.csv
+      constraints: constraints
+    source_refs:
+      - schematic-p01
+      - schematic-p04
+      - ug-p06
+      - ug-p07
+      - efinity-pinout-report
+    validation_state: CONFIRMED
+artifacts:
+  hardware: hardware.yaml
+  sources: sources.yaml
+  generated_docs: docs/generated

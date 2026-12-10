@@ -1,0 +1,114 @@
+adapter:
+  id: rk3588
+  min_api_version: '1.2'
+  min_knowledge_version: '2026.11'
+board:
+  carrier: rk3588j-evm
+  id: ws-e2
+  revision: V01
+bsp_source_requirements:
+- component: buildroot
+  trusted_source_id: buildroot
+- component: kernel
+  trusted_source_id: kernel
+- component: rkbin
+  trusted_source_id: rkbin
+- component: u-boot
+  trusted_source_id: u-boot
+compatibility_set:
+  id: rk3588-2026.11
+  requirements:
+  - rknpu-0.9
+firmware:
+  boot:
+  - loader
+  - trust
+  - uboot
+  kernel: '6.1'
+  partitions:
+  - boot
+  - rootfs
+  - uboot
+  rootfs: buildroot
+functions:
+- id: combo_mux0-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: combo_mux1-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: combo_mux2-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: emmc-boot_storage
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: gmac0-ethernet
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: gmac1-ethernet
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: hdmi_tx0-display
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: hdmi_tx1-display
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: i2s0-audio
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: mipi_csi0-camera
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: mipi_csi1-camera
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: pcie30-pcie
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: sdmmc0-storage_sd
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: typec_otg0-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: uart2-debug_uart
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: usb2_host0-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: usb2_host1-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  required: true
+material_digest: sha256:3631806ae8a2e507514b677d36ff2717984a950a2c0f4862bcf6ba118914aa16
+prohibited_capabilities: []
+schema_version: '1.0'
+target_pack:
+  exports:
+  - headers
+  recovery:
+  - maskrom-tool
+unresolved_items: []
+verification:
+  gates:
+  - evidence-complete
+  matrix: []

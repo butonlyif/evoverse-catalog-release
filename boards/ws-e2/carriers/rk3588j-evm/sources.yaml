@@ -1,0 +1,236 @@
+schema_version: '1.0'
+sources:
+- document_number: TJ375_RK3588J_EVM_V01_260921-1007
+  id: ws-e2-evm-schematic
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf (25 sheets, 易灵思/Elitestek Edison
+    V1.0)
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p1-p25
+  section: 载板侧行精确配对 (p23/p24 BTB + carrier_pair_full) 证据源; fpga.csv EVM 侧行的父文档
+  sha256: 33B139DA5B9712F11F7BEDDD894CB8853C39DB842A4FCB84D30A47398770B80A
+  state: CONFIRMED
+  type: board_document
+  version: V1.0
+- document_number: TBS2009_SOM_NOR_20260917
+  id: ws-e2-som-schematic
+  location: TBS2009_SOM_NOR_20260917.pdf (34 sheets, 深南电路 RK3588_BOARD_SCH V1.0)
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p1-p34
+  section: 图形读图 (几何 vector grounding) 权威源; fpga.csv/rk3588.csv 行级 source_ref 的父文档
+  sha256: 90F195764EA69ABAB57D09C829310D360F9936AA9FB14809177F585351C938F8
+  state: CONFIRMED
+  type: board_document
+  version: V1.0
+- id: evm-schematic-p2
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 2
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p2
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p3
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 3
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p3
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p4
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 4
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p4
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p6
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 6
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p6
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p7
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 7
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p7
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p8
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 8
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p8
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p9
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 9
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p9
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p10
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 10
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p10
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p11
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 11
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p11
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p12
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 12
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p12
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p13
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 13
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p13
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p14
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 14
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p14
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p15
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 15
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p15
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p16
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 16
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p16
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p19
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 19
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p19
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p21
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 21
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p21
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p26
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 26
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p26
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p27
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 27
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p27
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p32
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 32
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p32
+  state: CONFIRMED
+  type: board_document
+- id: evm-schematic-p33
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf page 33
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p33
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p10
+  location: ws-e2-som-schematic page 10
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p10
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p11
+  location: ws-e2-som-schematic page 11
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p11
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p12
+  location: ws-e2-som-schematic page 12
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p12
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p16
+  location: ws-e2-som-schematic page 16
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p16
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p21
+  location: ws-e2-som-schematic page 21
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p21
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p26
+  location: ws-e2-som-schematic page 26
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p26
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p32
+  location: ws-e2-som-schematic page 32
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p32
+  state: CONFIRMED
+  type: board_document
+- document_number: rockchip-rk3588-pinout-v1.1
+  id: rk3588-authority
+  location: RK3588_PinOut_V1.1_20220922.xlsx
+  observed_at: '2026-12-07'
+  owner: Rockchip
+  section: 04.Ball Map,05.PinOut List,06.PinOut Information
+  state: CONFIRMED
+  type: manufacturer_document
+  version: V1.1 (2022-09-22)
+- id: rk3588-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: schematic-p3
+  location: ws-e2-som-schematic page 3
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p3
+  state: CONFIRMED
+  type: board_document

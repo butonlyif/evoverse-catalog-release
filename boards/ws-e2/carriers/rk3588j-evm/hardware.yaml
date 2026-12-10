@@ -1,0 +1,221 @@
+capabilities: []
+clocks: []
+components:
+- category: interface
+  id: evm-ft232rl
+  notes: 'USB-UART 桥 (U15): RK3588 debug UART2 (RK_UART2_*_M0_DEBUG 经 BTB)'
+  part: FT232RL-REEL-S
+  source_refs:
+  - evm-schematic-p4
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-max3232-p4
+  notes: RS232 收发器 (RK3588 侧, p4 DEBUG 区)
+  part: MAX3232IPWR
+  source_refs:
+  - evm-schematic-p4
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-sgm820b
+  notes: 看门狗 (WDT, p5)
+  part: SGM820B-3.0XTDB8G/TR
+  source_refs:
+  - evm-schematic-p5
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-es8388
+  notes: 'audio codec (U23, p6): RK3588 I2S0 经 BTB (RK_I2S0_*_1V8)'
+  part: ES8388
+  source_refs:
+  - evm-schematic-p6
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-rtl8111hs
+  notes: 'Ethernet PHY (p10): RK3588 GMAC1 RGMII 经 BTB (RK_GMAC1_*_3V3 14 网) + RJ45'
+  part: RTL8111HS
+  source_refs:
+  - evm-schematic-p10
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-yt6801sh
+  notes: Ethernet (p10, PCIe 网卡侧, 25MHz Y2/Y3)
+  part: YT6801SH
+  source_refs:
+  - evm-schematic-p10
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-lan9252
+  notes: 'EtherCAT 从站 (p19): TJ375 侧 industrial ETH'
+  part: LAN9252I/PT
+  source_refs:
+  - evm-schematic-p19
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-ft4232hl
+  notes: 'USB-JTAG/UART 桥 (U48, p13): TJ375 JTAG (FT_CRESET_N/FT_VQPS_EN/FT_UART_*)'
+  part: FT4232HL-REEL
+  source_refs:
+  - evm-schematic-p13
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-tja1051t
+  notes: CAN 收发器 x2 (p14, TJ375 CAN-FD)
+  part: TJA1051T/3/1J
+  source_refs:
+  - evm-schematic-p14
+  validation_state: CONFIRMED
+- category: memory
+  id: evm-femdrw032g
+  notes: TJ375 配置 eMMC 32GB (U61A, p15, 载板侧终接 TJ_eMMC_*)
+  part: FEMDRW032G-88A19
+  source_refs:
+  - evm-schematic-p15
+  validation_state: CONFIRMED
+- category: interface
+  id: evm-xl9555
+  notes: I2C IO 扩展器 (p21 LEVEL SHIFTER 区)
+  part: XL9555
+  source_refs:
+  - evm-schematic-p21
+  validation_state: CONFIRMED
+- category: connector
+  id: evm-con-sd
+  notes: 'TF 卡座 (J6, p5): RK3588 SDMMC0 经 BTB'
+  part: LCK-TF-01AH1809-YLG
+  source_refs:
+  - evm-schematic-p5
+  validation_state: CONFIRMED
+- category: connector
+  id: evm-con-sfp
+  notes: 'SFP+ x2 (CON8, p17): TJ375 Q1 SERDES (TJ_SFP0/1_*)'
+  part: G72SK210C01
+  source_refs:
+  - evm-schematic-p17
+  validation_state: CONFIRMED
+- category: connector
+  id: evm-con-btb-01
+  notes: 'BTB 连接器 0_1 (p23, 无位号): 配对 SOM RK3588 BTB U13A/B+U14A/B (ADF6-80-03.5-L-4-2-A-TR);
+    携带 RK3588 GPIOB/TYPEC/GPIOL/PCIE20/HDMI_RX/HDMI1_TX/RK_GMAC1/RK_QSE/RK_I2C/RK_UART/RK_I2S0/USB20_HOST/RK_SDMMC0
+    出板网'
+  part: BTB_CONNECTOR_0_1
+  source_refs:
+  - evm-schematic-p23
+  validation_state: CONFIRMED
+- category: connector
+  id: evm-con-btb-23
+  notes: 'BTB 连接器 2_3 (p24, 无位号): 配对 SOM TJ375 BTB U9A/B+U12A/B (ADF6-80-03.5-L-4-2-A-TR);
+    携带 TJ375 GPIOT/GPIOR/Q1-Q3 SERDES + RK3588 HDMI0/eDP0 TX 数据对 (FMC/SFP/SDI/HS_LVDS/HS_MIPI2/eMMC
+    终接)'
+  part: BTB_CONNECTOR_2_3
+  source_refs:
+  - evm-schematic-p24
+  validation_state: CONFIRMED
+- category: power
+  id: evm-tps548a28
+  notes: 'DC/DC x2 (p22: TPS548A28_0_5V / TPS548A28_1_5V 轨)'
+  part: TPS548A28RWWR
+  source_refs:
+  - evm-schematic-p22
+  validation_state: CONFIRMED
+- category: power
+  id: evm-tps568230
+  notes: 'DC/DC (p22: TPS568230_1_5V 轨)'
+  part: TPS568230RJER
+  source_refs:
+  - evm-schematic-p22
+  validation_state: CONFIRMED
+- category: power
+  id: evm-tps562211
+  notes: DC/DC x2 (p22)
+  part: TPS562211DRLR
+  source_refs:
+  - evm-schematic-p22
+  validation_state: CONFIRMED
+- category: power
+  id: evm-tps56528
+  notes: 'DC/DC (p22: TPS56528_5V 轨)'
+  part: TPS56528DDAR
+  source_refs:
+  - evm-schematic-p22
+  validation_state: CONFIRMED
+cross_chip_links: []
+debug_chains: []
+device_behaviors: []
+interfaces:
+- controller: UART2
+  id: evm-if-debug-uart2
+  notes: RK3588 UART2 M0 debug 经 BTB 0_1 -> FT232RL-REEL-S (U15)
+  source_refs:
+  - evm-schematic-p4
+  - evm-schematic-p23
+  type: debug_uart
+  validation_state: CONFIRMED
+- controller: SDMMC0
+  id: evm-if-sdmmc0
+  notes: RK3588 SDMMC0 经 BTB -> TF 卡座 J6 (LCK-TF-01AH1809-YLG)
+  source_refs:
+  - evm-schematic-p5
+  - evm-schematic-p23
+  type: storage_sd
+  validation_state: CONFIRMED
+- controller: I2S0
+  id: evm-if-i2s0
+  notes: RK3588 I2S0 (RK_I2S0_MCLK/LRCK/SCLK/SDI0/SDO0_1V8) 经 BTB -> ES8388
+  source_refs:
+  - evm-schematic-p6
+  - evm-schematic-p23
+  type: audio
+  validation_state: CONFIRMED
+- controller: GMAC1
+  id: evm-if-gmac1
+  notes: RK3588 GMAC1 RGMII 14 网 (RK_GMAC1_*_3V3) 经 BTB -> RTL8111HS + RJ45
+  source_refs:
+  - evm-schematic-p10
+  - evm-schematic-p23
+  type: ethernet
+  validation_state: CONFIRMED
+- controller: TJ_JTAG
+  id: evm-if-fpga-jtag
+  notes: 'TJ375 JTAG 经 BTB 2_3 -> FT4232HL-REEL (U48): FT_CRESET_N/FT_VQPS_EN/FT_UART_TXD0/RXD0
+    (p13 行精确)'
+  source_refs:
+  - evm-schematic-p13
+  - evm-schematic-p24
+  type: debug_uart
+  validation_state: CONFIRMED
+- controller: FMCA_HPC
+  id: evm-if-fmc
+  notes: 'FMC HPC (FMCA): TJ375 Q2/Q3 SERDES (FMCA_DP0-7/GBTCLK0-1, EVM p24 行精确配对)'
+  source_refs:
+  - evm-schematic-p20
+  - evm-schematic-p24
+  type: interface
+  validation_state: CONFIRMED
+- controller: SFP
+  id: evm-if-sfp
+  notes: 'SFP+ x2 (CON8 G72SK210C01): TJ375 Q1 SERDES (TJ_SFP0/1_RXP/N+TXP/N, EVM
+    p24 行精确配对)'
+  source_refs:
+  - evm-schematic-p17
+  - evm-schematic-p24
+  type: interface
+  validation_state: CONFIRMED
+memories:
+- id: evm-emmc-tj
+  kind: boot_storage
+  notes: 'TJ375 配置 eMMC 32GB (U61A, p15): 终接 TJ_eMMC_D0-7/CMD/CLKOUT/DATA_STROBE/RSTn
+    (BTB 2_3 载板侧)'
+  part: FEMDRW032G-88A19
+  source_refs:
+  - evm-schematic-p15
+  validation_state: CONFIRMED
+power_domains:
+- consumers:
+  - 12V_IN
+  id: evm-power-12v
+  notes: '12V 电源输入 (p22 POWER, SOM_PWR_GOOD 状态网 7 处: p22/p23)'
+  source_refs:
+  - evm-schematic-p22
+  validation_state: CONFIRMED
+  voltage: 12V
+schema_version: '1.0'

@@ -1,0 +1,566 @@
+capabilities:
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: combo_mux0-combo_phy
+  kind: combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: combo_mux1-combo_phy
+  kind: combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: combo_mux2-combo_phy
+  kind: combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  validation_state: CONFIRMED
+- endpoint: FEMDRW128G-88A19
+  id: emmc-boot_storage
+  kind: boot_storage
+  source_refs:
+  - rk3588-authority
+  - schematic-p16
+  - schematic-p2
+  - schematic-p6
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: TJ375N1156X
+  id: gmac0-ethernet
+  kind: ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p21
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: gmac1-ethernet
+  kind: ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p32
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: hdmi_tx0-display
+  kind: display
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p33
+  - schematic-p4
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: hdmi_tx1-display
+  kind: display
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p32
+  - schematic-p4
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: i2s0-audio
+  kind: audio
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoint: TJ375N1156X
+  id: mipi_csi0-camera
+  kind: camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  validation_state: CONFIRMED
+- endpoint: TJ375N1156X
+  id: mipi_csi1-camera
+  kind: camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  validation_state: CONFIRMED
+- endpoint: TJ375N1156X
+  id: pcie30-pcie
+  kind: pcie
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p12
+  - schematic-p19
+  - schematic-p26
+  - schematic-p27
+  - schematic-p4
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: sdmmc0-storage_sd
+  kind: storage_sd
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: typec_otg0-usb
+  kind: usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: uart2-debug_uart
+  kind: debug_uart
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p2
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: usb2_host0-usb
+  kind: usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  validation_state: CONFIRMED
+- endpoint: ADF6-80-03.5-L-4-2-A-TR
+  id: usb2_host1-usb
+  kind: usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  validation_state: CONFIRMED
+clocks: []
+components:
+- category: connector
+  id: adf6-80-03.5-l-4-2-a-tr
+  part: ADF6-80-03.5-L-4-2-A-TR
+  source_refs:
+  - schematic-p32
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: connector
+  id: adf6-80-03.5-l-4-2-a-tr-p33
+  part: ADF6-80-03.5-L-4-2-A-TR
+  source_refs:
+  - schematic-p33
+  - user-confirmation
+  validation_state: CONFIRMED
+- category: memory
+  id: bwmzcx32h2a-64gi-x
+  part: BWMZCX32H2A-64GI-X
+  source_refs:
+  - bwmzcx32h2a-64gi-x-datasheet
+  - schematic-p15
+  validation_state: CONFIRMED
+- category: memory
+  id: femdrw128g-88a19
+  part: FEMDRW128G-88A19
+  source_refs:
+  - femdrw128g-88a19-datasheet
+  - schematic-p16
+  validation_state: CONFIRMED
+- category: power
+  id: rk806-1
+  part: RK806-1
+  source_refs:
+  - rk806-1-datasheet
+  - schematic-p13
+  validation_state: CONFIRMED
+- category: power
+  id: rk860-2
+  part: RK860-2
+  source_refs:
+  - rk860-2-datasheet
+  - schematic-p14
+  validation_state: CONFIRMED
+- category: power
+  id: rk860-3
+  part: RK860-3
+  source_refs:
+  - rk860-3-datasheet
+  - schematic-p14
+  validation_state: CONFIRMED
+- category: clock_reset
+  id: rs2cg5705b
+  part: RS2CG5705B
+  source_refs:
+  - rs2cg5705b-datasheet
+  - schematic-p19
+  validation_state: CONFIRMED
+cross_chip_links:
+- endpoints:
+  - interface: gmac0-ethernet
+    target_id: rk3588
+    width: 12
+  - pinout: pinout/fpga.csv
+    signals:
+    - GMAC0_RXCLK
+    - GMAC0_RXD0
+    - GMAC0_RXD1
+    - GMAC0_RXD2
+    - GMAC0_RXD3
+    - GMAC0_RXDV_CRS
+    - GMAC0_TXCLK
+    - GMAC0_TXD0
+    - GMAC0_TXD1
+    - GMAC0_TXD2
+    - GMAC0_TXD3
+    - GMAC0_TXEN
+    target_id: fpga
+    width: 12
+  id: xc-gmac0-ethernet
+  protocol: ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p21
+  - schematic-p8
+  validation_state: CONFIRMED
+- endpoints:
+  - interface: mipi_csi0-camera
+    target_id: rk3588
+    width: 10
+  - pinout: pinout/fpga.csv
+    signals:
+    - MIPI_CSI0_RX_CLK0N
+    - MIPI_CSI0_RX_CLK0P
+    - MIPI_CSI0_RX_D0N
+    - MIPI_CSI0_RX_D0P
+    - MIPI_CSI0_RX_D1N
+    - MIPI_CSI0_RX_D1P
+    - MIPI_CSI0_RX_D2N
+    - MIPI_CSI0_RX_D2P
+    - MIPI_CSI0_RX_D3N
+    - MIPI_CSI0_RX_D3P
+    target_id: fpga
+    width: 10
+  id: xc-mipi_csi0-camera
+  protocol: camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  validation_state: CONFIRMED
+- endpoints:
+  - interface: mipi_csi1-camera
+    target_id: rk3588
+    width: 10
+  - pinout: pinout/fpga.csv
+    signals:
+    - MIPI_CSI1_RX_CLK0N
+    - MIPI_CSI1_RX_CLK0P
+    - MIPI_CSI1_RX_D0N
+    - MIPI_CSI1_RX_D0P
+    - MIPI_CSI1_RX_D1N
+    - MIPI_CSI1_RX_D1P
+    - MIPI_CSI1_RX_D2N
+    - MIPI_CSI1_RX_D2P
+    - MIPI_CSI1_RX_D3N
+    - MIPI_CSI1_RX_D3P
+    target_id: fpga
+    width: 10
+  id: xc-mipi_csi1-camera
+  protocol: camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  validation_state: CONFIRMED
+- endpoints:
+  - interface: pcie30-pcie
+    target_id: rk3588
+    width: 18
+  - pinout: pinout/fpga.csv
+    signals:
+    - PCIE30_PORT0_RX0N
+    - PCIE30_PORT0_RX0P
+    - PCIE30_PORT0_RX1N
+    - PCIE30_PORT0_RX1P
+    - PCIE30_PORT0_TX0N
+    - PCIE30_PORT0_TX0P
+    - PCIE30_PORT0_TX1N
+    - PCIE30_PORT0_TX1P
+    - PCIE30_PORT1_RX2N
+    - PCIE30_PORT1_RX2P
+    - PCIE30_PORT1_RX3N
+    - PCIE30_PORT1_RX3P
+    - PCIE30_PORT1_TX2N
+    - PCIE30_PORT1_TX2P
+    - PCIE30_PORT1_TX3N
+    - PCIE30_PORT1_TX3P
+    - PCIE30_REFCLKN_SLOT
+    - PCIE30_REFCLKP_SLOT
+    target_id: fpga
+    width: 18
+  id: xc-pcie30-pcie
+  protocol: pcie
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p12
+  - schematic-p19
+  - schematic-p26
+  - schematic-p27
+  - schematic-p4
+  validation_state: CONFIRMED
+debug_chains: []
+device_behaviors: []
+interfaces:
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_0/SATA30_0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: combo_mux0-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  type: combo_phy
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_1/SATA30_1
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: combo_mux1-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  type: combo_phy
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_2/SATA30_2/USB30_2
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: combo_mux2-combo_phy
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  type: combo_phy
+  validation_state: CONFIRMED
+- controller: EMMC
+  endpoints:
+  - rk3588
+  - femdrw128g-88a19
+  id: emmc-boot_storage
+  source_refs:
+  - rk3588-authority
+  - schematic-p16
+  - schematic-p2
+  - schematic-p6
+  - schematic-p8
+  type: boot_storage
+  validation_state: CONFIRMED
+- controller: GMAC0
+  endpoints:
+  - rk3588
+  - tj375n1156x
+  id: gmac0-ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p21
+  - schematic-p8
+  type: ethernet
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: GMAC1
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: gmac1-ethernet
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p32
+  type: ethernet
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: HDMI_TX0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: hdmi_tx0-display
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p33
+  - schematic-p4
+  type: display
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: HDMI_TX1
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: hdmi_tx1-display
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p32
+  - schematic-p4
+  - schematic-p8
+  type: display
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: I2S0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: i2s0-audio
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p8
+  type: audio
+  validation_state: CONFIRMED
+- controller: MIPI_CSI0
+  endpoints:
+  - rk3588
+  - tj375n1156x
+  id: mipi_csi0-camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  type: camera
+  validation_state: CONFIRMED
+- controller: MIPI_CSI1
+  endpoints:
+  - rk3588
+  - tj375n1156x
+  id: mipi_csi1-camera
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  type: camera
+  validation_state: CONFIRMED
+- controller: PCIE30
+  endpoints:
+  - rk3588
+  - tj375n1156x
+  id: pcie30-pcie
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p12
+  - schematic-p19
+  - schematic-p26
+  - schematic-p27
+  - schematic-p4
+  type: pcie
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: SDMMC0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: sdmmc0-storage_sd
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  type: storage_sd
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: TYPEC0_USB3_OTG0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: typec_otg0-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  type: usb
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: UART2
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: uart2-debug_uart
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p2
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  type: debug_uart
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: USB2_HOST0
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: usb2_host0-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  type: usb
+  validation_state: CONFIRMED
+- connector: ADF6-80-03.5-L-4-2-A-TR
+  controller: USB2_HOST1
+  endpoints:
+  - rk3588
+  - adf6-80-03.5-l-4-2-a-tr
+  id: usb2_host1-usb
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  type: usb
+  validation_state: CONFIRMED
+memories:
+- id: bwmzcx32h2a-64gi-x
+  kind: boot_storage
+  part: BWMZCX32H2A-64GI-X
+  source_refs:
+  - bwmzcx32h2a-64gi-x-datasheet
+  - schematic-p15
+  validation_state: CONFIRMED
+- id: femdrw128g-88a19
+  kind: boot_storage
+  part: FEMDRW128G-88A19
+  source_refs:
+  - femdrw128g-88a19-datasheet
+  - schematic-p16
+  validation_state: CONFIRMED
+- id: ddr-schematic
+  kind: ddr
+  part: lpddr4x
+  size_state: SCHEMATIC_PART_IDENTITY_8GB
+  source_refs:
+  - platforms/rk3588/platform.yaml
+  validation_state: UNVERIFIED
+power_domains: []
+schema_version: '1.0'

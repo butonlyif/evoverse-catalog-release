@@ -1,0 +1,123 @@
+{
+    "debug_cores": [
+        {
+            "name": "vio0",
+            "type": "vio",
+            "uuid": "262600398b5541bdad74030f6189a558",
+            "probes": [
+                {
+                    "name": "q0_ltssm_state",
+                    "width": 6,
+                    "init": null
+                },
+                {
+                    "name": "q0_link_status",
+                    "width": 2,
+                    "init": null
+                },
+                {
+                    "name": "q0_pipe_p00_rate",
+                    "width": 2,
+                    "init": null
+                },
+                {
+                    "name": "q0_cmn_ready",
+                    "width": 1,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_AWSIZE",
+                    "width": 3,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_AWADDR",
+                    "width": 64,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_WDATA",
+                    "width": 256,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_ARSIZE",
+                    "width": 3,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_ARLEN",
+                    "width": 8,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_ARADDR",
+                    "width": 64,
+                    "init": null
+                },
+                {
+                    "name": "q0_TARGET_AXI_RDATA",
+                    "width": 256,
+                    "init": "0x0"
+                }
+            ]
+        },
+        {
+            "name": "la0",
+            "type": "la",
+            "uuid": "bd02a626197942e8aa06c84c302f3887",
+            "probes": [
+                {
+                    "name": "q0_TARGET_AXI_AWADDR",
+                    "width": 64,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_AWLEN",
+                    "width": 8,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_AWSIZE",
+                    "width": 3,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_AWVALID",
+                    "width": 1,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_WDATA",
+                    "width": 256,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_WVALID",
+                    "width": 1,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_WSTRB",
+                    "width": 32,
+                    "probe_type": 1
+                },
+                {
+                    "name": "q0_TARGET_AXI_WLAST",
+                    "width": 1,
+                    "probe_type": 1
+                }
+            ],
+            "data_depth": 1024,
+            "trigin_en": false,
+            "trigout_en": false,
+            "capture_control": false,
+            "input_pipeline": 1,
+            "auto_inserted": false
+        }
+    ],
+    "session": {
+        "debug_widget": [],
+        "wizard": {}
+    }
+}

@@ -1,0 +1,106 @@
+signal,device_pin,device_bank,io_standard,direction,signal_class,role,interface,endpoint_ref,endpoint_pin,voltage_domain,source_ref,verification_status,notes
+HDMI_TX0_HPD_M1,AA27,,,OUT,GPIO,HDMI_TX0_HPD_M1,hdmi_tx0-display,HDMI,,VCCIO5,schematic-p1,CONFIRMED,traced by HDMI_TX0 template
+GMAC1_PTP_REF_CLK,AA28,,,INOUT,ETHERNET,GMAC1_PTP_REF_CLK,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,UNVERIFIED,traced by GMAC1 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_TXD2,AA29,,,OUT,ETHERNET,GMAC1_TXD2,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_TXD3,AA30,,,OUT,ETHERNET,GMAC1_TXD3,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+EMMC_D5,AA32,,,INOUT,EMMC,EMMC_D5,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_D3,AA33,,,INOUT,EMMC,EMMC_D3,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_RSTN,AA34,,,INOUT,EMMC,EMMC_RSTN,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+GMAC0_PPSTRIG,AB30,,,INOUT,ETHERNET,GMAC0_PPSTRIG,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,UNVERIFIED,traced by GMAC0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC0_PTP_REFCLK,AB31,,,INOUT,ETHERNET,GMAC0_PTP_REFCLK,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,UNVERIFIED,traced by GMAC0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC0_MDIO,AB33,,,INOUT,ETHERNET,GMAC0_MDIO,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_MDC,AB34,,,INOUT,ETHERNET,GMAC0_MDC,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC1_TXD0,AC28,,,OUT,ETHERNET,GMAC1_TXD0,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template; ball shared with unrouted mux variant(s) UART2_RTSN
+GMAC1_TXD1,AC29,,,OUT,ETHERNET,GMAC1_TXD1,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template; ball shared with unrouted mux variant(s) UART2_CTSN
+GMAC0_PPSCLK,AC30,,,INOUT,ETHERNET,GMAC0_PPSCLK,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,UNVERIFIED,traced by GMAC0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC0_RXD3,AC31,,,IN,ETHERNET,GMAC0_RXD3,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_RXD2,AC32,,,IN,ETHERNET,GMAC0_RXD2,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXD2,AC33,,,OUT,ETHERNET,GMAC0_TXD2,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXD3,AC34,,,OUT,ETHERNET,GMAC0_TXD3,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+UART2_RX_M1,AD1,,,IN,UART,UART2_RX_M1,uart2-debug_uart,QFA1201P03AC,,VCCIO2,schematic-p1,UNVERIFIED,traced by UART2 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+UART2_TX_M1,AD2,,,OUT,UART,UART2_TX_M1,uart2-debug_uart,QFA1201P03AC,,VCCIO2,schematic-p1,UNVERIFIED,traced by UART2 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_RXD2,AD27,,,IN,ETHERNET,GMAC1_RXD2,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_TXCLK,AD28,,,OUT,ETHERNET,GMAC1_TXCLK,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_TXEN,AD29,,,OUT,ETHERNET,GMAC1_TXEN,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+ETH0_REFCLKO_25M,AD30,,,INOUT,ETHERNET,ETH0_REFCLKO_25M,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_RXD1,AD31,,,IN,ETHERNET,GMAC0_RXD1,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_RXD0,AD32,,,IN,ETHERNET,GMAC0_RXD0,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXD0,AD33,,,OUT,ETHERNET,GMAC0_TXD0,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXD1,AD34,,,OUT,ETHERNET,GMAC0_TXD1,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC1_RXD3,AE27,,,IN,ETHERNET,GMAC1_RXD3,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_MCLKINOUT,AE29,,,INOUT,ETHERNET,GMAC1_MCLKINOUT,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC0_RXDV_CRS,AE31,,,IN,ETHERNET,GMAC0_RXDV_CRS,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_RXCLK,AE32,,,IN,ETHERNET,GMAC0_RXCLK,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXCLK,AE33,,,OUT,ETHERNET,GMAC0_TXCLK,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXEN,AE34,,,OUT,ETHERNET,GMAC0_TXEN,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+GMAC0_TXER,AF33,,,OUT,ETHERNET,GMAC0_TXER,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,UNVERIFIED,traced by GMAC0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC0_MCLKINOUT,AF34,,,INOUT,ETHERNET,GMAC0_MCLKINOUT,gmac0-ethernet,CON1,,VCCIO3,schematic-p1,CONFIRMED,traced by GMAC0 template
+HDMI_TX0_SBDN/EDP_TX0_AUXN,AG1,,,OUT,GPIO,HDMI_TX0_SBDN/EDP_TX0_AUXN,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_DP0_VDDH_1V8,AG14,,,INOUT,USB,TYPEC0_DP0_VDDH_1V8,typec_otg0-usb,91-USB01-270,,TYPEC0_DP0_VDDH_1V8,schematic-p1,CONFIRMED,traced by TYPEC0_USB3_OTG0 template
+HDMI_TX0_SBDP/EDP_TX0_AUXP,AG2,,,OUT,GPIO,HDMI_TX0_SBDP/EDP_TX0_AUXP,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_RXD1,AG28,,,IN,ETHERNET,GMAC1_RXD1,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_RXD0,AG29,,,IN,ETHERNET,GMAC1_RXD0,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+TYPEC0_DP0_VDDA_0V85,AH14,,,INOUT,USB,TYPEC0_DP0_VDDA_0V85,typec_otg0-usb,91-USB01-270,,TYPEC0_DP0_VDDA_0V85,schematic-p1,CONFIRMED,traced by TYPEC0_USB3_OTG0 template
+TYPEC0_DP0_REXT,AH16,,,INOUT,USB,TYPEC0_DP0_REXT,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D3N/EDP_TX0_D3N,AH2,,,OUT,GPIO,HDMI_TX0_D3N/EDP_TX0_D3N,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_SDA_M2,AH24,,,OUT,GPIO,HDMI_TX0_SDA_M2,hdmi_tx0-display,HDMI,,VCCIO5,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+ETH1_REFCLKO_25M,AH27,,,INOUT,ETHERNET,ETH1_REFCLKO_25M,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_RXDV_CRS,AH29,,,IN,ETHERNET,GMAC1_RXDV_CRS,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template; ball shared with unrouted mux variant(s) UART2_TX_M2
+HDMI_TX0_D3P/EDP_TX0_D3P,AH3,,,OUT,GPIO,HDMI_TX0_D3P/EDP_TX0_D3P,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_RXCLK,AH30,,,IN,ETHERNET,GMAC1_RXCLK,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+USB20_HOST1_REXT,AH9,,,INOUT,USB,USB20_HOST1_REXT,usb2_host1-usb,J13,,USB20 HOST,schematic-p1,UNVERIFIED,traced by USB2_HOST1 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D0N/EDP_TX0_D0N,AJ1,,,OUT,GPIO,HDMI_TX0_D0N/EDP_TX0_D0N,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_DP0_VDD_0V85,AJ14,,,INOUT,USB,TYPEC0_DP0_VDD_0V85,typec_otg0-usb,91-USB01-270,,TYPEC0_DP0_VDD_0V85,schematic-p1,CONFIRMED,traced by TYPEC0_USB3_OTG0 template
+HDMI_TX0_D0P/EDP_TX0_D0P,AJ2,,,OUT,GPIO,HDMI_TX0_D0P/EDP_TX0_D0P,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_SCL_M2,AJ24,,,OUT,GPIO,HDMI_TX0_SCL_M2,hdmi_tx0-display,HDMI,,VCCIO5,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_SDA_M0,AJ25,,,OUT,GPIO,HDMI_TX0_SDA_M0,hdmi_tx0-display,HDMI,,VCCIO6,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_SCL_M0,AJ28,,,OUT,GPIO,HDMI_TX0_SCL_M0,hdmi_tx0-display,HDMI,,VCCIO6,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D1N/EDP_TX0_D1N,AK2,,,OUT,GPIO,HDMI_TX0_D1N/EDP_TX0_D1N,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_CEC_M0,AK24,,,OUT,GPIO,HDMI_TX0_CEC_M0,hdmi_tx0-display,HDMI,,VCCIO6,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D1P/EDP_TX0_D1P,AK3,,,OUT,GPIO,HDMI_TX0_D1P/EDP_TX0_D1P,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D2N/EDP_TX0_D2N,AL1,,,OUT,GPIO,HDMI_TX0_D2N/EDP_TX0_D2N,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_USB20_OTG_DP,AL12,,,INOUT,USB,TYPEC0_USB20_OTG_DP,typec_otg0-usb,91-USB01-270,,USB20 OTG,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_USB20_OTG_ID,AL14,,,INOUT,USB,TYPEC0_USB20_OTG_ID,typec_otg0-usb,91-USB01-270,,USB20 OTG,schematic-p1,CONFIRMED,traced by TYPEC0_USB3_OTG0 template
+TYPEC0_SBU1/DP0_AUXP,AL15,,,INOUT,USB,TYPEC0_SBU1/DP0_AUXP,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_D2P/EDP_TX0_D2P,AL2,,,OUT,GPIO,HDMI_TX0_D2P/EDP_TX0_D2P,hdmi_tx0-display,HDMI,,HDMI_TX0,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+USB20_HOST1_DP,AL7,,,INOUT,USB,USB20_HOST1_DP,usb2_host1-usb,J13,,USB20 HOST,schematic-p1,CONFIRMED,traced by USB2_HOST1 template
+TYPEC0_USB20_OTG_DM,AM12,,,INOUT,USB,TYPEC0_USB20_OTG_DM,typec_otg0-usb,91-USB01-270,,USB20 OTG,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_USB20_VBUSDET,AM14,,,INOUT,USB,TYPEC0_USB20_VBUSDET,typec_otg0-usb,91-USB01-270,,USB20 OTG,schematic-p1,CONFIRMED,traced by TYPEC0_USB3_OTG0 template
+TYPEC0_SBU2/DP0_AUXN,AM15,,,INOUT,USB,TYPEC0_SBU2/DP0_AUXN,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+USB20_HOST1_DM,AM7,,,INOUT,USB,USB20_HOST1_DM,usb2_host1-usb,J13,,USB20 HOST,schematic-p1,CONFIRMED,traced by USB2_HOST1 template
+TYPEC0_SSRX1P/DP0_TX0P,AN13,,,OUT,USB,TYPEC0_SSRX1P/DP0_TX0P,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSTX1N/DP0_TX1N,AN14,,,OUT,USB,TYPEC0_SSTX1N/DP0_TX1N,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSRX2P/DP0_TX2P,AN15,,,OUT,USB,TYPEC0_SSRX2P/DP0_TX2P,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSTX2N/DP0_TX3N,AN16,,,OUT,USB,TYPEC0_SSTX2N/DP0_TX3N,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_USB20_OTG0_REXT,AP12,,,INOUT,USB,TYPEC0_USB20_OTG0_REXT,typec_otg0-usb,91-USB01-270,,USB20 OTG,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSRX1N/DP0_TX0N,AP13,,,OUT,USB,TYPEC0_SSRX1N/DP0_TX0N,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSTX1P/DP0_TX1P,AP14,,,OUT,USB,TYPEC0_SSTX1P/DP0_TX1P,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSRX2N/DP0_TX2N,AP15,,,OUT,USB,TYPEC0_SSRX2N/DP0_TX2N,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+TYPEC0_SSTX2P/DP0_TX3P,AP16,,,OUT,USB,TYPEC0_SSTX2P/DP0_TX3P,typec_otg0-usb,91-USB01-270,,TYPEC0,schematic-p1,UNVERIFIED,traced by TYPEC0_USB3_OTG0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_HPD_M0,B26,,,OUT,GPIO,HDMI_TX0_HPD_M0,hdmi_tx0-display,HDMI,,VCCIO4,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+PCIE20_0_REFCLKP,L32,,,INOUT,GPIO,PCIE20_0_REFCLKP,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,CONFIRMED,traced by PCIE20_0/SATA30_0 template
+PCIE20_0_REFCLKN,L33,,,INOUT,GPIO,PCIE20_0_REFCLKN,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,CONFIRMED,traced by PCIE20_0/SATA30_0 template
+PCIE20_0_TXN/SATA30_0_TXN,M33,,,OUT,GPIO,PCIE20_0_TXN/SATA30_0_TXN,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,UNVERIFIED,traced by PCIE20_0/SATA30_0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+PCIE20_0_TXP/SATA30_0_TXP,M34,,,OUT,GPIO,PCIE20_0_TXP/SATA30_0_TXP,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,UNVERIFIED,traced by PCIE20_0/SATA30_0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+PCIE20_0_RXP/SATA30_0_RXP,N33,,,IN,GPIO,PCIE20_0_RXP/SATA30_0_RXP,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,UNVERIFIED,traced by PCIE20_0/SATA30_0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+PCIE20_0_RXN/SATA30_0_RXN,N34,,,IN,GPIO,PCIE20_0_RXN/SATA30_0_RXN,combo_mux0-combo_phy,J13,,PCIE20_0/SATA30 MUX,schematic-p1,UNVERIFIED,traced by PCIE20_0/SATA30_0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+UART2_TX_M0,P29,,,OUT,UART,UART2_TX_M0,uart2-debug_uart,QFA1201P03AC,,PMUIO2,schematic-p1,CONFIRMED,traced by UART2 template
+SDMMC_DET,P31,,,INOUT,GPIO,SDMMC_DET,sdmmc0-storage_sd,TF-15X15,,PMUIO1,schematic-p27,CONFIRMED,traced by SDMMC0 template
+UART2_RX_M0,R29,,,IN,UART,UART2_RX_M0,uart2-debug_uart,QFA1201P03AC,,PMUIO2,schematic-p1,CONFIRMED,traced by UART2 template
+EMMCIO_1V8,V26,,,INOUT,EMMC,EMMCIO_1V8,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+HDMI_TX0_SCL_M1,V28,,,OUT,GPIO,HDMI_TX0_SCL_M1,hdmi_tx0-display,HDMI,,PMUIO2,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+HDMI_TX0_SDA_M1,V29,,,OUT,GPIO,HDMI_TX0_SDA_M1,hdmi_tx0-display,HDMI,,PMUIO2,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+EMMC_D2,V32,,,INOUT,EMMC,EMMC_D2,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_D7,V33,,,INOUT,EMMC,EMMC_D7,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_CLKOUT,V34,,,INOUT,EMMC,EMMC_CLKOUT,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+HDMI_TX0_CEC_M1,W30,,,OUT,GPIO,HDMI_TX0_CEC_M1,hdmi_tx0-display,HDMI,,PMUIO2,schematic-p1,UNVERIFIED,traced by HDMI_TX0 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+EMMC_D6,W32,,,INOUT,EMMC,EMMC_D6,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_D1,W33,,,INOUT,EMMC,EMMC_D1,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_CMD,W34,,,INOUT,EMMC,EMMC_CMD,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+GMAC1_PPSCLK,Y27,,,INOUT,ETHERNET,GMAC1_PPSCLK,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,UNVERIFIED,traced by GMAC1 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_PPSTRIG,Y29,,,INOUT,ETHERNET,GMAC1_PPSTRIG,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,UNVERIFIED,traced by GMAC1 template; SoC-symbol-sheet text only — no board-routing evidence outside symbol sheets
+GMAC1_MDIO,Y30,,,INOUT,ETHERNET,GMAC1_MDIO,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+GMAC1_MDC,Y31,,,INOUT,ETHERNET,GMAC1_MDC,gmac1-ethernet,CON2,,VCCIO5,schematic-p1,CONFIRMED,traced by GMAC1 template
+EMMC_D4,Y32,,,INOUT,EMMC,EMMC_D4,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_D0,Y33,,,INOUT,EMMC,EMMC_D0,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template
+EMMC_DATA_STROBE,Y34,,,INOUT,EMMC,EMMC_DATA_STROBE,emmc-boot_storage,KLM4G1FETE-B041,,EMMCIO_1V8,schematic-p1,CONFIRMED,traced by EMMC template

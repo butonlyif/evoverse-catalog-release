@@ -1,0 +1,265 @@
+schema_version: '1.0'
+sources:
+- id: bwmzcx32h2a-64gi-x-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- document_number: TJ375N1156X.pinout
+  id: efinity-pinout-report
+  location: TJ375N1156X.pinout.csv (Efinity 2026.1 pinout report 导出)
+  observed_at: '2026-12-07'
+  owner: Efinix
+  section: fpga.csv io_standard/voltage_domain 默认值来源
+  state: CONFIRMED
+  type: manufacturer_document
+  version: '2026.1'
+- id: femdrw128g-88a19-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- document_number: rockchip-rk3588-pinout-v1.1
+  id: rk3588-authority
+  location: RK3588_PinOut_V1.1_20220922.xlsx
+  observed_at: '2026-12-07'
+  owner: Rockchip
+  section: 04.Ball Map,05.PinOut List,06.PinOut Information
+  state: CONFIRMED
+  type: manufacturer_document
+  version: V1.1 (2022-09-22)
+- id: rk3588-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk806-1-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk860-2-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: rk860-3-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- branch: develop-6.1
+  commit: 77168c8d5ab82399f65a80e9f807b50ba37cf483
+  id: rockchip-linux-kernel-6.1
+  location: https://github.com/rockchip-linux/kernel
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Rockchip vendor kernel 6.1 (official first-party repo). Commit observed 2026-12-06 via git rev-parse in the SDK-installed BSP baseline (evoverse-sdk bsp/ws-e2 receipt b8f5dda5); HEAD matches the install manifest. BSP identity 引用仅限执行记录, 板卡硬件物料全部重新生成 (2026-12-07 campaign 规则)。
+  state: CONFIRMED
+  type: git_repository
+- id: rockchip-linux-sdk-org
+  location: https://github.com/rockchip-linux
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Official Rockchip Linux BSP organization (kernel BSP source, u-boot, rkbin firmware/tools) - the selected build-environment source identity; installation stays Adapter-owned and has not been performed.
+  state: CONFIRMED
+  type: web_page
+  version: master
+- branch: next-dev
+  commit: 1c535d65b8509f388d09e49fb6961f49fda35a1d
+  id: rockchip-linux-uboot
+  location: https://github.com/rockchip-linux/u-boot
+  observed_at: '2026-12-06'
+  owner: rockchip-linux
+  section: Rockchip vendor u-boot (official first-party repo). Commit observed 2026-12-06 via git rev-parse in the SDK-installed BSP baseline (evoverse-sdk bsp/ws-e2 receipt b8f5dda5); HEAD matches the install manifest.
+  state: CONFIRMED
+  type: git_repository
+- id: rs2cg5705b-datasheet
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- id: schematic-p10
+  location: ws-e2-som-schematic page 10
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p10
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p11
+  location: ws-e2-som-schematic page 11
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p11
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p12
+  location: ws-e2-som-schematic page 12
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p12
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p13
+  location: ws-e2-som-schematic page 13
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p13
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p14
+  location: ws-e2-som-schematic page 14
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p14
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p15
+  location: ws-e2-som-schematic page 15
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p15
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p16
+  location: ws-e2-som-schematic page 16
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p16
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p19
+  location: ws-e2-som-schematic page 19
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p19
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p2
+  location: ws-e2-som-schematic page 2
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p2
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p21
+  location: ws-e2-som-schematic page 21
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p21
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p26
+  location: ws-e2-som-schematic page 26
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p26
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p27
+  location: ws-e2-som-schematic page 27
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p27
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p3
+  location: ws-e2-som-schematic page 3
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p3
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p32
+  location: ws-e2-som-schematic page 32
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p32
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p33
+  location: ws-e2-som-schematic page 33
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p33
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p4
+  location: ws-e2-som-schematic page 4
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p4
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p6
+  location: ws-e2-som-schematic page 6
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p6
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p7
+  location: ws-e2-som-schematic page 7
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p7
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p8
+  location: ws-e2-som-schematic page 8
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p8
+  state: CONFIRMED
+  type: board_document
+- id: schematic-p9
+  location: ws-e2-som-schematic page 9
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p9
+  state: CONFIRMED
+  type: board_document
+- document_number: TJ375N1156X.authority
+  id: tj375-authority
+  location: evoverse-catalog/devices/TJ375N1156X.authority.json (1156 球 part+pins{ball:{bank,functions}})
+  observed_at: '2026-12-07'
+  owner: Efinix
+  section: fpga.csv role/bank 权威来源
+  state: CONFIRMED
+  type: manufacturer_document
+  version: catalog 2026-09
+- id: user-confirmation
+  location: unresolved
+  observed_at: '2026-12-07'
+  owner: unverified
+  state: UNVERIFIED
+  type: manufacturer_document
+- document_number: TJ375_RK3588J_EVM_V01_260921-1007
+  id: ws-e2-evm-schematic
+  location: TJ375_RK3588J_EVM_V01_260921-1007.pdf (25 sheets, 易灵思/Elitestek Edison V1.0)
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p1-p25
+  section: 载板侧行精确配对 (p23/p24 BTB + carrier_pair_full) 证据源; fpga.csv EVM 侧行的父文档
+  sha256: 33B139DA5B9712F11F7BEDDD894CB8853C39DB842A4FCB84D30A47398770B80A
+  state: CONFIRMED
+  type: board_document
+  version: V1.0
+- document_number: TBS2009_SOM_NOR_20260917
+  id: ws-e2-som-schematic
+  location: TBS2009_SOM_NOR_20260917.pdf (34 sheets, 深南电路 RK3588_BOARD_SCH V1.0)
+  observed_at: '2026-12-07'
+  owner: board-owner
+  pages: p1-p34
+  section: 图形读图 (几何 vector grounding) 权威源; fpga.csv/rk3588.csv 行级 source_ref 的父文档
+  sha256: 90F195764EA69ABAB57D09C829310D360F9936AA9FB14809177F585351C938F8
+  state: CONFIRMED
+  type: board_document
+  version: V1.0

@@ -1,0 +1,74 @@
+schema_version: '1.0'
+target: rk3588
+board_id: wec-23588
+board_revision: v10
+soc:
+  manufacturer: Rockchip
+  part: RK3588
+ddr:
+  bus_width_bits: 64
+  devices: 2
+  size_state: SCHEMATIC_ONLY_NO_PART_IDENTITY
+  topology: 2x LPDDR4/4x 32-bit packages; DDR channel CH0 = package dies A+B, CH1 = package dies C+D (page 7 net families DDR_CH0_*_A/DDR_CH0_*_B and DDR_CH1_*_C/DDR_CH1_*_D; page 1 block diagram shows two 'LPDDR4x 32bit' boxes wired to DDR_CH0_A+DDR_CH0_B and DDR_CH1_C+DDR_CH1_D); total bus 64-bit. DRAM part identity is not printed on the drawing (unverified - BOM input required).
+  type: lpddr4x
+boot_storage:
+  part: KLM4G1FETE-B041
+  type: eMMC
+debug_uart:
+  instance: UART2
+expected_dtb: wec-23588.dtb
+sources:
+  bsp: rockchip-linux-kernel-6.1
+  environment: rockchip-linux-sdk-org
+adapter:
+  id: rk3588
+  min_api_version: '1.2'
+  min_knowledge_version: '2026.11'
+bsp_sources:
+- component: kernel
+  trusted_source_id: kernel
+- component: u-boot
+  trusted_source_id: u-boot
+- component: buildroot
+  trusted_source_id: buildroot
+- component: rkbin
+  trusted_source_id: rkbin
+carrier: wec-23588
+compatibility_set:
+  id: rk3588-2026.11
+  requirements:
+  - rknpu-0.9
+environment: {}
+environment_requirement:
+  profile_ref: platforms/rk3588/profile.template.json
+  state: REQUIRED
+firmware:
+  boot:
+  - loader
+  - trust
+  - uboot
+  kernel: '6.1'
+  partitions:
+  - uboot
+  - boot
+  - rootfs
+  rootfs: buildroot
+interfaces:
+- combo_mux0-combo_phy
+- emmc-boot_storage
+- gmac0-ethernet
+- gmac1-ethernet
+- hdmi_tx0-display
+- sdmmc0-storage_sd
+- typec_otg0-usb
+- uart2-debug_uart
+- usb2_host1-usb
+target_pack:
+  exports:
+  - headers
+  recovery:
+  - maskrom-tool
+verification:
+  gates:
+  - evidence-complete
+  matrix: []

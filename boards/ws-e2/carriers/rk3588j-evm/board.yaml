@@ -1,0 +1,32 @@
+artifacts:
+  generated_docs: docs/generated
+  hardware: hardware.yaml
+  sources: sources.yaml
+composition:
+  mode: carrier
+  parent_module: ws-e2
+development_targets:
+- adapter: rk3588
+  artifacts:
+    pinout: pinout/rk3588.csv
+    platform: platforms/rk3588/platform.yaml
+  device:
+    manufacturer: Rockchip
+    part: RK3588
+  environment_requirement:
+    profile_ref: platforms/rk3588/profile.template.json
+    state: REQUIRED
+  id: rk3588
+  source_refs:
+  - rk3588-authority
+  - rk3588-datasheet
+  - schematic-p3
+  type: soc
+  validation_state: CONFIRMED
+display_name: TJ375_RK3588J EVM Baseboard
+id: rk3588j-evm
+kind: carrier
+material_version: 1.0.0
+revision: V01
+schema_version: '1.0'
+status: draft
