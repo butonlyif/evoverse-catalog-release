@@ -1,0 +1,132 @@
+board:
+  carrier: rk3588j-evm
+  id: ws-e2
+  revision: V01
+capabilities:
+- id: combo_mux0-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: combo_mux1-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: combo_mux2-combo_phy
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: emmc-boot_storage
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: gmac0-ethernet
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: gmac1-ethernet
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: hdmi_tx0-display
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: hdmi_tx1-display
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: i2s0-audio
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: mipi_csi0-camera
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: mipi_csi1-camera
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: pcie30-pcie
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: sdmmc0-storage_sd
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: typec_otg0-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: uart2-debug_uart
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: usb2_host0-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+- id: usb2_host1-usb
+  material_digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  material_ref: soc-major-topology.yaml
+  state: MATERIAL_READY
+excluded_capabilities: []
+material_digest: sha256:3631806ae8a2e507514b677d36ff2717984a950a2c0f4862bcf6ba118914aa16
+provenance:
+  request: platforms/rk3588/platform-build-request.yaml
+  request_digest: sha256:45da570421d86cb6467b0af9c37c0265f5d6a6ab5da2567a8c6300d0710cfc3f
+qualification:
+  overlay: UNRESOLVED
+  owner: evoverse-rockchip-platform
+  state: PENDING_PLATFORM_QUALIFICATION
+release_artifacts:
+- identity: UNRESOLVED
+  kind: firmware
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: target_pack
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: ota
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: sbom
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: licenses
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: signature
+  owner: evoverse-rockchip-platform
+- identity: UNRESOLVED
+  kind: qualification_receipt
+  owner: evoverse-rockchip-platform
+schema_version: '1.0'
+soc_topology:
+  confirmed_interfaces:
+  - combo_mux0-combo_phy
+  - combo_mux1-combo_phy
+  - combo_mux2-combo_phy
+  - emmc-boot_storage
+  - gmac0-ethernet
+  - gmac1-ethernet
+  - hdmi_tx0-display
+  - hdmi_tx1-display
+  - i2s0-audio
+  - mipi_csi0-camera
+  - mipi_csi1-camera
+  - pcie30-pcie
+  - sdmmc0-storage_sd
+  - typec_otg0-usb
+  - uart2-debug_uart
+  - usb2_host0-usb
+  - usb2_host1-usb
+  digest: sha256:1a45c9a420d6b801d59e167970b164ba124477303014a2ade835866636854577
+  ref: soc-major-topology.yaml
+source_refs:
+- soc-major-topology.yaml
+state: CANDIDATE
+target:
+  adapter: rk3588
+  id: rk3588

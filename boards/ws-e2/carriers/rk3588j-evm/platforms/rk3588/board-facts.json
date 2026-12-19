@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "moduleId": "ws-e2",
+  "carrierId": "rk3588j-evm",
+  "platformId": "rk3588",
+  "boardRevision": "1",
+  "facts": {
+    "dram-device": {
+      "status": "BOARD_DERIVED",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["hardware.yaml", "soc-major-topology.yaml", "sources.yaml"],
+      "notes": "BWMZCX32H2A-64GI-X dual-channel LPDDR4X 8GB (64-bit); topology recorded in soc-major-topology.yaml; device identity sourced from som schematic p15 (sources.yaml schematic-p15)."
+    },
+    "dram-init": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/bsp/manifest.json"],
+      "notes": "Stock rkbin dual-rate init (lp4@2112MHz/lp5@2400MHz v1.24, digest-pinned); board-specific timing for BWMZCX32H is UNKNOWN."
+    },
+    "pmic-power": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["hardware.yaml", "carriers/rk3588j-evm/bsp/dts/rk3588j-minimal.dtsi", "sources.yaml"],
+      "notes": "RK806-1 / RK860-2 / RK860-3 device identity CONFIRMED (som schematic p13/p14); power rails and power-on sequencing come from the vendor rk806-single.dtsi, the som-level power_domains tree is empty."
+    },
+    "boot-chain": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/bsp/manifest.json"],
+      "notes": "BootROM has no board-level fact entry; loader/SPL are stock rkbin v1.14 (digest-pinned)."
+    },
+    "bl31-tee": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/bsp/manifest.json"],
+      "notes": "Stock rkbin bl31 v1.56 / bl32 v1.23, no board-level customization."
+    },
+    "uboot-config": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/platform-material.json"],
+      "notes": "Vendor generic rk3588_defconfig (build.ubootDefconfig); no board-level U-Boot config or patches exist in the catalog tree."
+    },
+    "board-dts": {
+      "status": "VENDOR_PLACEHOLDER",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/bsp/dts/rk3588j-minimal.dtsi"],
+      "notes": "Vendor generic minimal DTS (rk3588.dtsi + rk806-single.dtsi, uart2 + eMMC only); the schematic-derived skeleton keeps compatible UNRESOLVED; board nodes (peripheral enables, pinctrl, power tree) UNKNOWN."
+    },
+    "storage": {
+      "status": "BOARD_DERIVED",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["hardware.yaml", "carriers/rk3588j-evm/bsp/layouts/ws-e2-minimal-parameter.txt", "sources.yaml"],
+      "notes": "FEMDRW128G-88A19 boot eMMC (som schematic p16); partition layout digest-pinned in bsp/layouts/ws-e2-minimal-parameter.txt."
+    },
+    "rootfs-boot": {
+      "status": "BOARD_DERIVED",
+      "evidence": "CONFIRMED",
+      "sourceRefs": ["carriers/rk3588j-evm/platform-material.json"],
+      "notes": "Buildroot defconfig and the board-ws-e2 br2-external tree are board-specific pack material."
+    },
+    "peripheral-facts": {
+      "status": "UNKNOWN",
+      "evidence": "NOT_RUN",
+      "sourceRefs": [],
+      "notes": "Only uart2 debug (via the vendor DTS); no board-level GPIO/clock/reset facts (som clocks and power_domains are empty)."
+    },
+    "avb-secure-boot": {
+      "status": "UNKNOWN",
+      "evidence": "NOT_RUN",
+      "sourceRefs": [],
+      "notes": "No AVB / vbmeta / signing fact or implementation."
+    },
+    "licenses": {
+      "status": "UNKNOWN",
+      "evidence": "NOT_RUN",
+      "sourceRefs": ["carriers/rk3588j-evm/bsp/loaders/LICENSE"],
+      "notes": "The rkbin loader LICENSE file ships with bsp/loaders; a full source/toolchain/firmware license inventory is pending (P6)."
+    }
+  }
+}

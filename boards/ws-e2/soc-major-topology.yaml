@@ -1,0 +1,4800 @@
+anchors:
+- authority_ref: rk3588-authority
+  id: rk3588
+  part: RK3588
+  role: compute
+  source_refs:
+  - rk3588-authority
+  - rk3588-datasheet
+  - schematic-p3
+  state: CONFIRMED
+board_id: ws-e2
+constraints: []
+coverage:
+  blocking_question_count: 0
+  confirmed_interface_count: 17
+  interface_count: 17
+  major_device_count: 8
+  observation_count: 11552
+device_authority:
+  coverage: full
+  part: RK3588
+  ref: rk3588-authority
+  sources:
+  - document: RK3588_PinOut_V1.1_20220922.xlsx
+    id: rockchip-rk3588-pinout-v1.1
+    sections:
+    - 04.Ball Map
+    - 05.PinOut List
+    - 06.PinOut Information
+    sha256: dd454f183bb33e586908710e0b0d392c7e58cf8fae68aa100d67e85a287de385
+    state: CONFIRMED
+    version: V1.1 (2022-09-22)
+  state: CONFIRMED
+evidence_refs: []
+interfaces:
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_0/SATA30_0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p11
+    - schematic-p32
+  id: combo_mux0-combo_phy
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1800 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1801 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1802 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1803 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1804 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1806 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1808 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1810 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1812 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1813 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1814 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1815 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1816 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1818 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C29 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C31 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C33 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C34 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8471 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8472 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8473 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8474 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8475 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8476 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8477 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8478 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D32 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D33 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L27 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L28 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L32 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L33 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R0201 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1801 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1807 observed on page 11 in the combo_mux0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  signals:
+  - PCIE20_0_REFCLKN
+  - PCIE20_0_REFCLKP
+  - PCIE20_0_RXN/SATA30_0_RXN
+  - PCIE20_0_RXP/SATA30_0_RXP
+  - PCIE20_0_TXN/SATA30_0_TXN
+  - PCIE20_0_TXP/SATA30_0_TXP
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  status: ENDPOINT_CONFIRMED
+  type: combo_phy
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_1/SATA30_1
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p11
+    - schematic-p32
+  id: combo_mux1-combo_phy
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1800 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1801 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1802 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1803 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1804 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1806 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1808 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1810 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1812 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1813 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1814 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1815 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1816 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1818 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C29 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C31 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C33 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C34 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8471 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8472 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8473 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8474 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8475 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8476 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8477 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8478 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D32 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D33 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L27 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L28 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L32 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L33 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R0201 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1801 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1807 observed on page 11 in the combo_mux1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  signals:
+  - PCIE20_1_REFCLKN
+  - PCIE20_1_REFCLKP
+  - PCIE20_1_RXN
+  - PCIE20_1_RXN/SATA30_1_RXN
+  - PCIE20_1_RXP
+  - PCIE20_1_RXP/SATA30_1_RXP
+  - PCIE20_1_TXN
+  - PCIE20_1_TXN/SATA30_1_TXN
+  - PCIE20_1_TXP
+  - PCIE20_1_TXP/SATA30_1_TXP
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  status: ENDPOINT_CONFIRMED
+  type: combo_phy
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: PCIE20_2/SATA30_2/USB30_2
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p11
+    - schematic-p32
+  id: combo_mux2-combo_phy
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1800 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1801 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1802 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1803 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1804 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1806 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1808 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1810 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1812 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1813 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1814 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1815 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1816 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1818 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C29 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C31 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C33 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C34 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8471 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8472 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8473 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8474 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8475 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8476 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8477 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8478 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D32 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D33 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L27 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L28 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L32 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L33 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R0201 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1801 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1807 observed on page 11 in the combo_mux2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  signals:
+  - PCIE20_2_REFCLKN
+  - PCIE20_2_REFCLKP
+  - PCIE20_2_RXN/SATA30_2_RXN
+  - PCIE20_2_RXN/SATA30_2_RXN/USB30_2_SSRXN
+  - PCIE20_2_RXP/SATA30_2_RXP
+  - PCIE20_2_RXP/SATA30_2_RXP/USB30_2_SSRXP
+  - PCIE20_2_TXN/SATA30_2_TXN
+  - PCIE20_2_TXN/SATA30_2_TXN/USB30_2_SSTXN
+  - PCIE20_2_TXP/SATA30_2_TXP
+  - PCIE20_2_TXP/SATA30_2_TXP/USB30_2_SSTXP
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p32
+  status: ENDPOINT_CONFIRMED
+  type: combo_phy
+- controller: EMMC
+  endpoint:
+    kind: device
+    ref: FEMDRW128G-88A19
+    source_refs:
+    - schematic-p16
+    - schematic-p6
+  id: emmc-boot_storage
+  owner_ref: rk3588
+  path_annotations:
+  - kind: esd
+    note: D4 observed on page 2 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p2
+  - kind: passive
+    note: C0201 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1300 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1301 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1302 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R0201 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R1320 observed on page 6 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C0201 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C0G observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1501 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1502 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1503 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1505 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1510 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1511 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1512 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1513 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1514 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R0201 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1500 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1501 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1502 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1508 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1509 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1510 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1511 observed on page 8 in the emmc signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  signals:
+  - EMMC-USB
+  - EMMCIO
+  - EMMCIO_1V8
+  - EMMC_CLKOUT
+  - EMMC_CMD
+  - EMMC_D0
+  - EMMC_D1
+  - EMMC_D2
+  - EMMC_D3
+  - EMMC_D4
+  - EMMC_D5
+  - EMMC_D6
+  - EMMC_D7
+  - EMMC_DATA_STROBE
+  - EMMC_RSTN
+  - eMMC
+  - eMMC_CLKOUT
+  - eMMC_CMD
+  - eMMC_CMD/FSPI_CLK
+  - eMMC_D0
+  - eMMC_D0/FSPI_D0
+  - eMMC_D1
+  - eMMC_D1/FSPI_D1
+  - eMMC_D2
+  - eMMC_D2/FSPI_D2
+  - eMMC_D3
+  - eMMC_D3/FSPI_D3
+  - eMMC_D4
+  - eMMC_D5
+  - eMMC_D6
+  - eMMC_D6/FSPI_CS0
+  - eMMC_D7
+  - eMMC_DATA_STROBE
+  - eMMC_RSTn
+  source_refs:
+  - rk3588-authority
+  - schematic-p16
+  - schematic-p2
+  - schematic-p6
+  - schematic-p8
+  status: ENDPOINT_CONFIRMED
+  type: boot_storage
+- controller: GMAC0
+  endpoint:
+    kind: device
+    ref: TJ375N1156X
+    source_refs:
+    - schematic-p21
+    - schematic-p8
+  id: gmac0-ethernet
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C0G observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1501 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1502 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1503 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1505 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1510 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1511 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1512 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1513 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1514 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R0201 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1500 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1501 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1502 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1508 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1509 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1510 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1511 observed on page 8 in the gmac0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  signals:
+  - GMAC0_MCLKINOUT
+  - GMAC0_MDC
+  - GMAC0_MDIO
+  - GMAC0_PPSCLK
+  - GMAC0_PPSTRIG
+  - GMAC0_PTP_REFCLK
+  - GMAC0_RXCLK
+  - GMAC0_RXD0
+  - GMAC0_RXD1
+  - GMAC0_RXD2
+  - GMAC0_RXD3
+  - GMAC0_RXDV_CRS
+  - GMAC0_TXCLK
+  - GMAC0_TXD0
+  - GMAC0_TXD1
+  - GMAC0_TXD2
+  - GMAC0_TXD3
+  - GMAC0_TXEN
+  - GMAC0_TXER
+  source_refs:
+  - rk3588-authority
+  - schematic-p21
+  - schematic-p8
+  status: ENDPOINT_CONFIRMED
+  type: ethernet
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: GMAC1
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+  id: gmac1-ethernet
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1902 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1903 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1907 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1908 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1909 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R0201 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1916 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1917 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1918 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1919 observed on page 12 in the gmac1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  signals:
+  - GMAC1_MCLKINOUT
+  - GMAC1_MDC
+  - GMAC1_MDIO
+  - GMAC1_PPSCLK
+  - GMAC1_PPSTRIG
+  - GMAC1_PTP_REF_CLK
+  - GMAC1_RXCLK
+  - GMAC1_RXD0
+  - GMAC1_RXD1
+  - GMAC1_RXD2
+  - GMAC1_RXD3
+  - GMAC1_RXDV_CRS
+  - GMAC1_TXCLK
+  - GMAC1_TXD0
+  - GMAC1_TXD1
+  - GMAC1_TXD2
+  - GMAC1_TXD3
+  - GMAC1_TXEN
+  - GMAC1_TXER
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p32
+  status: ENDPOINT_CONFIRMED
+  type: ethernet
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: HDMI_TX0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p10
+    - schematic-p33
+  id: hdmi_tx0-display
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0G observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1100 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1103 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1104 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1105 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1106 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1107 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1109 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1110 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1111 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1112 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1113 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0201 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0402 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1101 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1103 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1104 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1107 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1113 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1114 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1115 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1116 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1130 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1131 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1139 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1140 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9523 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9524 observed on page 4 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0201 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1714 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1715 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1716 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1717 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1729 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1730 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1731 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1732 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1733 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1735 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1738 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1740 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1741 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1742 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1751 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1752 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R0201 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1708 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1719 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1730 observed on page 10 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C0201 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1902 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1903 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1907 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1908 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1909 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R0201 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1916 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1917 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1918 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1919 observed on page 12 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C10 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C11 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C12 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C13 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C14 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C15 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C16 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C17 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C18 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C19 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C2 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C20 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C21 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C22 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C23 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C24 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C25 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C26 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C27 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C28 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C29 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C3 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C30 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C31 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C32 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C33 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C34 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C35 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C36 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C37 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C38 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C39 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C4 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C40 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C41 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C42 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C43 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C44 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C45 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C46 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C47 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C48 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C49 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C5 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C50 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C51 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C52 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C53 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C54 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C55 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C56 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C57 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C58 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C59 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C6 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C60 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C61 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C62 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C63 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C64 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C65 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C66 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C67 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C68 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C69 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C7 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C70 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C71 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C72 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C73 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C74 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C75 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C76 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C77 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C78 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C79 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C8 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C80 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: passive
+    note: C9 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D1 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D10 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D11 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D12 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D13 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D14 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D15 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D16 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D17 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D18 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D19 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D2 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D20 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D21 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D22 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D23 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D24 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D25 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D26 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D27 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D28 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D29 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D3 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D30 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D31 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D32 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D33 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D34 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D35 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D36 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D37 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D38 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D39 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D4 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D40 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D41 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D42 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D43 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D44 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D45 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D46 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D47 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D48 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D49 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D5 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D50 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D51 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D52 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D53 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D54 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D55 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D56 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D57 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D58 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D59 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D6 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D60 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D61 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D62 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D63 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D64 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D65 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D66 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D67 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D68 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D69 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D7 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D70 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D71 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D72 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D73 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D74 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D75 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D76 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D77 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D78 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D79 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D8 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D80 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  - kind: esd
+    note: D9 observed on page 33 in the hdmi_tx0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p33
+  signals:
+  - HDMI0_TX0N_PORT/EDP0_TX_D0N
+  - HDMI0_TX0N_PORT/eDP0_TX_D0N
+  - HDMI0_TX0P_PORT/EDP0_TX_D0P
+  - HDMI0_TX0P_PORT/eDP0_TX_D0P
+  - HDMI0_TX1N_PORT/EDP0_TX_D1N
+  - HDMI0_TX1N_PORT/eDP0_TX_D1N
+  - HDMI0_TX1P_PORT/EDP0_TX_D1P
+  - HDMI0_TX1P_PORT/eDP0_TX_D1P
+  - HDMI0_TX2N_PORT/EDP0_TX_D2N
+  - HDMI0_TX2N_PORT/eDP0_TX_D2N
+  - HDMI0_TX2P_PORT/EDP0_TX_D2P
+  - HDMI0_TX2P_PORT/eDP0_TX_D2P
+  - HDMI0_TX3N_PORT/EDP0_TX_D3N
+  - HDMI0_TX3N_PORT/eDP0_TX_D3N
+  - HDMI0_TX3P_PORT/EDP0_TX_D3P
+  - HDMI0_TX3P_PORT/eDP0_TX_D3P
+  - HDMI0_TX_SBDN/EDP0_TX_AUXN
+  - HDMI0_TX_SBDN/eDP0_TX_AUXN
+  - HDMI0_TX_SBDP/EDP0_TX_AUXP
+  - HDMI0_TX_SBDP/eDP0_TX_AUXP
+  - HDMI_TX0_CEC_M0
+  - HDMI_TX0_CEC_M1
+  - HDMI_TX0_D0N/EDP_TX0_D0N
+  - HDMI_TX0_D0P/EDP_TX0_D0P
+  - HDMI_TX0_D1N/EDP_TX0_D1N
+  - HDMI_TX0_D1P/EDP_TX0_D1P
+  - HDMI_TX0_D2N/EDP_TX0_D2N
+  - HDMI_TX0_D2P/EDP_TX0_D2P
+  - HDMI_TX0_D3N/EDP_TX0_D3N
+  - HDMI_TX0_D3P/EDP_TX0_D3P
+  - HDMI_TX0_HPD_M0
+  - HDMI_TX0_HPD_M1
+  - HDMI_TX0_REXT
+  - HDMI_TX0_SBDN/EDP_TX0_AUXN
+  - HDMI_TX0_SBDP/EDP_TX0_AUXP
+  - HDMI_TX0_SCL_M0
+  - HDMI_TX0_SCL_M1
+  - HDMI_TX0_SCL_M2
+  - HDMI_TX0_SDA_M0
+  - HDMI_TX0_SDA_M1
+  - HDMI_TX0_SDA_M2
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p33
+  - schematic-p4
+  status: ENDPOINT_CONFIRMED
+  type: display
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: HDMI_TX1
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p10
+    - schematic-p32
+  id: hdmi_tx1-display
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0G observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1100 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1103 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1104 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1105 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1106 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1107 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1109 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1110 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1111 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1112 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1113 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0201 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0402 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1101 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1103 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1104 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1107 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1113 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1114 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1115 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1116 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1130 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1131 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1139 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1140 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9523 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9524 observed on page 4 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0201 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C0G observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1501 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1502 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1503 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1505 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1510 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1511 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1512 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1513 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1514 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R0201 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1500 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1501 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1502 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1508 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1509 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1510 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1511 observed on page 8 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C0201 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1714 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1715 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1716 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1717 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1729 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1730 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1731 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1732 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1733 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1735 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1738 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1740 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1741 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1742 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1751 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C1752 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R0201 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1708 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1719 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: R1730 observed on page 10 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p10
+  - kind: passive
+    note: C0201 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1902 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1903 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1907 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1908 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1909 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R0201 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1916 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1917 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1918 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1919 observed on page 12 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C0603 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C1 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C10 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C11 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C12 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C13 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C14 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C15 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C16 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C17 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C18 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C19 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C2 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C20 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C21 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C22 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C23 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C24 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C25 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C26 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C27 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C28 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C29 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C3 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C30 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C31 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C32 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C33 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C34 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C35 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C36 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C37 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C38 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C39 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C4 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C40 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C41 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C42 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C43 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C44 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C45 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C46 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C47 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C48 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C49 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C5 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C50 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C51 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C52 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C53 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C54 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C55 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C56 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C57 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C58 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C59 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C6 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C60 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C61 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C62 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C63 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C64 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C65 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C66 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C67 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C68 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C69 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C7 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C70 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C71 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C72 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C73 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C74 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C75 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C76 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C77 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C78 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C79 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C8 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C80 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: C9 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D1 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D10 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D11 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D12 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D13 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D14 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D15 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D16 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D17 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D18 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D19 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D2 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D20 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D21 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D22 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D23 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D24 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D25 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D26 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D27 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D28 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D29 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D3 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D30 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D31 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D32 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D33 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D34 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D35 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D36 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D37 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D38 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D39 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D4 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D40 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D41 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D42 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D43 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D44 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D45 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D46 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D47 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D48 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D49 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D5 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D50 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D51 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D52 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D53 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D54 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D55 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D56 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D57 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D58 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D59 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D6 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D60 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D61 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D62 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D63 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D64 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D65 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D66 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D67 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D68 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D69 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D7 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D70 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D71 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D72 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D73 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D74 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D75 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D76 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D77 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D78 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D79 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D8 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D80 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: esd
+    note: D9 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: R0201 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  - kind: passive
+    note: R89 observed on page 32 in the hdmi_tx1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p32
+  signals:
+  - HDMI1_TX0N_PORT/EDP1_TX_D0N
+  - HDMI1_TX0N_PORT/eDP1_TX_D0N
+  - HDMI1_TX0P_PORT/EDP1_TX_D0P
+  - HDMI1_TX0P_PORT/eDP1_TX_D0P
+  - HDMI1_TX1N_PORT/EDP1_TX_D1N
+  - HDMI1_TX1N_PORT/eDP1_TX_D1N
+  - HDMI1_TX1P_PORT/EDP1_TX_D1P
+  - HDMI1_TX1P_PORT/eDP1_TX_D1P
+  - HDMI1_TX2N_PORT/EDP1_TX_D2N
+  - HDMI1_TX2N_PORT/eDP1_TX_D2N
+  - HDMI1_TX2P_PORT/EDP1_TX_D2P
+  - HDMI1_TX2P_PORT/eDP1_TX_D2P
+  - HDMI1_TX3N_PORT/EDP1_TX_D3N
+  - HDMI1_TX3N_PORT/eDP1_TX_D3N
+  - HDMI1_TX3P_PORT/EDP1_TX_D3P
+  - HDMI1_TX3P_PORT/eDP1_TX_D3P
+  - HDMI1_TX_SBDN/EDP1_TX_AUXN
+  - HDMI1_TX_SBDN/eDP1_TX_AUXN
+  - HDMI1_TX_SBDP/EDP1_TX_AUXP
+  - HDMI1_TX_SBDP/eDP1_TX_AUXP
+  - HDMI_TX1_CEC_M0
+  - HDMI_TX1_CEC_M1
+  - HDMI_TX1_CEC_M2
+  - HDMI_TX1_D0N/EDP_TX1_D0N
+  - HDMI_TX1_D0P/EDP_TX1_D0P
+  - HDMI_TX1_D1N/EDP_TX1_D1N
+  - HDMI_TX1_D1P/EDP_TX1_D1P
+  - HDMI_TX1_D2N/EDP_TX1_D2N
+  - HDMI_TX1_D2P/EDP_TX1_D2P
+  - HDMI_TX1_D3N/EDP_TX1_D3N
+  - HDMI_TX1_D3P/EDP_TX1_D3P
+  - HDMI_TX1_HPD_M0
+  - HDMI_TX1_HPD_M1
+  - HDMI_TX1_REXT
+  - HDMI_TX1_SBDN/EDP_TX1_AUXN
+  - HDMI_TX1_SBDP/EDP_TX1_AUXP
+  - HDMI_TX1_SCL_M0
+  - HDMI_TX1_SCL_M1
+  - HDMI_TX1_SCL_M2
+  - HDMI_TX1_SDA_M0
+  - HDMI_TX1_SDA_M1
+  - HDMI_TX1_SDA_M2
+  source_refs:
+  - rk3588-authority
+  - schematic-p10
+  - schematic-p12
+  - schematic-p32
+  - schematic-p4
+  - schematic-p8
+  status: ENDPOINT_CONFIRMED
+  type: display
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: I2S0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+  id: i2s0-audio
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C0G observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1501 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1502 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1503 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1505 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1510 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1511 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1512 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1513 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: C1514 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R0201 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1500 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1501 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1502 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1508 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1509 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1510 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  - kind: passive
+    note: R1511 observed on page 8 in the i2s0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p8
+  signals:
+  - I2S0_LRCK
+  - I2S0_MCLK
+  - I2S0_SCLK
+  - I2S0_SDI0
+  - I2S0_SDI1
+  - I2S0_SDO0
+  - I2S0_SDO1
+  - I2S0_SDO2/I2S0_SDI3
+  - I2S0_SDO3/I2S0_SDI2
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p8
+  status: ENDPOINT_CONFIRMED
+  type: audio
+- controller: MIPI_CSI0
+  endpoint:
+    kind: device
+    ref: TJ375N1156X
+    source_refs:
+    - schematic-p26
+    - schematic-p9
+  id: mipi_csi0-camera
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1601 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1602 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1603 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1605 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1609 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1611 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1613 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1615 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1616 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1617 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1619 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1621 observed on page 9 in the mipi_csi0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  signals:
+  - MIPI_CSI0_AVCC0V75
+  - MIPI_CSI0_AVCC1V8
+  - MIPI_CSI0_CLK0N
+  - MIPI_CSI0_CLK0P
+  - MIPI_CSI0_CLK1N
+  - MIPI_CSI0_CLK1P
+  - MIPI_CSI0_D0N
+  - MIPI_CSI0_D0P
+  - MIPI_CSI0_D1N
+  - MIPI_CSI0_D1P
+  - MIPI_CSI0_D2N
+  - MIPI_CSI0_D2P
+  - MIPI_CSI0_D3N
+  - MIPI_CSI0_D3P
+  - MIPI_CSI0_RX_CLK0N
+  - MIPI_CSI0_RX_CLK0P
+  - MIPI_CSI0_RX_D0N
+  - MIPI_CSI0_RX_D0P
+  - MIPI_CSI0_RX_D1N
+  - MIPI_CSI0_RX_D1P
+  - MIPI_CSI0_RX_D2N
+  - MIPI_CSI0_RX_D2P
+  - MIPI_CSI0_RX_D3N
+  - MIPI_CSI0_RX_D3P
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  status: ENDPOINT_CONFIRMED
+  type: camera
+- controller: MIPI_CSI1
+  endpoint:
+    kind: device
+    ref: TJ375N1156X
+    source_refs:
+    - schematic-p26
+    - schematic-p9
+  id: mipi_csi1-camera
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1601 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1602 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1603 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1605 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1609 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1611 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1613 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1615 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1616 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1617 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1619 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  - kind: passive
+    note: C1621 observed on page 9 in the mipi_csi1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p9
+  signals:
+  - MIPI_CSI1_AVCC0V75
+  - MIPI_CSI1_AVCC1V8
+  - MIPI_CSI1_CLK0N
+  - MIPI_CSI1_CLK0P
+  - MIPI_CSI1_CLK1N
+  - MIPI_CSI1_CLK1P
+  - MIPI_CSI1_D0N
+  - MIPI_CSI1_D0P
+  - MIPI_CSI1_D1N
+  - MIPI_CSI1_D1P
+  - MIPI_CSI1_D2N
+  - MIPI_CSI1_D2P
+  - MIPI_CSI1_D3N
+  - MIPI_CSI1_D3P
+  - MIPI_CSI1_RX_CLK0N
+  - MIPI_CSI1_RX_CLK0P
+  - MIPI_CSI1_RX_D0N
+  - MIPI_CSI1_RX_D0P
+  - MIPI_CSI1_RX_D1N
+  - MIPI_CSI1_RX_D1P
+  - MIPI_CSI1_RX_D2N
+  - MIPI_CSI1_RX_D2P
+  - MIPI_CSI1_RX_D3N
+  - MIPI_CSI1_RX_D3P
+  source_refs:
+  - rk3588-authority
+  - schematic-p26
+  - schematic-p9
+  status: ENDPOINT_CONFIRMED
+  type: camera
+- controller: PCIE30
+  endpoint:
+    kind: device
+    ref: TJ375N1156X
+    source_refs:
+    - schematic-p11
+    - schematic-p26
+    - schematic-p27
+  id: pcie30-pcie
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0G observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1100 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1103 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1104 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1105 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1106 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1107 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1109 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1110 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1111 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1112 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1113 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0201 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0402 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1101 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1103 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1104 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1107 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1113 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1114 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1115 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1116 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1130 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1131 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1139 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1140 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9523 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9524 observed on page 4 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0201 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1800 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1801 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1802 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1803 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1804 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1806 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1808 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1810 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1812 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1813 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1814 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1815 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1816 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C1818 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C29 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C31 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C33 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C34 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8471 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8472 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8473 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8474 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8475 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8476 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8477 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C8478 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D32 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: esd
+    note: D33 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L27 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L28 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L32 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: L33 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R0201 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1801 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: R1807 observed on page 11 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p11
+  - kind: passive
+    note: C0201 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1902 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1903 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1907 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1908 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1909 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R0201 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1916 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1917 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1918 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1919 observed on page 12 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C0201 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C0G observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C45 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C46 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C47 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C49 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C52 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C53 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C54 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: C57 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: L0402 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: L4 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R0201 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R0402 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R1 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R2 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R25 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R26 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R27 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R28 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R29 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R3 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R30 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R33 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R34 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R35 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R36 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R37 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R38 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R39 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R4 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R40 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R41 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8104 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8105 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8111 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8112 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8116 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8122 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8123 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  - kind: passive
+    note: R8132 observed on page 19 in the pcie30 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p19
+  signals:
+  - PCIE30
+  - 'PCIE30:'
+  - PCIE30X1_0_BUTTON_RSTN
+  - PCIE30X1_0_CLKREQN_M0
+  - PCIE30X1_0_CLKREQN_M0_3V3
+  - PCIE30X1_0_CLKREQN_M1
+  - PCIE30X1_0_CLKREQN_M2
+  - PCIE30X1_0_PERSTN_M0
+  - PCIE30X1_0_PERSTN_M1
+  - PCIE30X1_0_PERSTN_M2
+  - PCIE30X1_0_WAKEN_M0
+  - PCIE30X1_0_WAKEN_M1
+  - PCIE30X1_0_WAKEN_M2
+  - PCIE30X1_1_BUTTON_RSTN
+  - PCIE30X1_1_CLKREQN_M0
+  - PCIE30X1_1_CLKREQN_M1
+  - PCIE30X1_1_CLKREQN_M2
+  - PCIE30X1_1_PERSTN_M0
+  - PCIE30X1_1_PERSTN_M1
+  - PCIE30X1_1_PERSTN_M2
+  - PCIE30X1_1_WAKEN_M0
+  - PCIE30X1_1_WAKEN_M1
+  - PCIE30X1_1_WAKEN_M2
+  - PCIE30X2_BUTTON_RSTN
+  - PCIE30X2_CLKREQN_M0
+  - PCIE30X2_CLKREQN_M1
+  - PCIE30X2_CLKREQN_M2
+  - PCIE30X2_CLKREQN_M3
+  - PCIE30X2_PERSTN_M0
+  - PCIE30X2_PERSTN_M1
+  - PCIE30X2_PERSTN_M2
+  - PCIE30X2_PERSTN_M3
+  - PCIE30X2_WAKEN_M0
+  - PCIE30X2_WAKEN_M1
+  - PCIE30X2_WAKEN_M2
+  - PCIE30X2_WAKEN_M3
+  - PCIE30X4
+  - PCIE30X4_BUTTON_RSTN
+  - PCIE30X4_CLKREQN_M0
+  - PCIE30X4_CLKREQN_M1
+  - PCIE30X4_CLKREQN_M2
+  - PCIE30X4_CLKREQN_M3
+  - PCIE30X4_PERSTN_M0
+  - PCIE30X4_PERSTN_M1
+  - PCIE30X4_PERSTN_M2
+  - PCIE30X4_PERSTN_M3
+  - PCIE30X4_PERSTn_M1_L_3V3
+  - PCIE30X4_WAKEN_M0
+  - PCIE30X4_WAKEN_M1
+  - PCIE30X4_WAKEN_M2
+  - PCIE30X4_WAKEN_M3
+  - PCIE30_0_REF
+  - PCIE30_1_REF
+  - PCIE30_PORT0_AVDD0V75
+  - PCIE30_PORT0_AVDD1V8
+  - PCIE30_PORT0_REFCLKN_IN
+  - PCIE30_PORT0_REFCLKP_IN
+  - PCIE30_PORT0_REF_CLKN
+  - PCIE30_PORT0_REF_CLKP
+  - PCIE30_PORT0_RESREF
+  - PCIE30_PORT0_RX0N
+  - PCIE30_PORT0_RX0P
+  - PCIE30_PORT0_RX1N
+  - PCIE30_PORT0_RX1P
+  - PCIE30_PORT0_TX0N
+  - PCIE30_PORT0_TX0P
+  - PCIE30_PORT0_TX1N
+  - PCIE30_PORT0_TX1P
+  - PCIE30_PORT1_AVDD0V75
+  - PCIE30_PORT1_AVDD1V8
+  - PCIE30_PORT1_REFCLKN_IN
+  - PCIE30_PORT1_REFCLKP_IN
+  - PCIE30_PORT1_REF_CLKN
+  - PCIE30_PORT1_REF_CLKP
+  - PCIE30_PORT1_RESREF
+  - PCIE30_PORT1_RX0N
+  - PCIE30_PORT1_RX0P
+  - PCIE30_PORT1_RX1N
+  - PCIE30_PORT1_RX1P
+  - PCIE30_PORT1_RX2N
+  - PCIE30_PORT1_RX2P
+  - PCIE30_PORT1_RX3N
+  - PCIE30_PORT1_RX3P
+  - PCIE30_PORT1_TX0N
+  - PCIE30_PORT1_TX0P
+  - PCIE30_PORT1_TX1N
+  - PCIE30_PORT1_TX1P
+  - PCIE30_PORT1_TX2N
+  - PCIE30_PORT1_TX2P
+  - PCIE30_PORT1_TX3N
+  - PCIE30_PORT1_TX3P
+  - PCIE30_REFCLKN_SLOT
+  - PCIE30_REFCLKN_SLOT1
+  - PCIE30_REFCLKP_SLOT
+  - PCIE30_REFCLKP_SLOT1
+  - PCIe30X4
+  - PCIe30x1_0
+  - PCIe30x1_1
+  - PCIe30x2
+  source_refs:
+  - rk3588-authority
+  - schematic-p11
+  - schematic-p12
+  - schematic-p19
+  - schematic-p26
+  - schematic-p27
+  - schematic-p4
+  status: ENDPOINT_CONFIRMED
+  type: pcie
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: SDMMC0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+    - schematic-p6
+  id: sdmmc0-storage_sd
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0G observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1100 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1103 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1104 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1105 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1106 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1107 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1109 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1110 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1111 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1112 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1113 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0201 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0402 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1101 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1103 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1104 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1107 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1113 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1114 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1115 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1116 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1130 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1131 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1139 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1140 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9523 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9524 observed on page 4 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0201 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1300 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1301 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1302 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R0201 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R1320 observed on page 6 in the sdmmc0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  signals:
+  - SDMMC0_CLK
+  - SDMMC_DET
+  - SDMMC_DET_L_1V8
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  status: ENDPOINT_CONFIRMED
+  type: storage_sd
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: TYPEC0_USB3_OTG0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+    - schematic-p7
+  id: typec_otg0-usb
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1400 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1401 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1402 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1403 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1404 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1405 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1406 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1407 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1408 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1409 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1410 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R0201 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1400 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1401 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1402 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1405 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1406 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1410 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R2610 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: test_point
+    note: TP1400 observed on page 7 in the typec_otg0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  signals:
+  - TYPEC0
+  - TYPEC0_DP0_REXT
+  - TYPEC0_DP0_VDDA_0V85
+  - TYPEC0_DP0_VDDH_1V8
+  - TYPEC0_DP0_VDD_0V85
+  - TYPEC0_OTG_DM
+  - TYPEC0_OTG_DP
+  - TYPEC0_REXT
+  - TYPEC0_SBU1
+  - TYPEC0_SBU1/DP0_AUXP
+  - TYPEC0_SBU2
+  - TYPEC0_SBU2/DP0_AUXN
+  - TYPEC0_SSRX1N
+  - TYPEC0_SSRX1N/DP0_TX0N
+  - TYPEC0_SSRX1P
+  - TYPEC0_SSRX1P/DP0_TX0P
+  - TYPEC0_SSRX2N
+  - TYPEC0_SSRX2N/DP0_TX2N
+  - TYPEC0_SSRX2P
+  - TYPEC0_SSRX2P/DP0_TX2P
+  - TYPEC0_SSTX1N
+  - TYPEC0_SSTX1N/DP0_TX1N
+  - TYPEC0_SSTX1P
+  - TYPEC0_SSTX1P/DP0_TX1P
+  - TYPEC0_SSTX2N
+  - TYPEC0_SSTX2N/DP0_TX3N
+  - TYPEC0_SSTX2P
+  - TYPEC0_SSTX2P/DP0_TX3P
+  - TYPEC0_USB20_OTG0_REXT
+  - 'TYPEC0_USB20_OTG:'
+  - TYPEC0_USB20_OTG_DM
+  - TYPEC0_USB20_OTG_DP
+  - TYPEC0_USB20_OTG_ID
+  - TYPEC0_USB20_OTG_ID_1V8
+  - TYPEC0_USB20_VBUSDET
+  - TYPEC0_USB20_VBUSDET_3V3
+  - Typec0
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  status: ENDPOINT_CONFIRMED
+  type: usb
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: UART2
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+    - schematic-p4
+  id: uart2-debug_uart
+  owner_ref: rk3588
+  path_annotations:
+  - kind: esd
+    note: D4 observed on page 2 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p2
+  - kind: passive
+    note: C0201 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0G observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1100 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1103 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1104 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1105 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1106 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1107 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1109 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1110 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1111 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1112 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C1113 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0201 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R0402 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1101 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1103 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1104 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1107 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1113 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1114 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1115 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1116 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1130 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1131 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1139 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R1140 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9523 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: R9524 observed on page 4 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p4
+  - kind: passive
+    note: C0201 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1300 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1301 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C1302 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R0201 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: R1320 observed on page 6 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p6
+  - kind: passive
+    note: C0201 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1902 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1903 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1907 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1908 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: C1909 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R0201 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1916 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1917 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1918 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  - kind: passive
+    note: R1919 observed on page 12 in the uart2 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p12
+  signals:
+  - UART2
+  - UART2_CTSN
+  - UART2_RTSN
+  - UART2_RX_M0
+  - UART2_RX_M1
+  - UART2_RX_M2
+  - UART2_TX_M0
+  - UART2_TX_M1
+  - UART2_TX_M2
+  source_refs:
+  - rk3588-authority
+  - schematic-p12
+  - schematic-p2
+  - schematic-p32
+  - schematic-p4
+  - schematic-p6
+  status: ENDPOINT_CONFIRMED
+  type: debug_uart
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: USB2_HOST0
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+  id: usb2_host0-usb
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1400 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1401 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1402 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1403 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1404 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1405 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1406 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1407 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1408 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1409 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1410 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R0201 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1400 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1401 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1402 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1405 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1406 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1410 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R2610 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: test_point
+    note: TP1400 observed on page 7 in the usb2_host0 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  signals:
+  - 'USB20_HOST0/USB20_HOST1:'
+  - USB20_HOST0_DM
+  - USB20_HOST0_DP
+  - USB20_HOST0_REXT
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  status: ENDPOINT_CONFIRMED
+  type: usb
+- connector_ref: ADF6-80-03.5-L-4-2-A-TR
+  controller: USB2_HOST1
+  endpoint:
+    kind: connector
+    ref: ADF6-80-03.5-L-4-2-A-TR
+    source_refs:
+    - schematic-p32
+  id: usb2_host1-usb
+  owner_ref: rk3588
+  path_annotations:
+  - kind: passive
+    note: C0201 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1400 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1401 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1402 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1403 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1404 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1405 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1406 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1407 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1408 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1409 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: C1410 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R0201 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1400 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1401 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1402 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1405 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1406 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R1410 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: passive
+    note: R2610 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  - kind: test_point
+    note: TP1400 observed on page 7 in the usb2_host1 signal region (omitted from major devices)
+    source_refs:
+    - schematic-p7
+  signals:
+  - USB20_HOST1_DM
+  - USB20_HOST1_DP
+  - USB20_HOST1_REXT
+  source_refs:
+  - rk3588-authority
+  - schematic-p32
+  - schematic-p7
+  status: ENDPOINT_CONFIRMED
+  type: usb
+major_devices:
+- board_role_evidence: RK3588 BTB 模组出板连接器 U13A/U13B + U14A/U14B (每物理连接器 A/B 两个 symbol part, ADF6-80-03.5-L-4-2-A-TR 4-row pinlist)；EVM 侧配对 23_BTB_CONNECTOR_0_1 (p23, 无位号)。携带 RK3588 GPIOB/MIPI DPHY/TYPEC0/1/GPIOL/PCIE20_0-2/HDMI1_TX/HDMI_RX/RK_GMAC1/RK_QSE0/1/VCCIO/RK_I2C5-6/RK_UART0/2/7/8/RK_I2S0/USB20_HOST0/1/RK_SDMMC0/SARADC/BOOT/RECOVERY/PWRON 全部出板网 (读图 2026-12-07)
+  confidence: 0.6
+  id: adf6-80-03.5-l-4-2-a-tr
+  observed:
+    bbox:
+    - 614.911
+    - 262.163
+    - 639.883
+    - 264.574
+    page: 32
+    text: ADF6-80-03.5-L-4-2-A-TR
+  part: ADF6-80-03.5-L-4-2-A-TR
+  reason: connector text observation
+  role: connector
+  source_refs:
+  - schematic-p32
+  - user-confirmation
+  state: CONFIRMED
+- board_role_evidence: TJ375 BTB 模组出板连接器 U9A/U9B + U12A/U12B (同料号)；EVM 侧配对 24_BTB_CONNECTOR_2_3 (p24, 无位号)。以 TJ375 GPIOT/GPIOR/Q1-Q3 SERDES 为主；注意 RK3588 HDMI0/eDP0 TX 4 对数据 + SBD/AUX (10 差分网) 也走此连接器 (页 /10/ 跨页引用回 RK HDMI 页)
+  confidence: 0.6
+  id: adf6-80-03.5-l-4-2-a-tr-p33
+  observed:
+    bbox:
+    - 209.17
+    - 499.041
+    - 234.143
+    - 501.452
+    page: 33
+    text: ADF6-80-03.5-L-4-2-A-TR
+  part: ADF6-80-03.5-L-4-2-A-TR
+  reason: connector text observation
+  role: connector
+  source_refs:
+  - schematic-p33
+  - user-confirmation
+  state: CONFIRMED
+- board_role_evidence: '2x LPDDR4X 4GB 32-bit 封装: U3800 (CH0, die A+B 数据符号 U3800A + 电源符号 U3800B) + U3801 (CH1, die C+D 数据符号 U3801A + 电源符号 U3801B)，合计 8GB / 64-bit；每封装双料号行 BWMZCX32H2A-64GI-X (4GB) | ATL4X8G32M2D-46 (视觉裁图 + text layer, p15)；页标题 15.DRAM-LPDDR4X_200P_2X32bit'
+  confidence: 0.9
+  id: bwmzcx32h2a-64gi-x
+  observed:
+    bbox:
+    - 310.672
+    - 569.124
+    - 348.012
+    - 572.874
+    page: 15
+    text: BWMZCX32H2A-64GI-X
+  part: BWMZCX32H2A-64GI-X
+  reason: part text on schematic page role 'memory'
+  role: memory
+  source_refs:
+  - bwmzcx32h2a-64gi-x-datasheet
+  - schematic-p15
+  state: CONFIRMED
+- board_role_evidence: eMMC 128GB U4000A (数据符号) + U4000B (电源符号), p16
+  confidence: 0.9
+  id: femdrw128g-88a19
+  observed:
+    bbox:
+    - 525.728
+    - 403.331
+    - 591.993
+    - 410.563
+    page: 16
+    text: FEMDRW128G-88A19
+  part: FEMDRW128G-88A19
+  reason: part text on schematic page role 'memory'
+  role: memory
+  source_refs:
+  - femdrw128g-88a19-datasheet
+  - schematic-p16
+  state: CONFIRMED
+- board_role_evidence: PMIC RK806-1 (p13 电源树; BUCK/PLDO 输出轨与 p5 LPDDR 电源说明配套)
+  confidence: 0.9
+  id: rk806-1
+  observed:
+    bbox:
+    - 35.656
+    - 7.157
+    - 77.775
+    - 17.646
+    page: 13
+    text: RK806-1
+  part: RK806-1
+  reason: part-number token matched by (PMIC|RK80[0-9]|TPS[0-9]{4}|RT[0-9]{4}A|SGM|SY800|NCP)
+  role: power
+  source_refs:
+  - rk806-1-datasheet
+  - schematic-p13
+  state: CONFIRMED
+- board_role_evidence: core DC/DC U2300 (RK860-2, p14)
+  confidence: 0.9
+  id: rk860-2
+  observed:
+    bbox:
+    - 105.839
+    - 126.059
+    - 123.482
+    - 131.014
+    page: 14
+    text: RK860-2
+  part: RK860-2
+  reason: part text on schematic page role 'power'
+  role: power
+  source_refs:
+  - rk860-2-datasheet
+  - schematic-p14
+  state: CONFIRMED
+- board_role_evidence: core DC/DC U2301 (RK860-3, p14)
+  confidence: 0.9
+  id: rk860-3
+  observed:
+    bbox:
+    - 519.116
+    - 126.059
+    - 536.758
+    - 131.014
+    page: 14
+    text: RK860-3
+  part: RK860-3
+  reason: part text on schematic page role 'power'
+  role: power
+  source_refs:
+  - rk860-3-datasheet
+  - schematic-p14
+  state: CONFIRMED
+- board_role_evidence: PCIe 时钟发生器 U8102 (RS2CG5705B TSSOP20_6R50x4R40x1R20, p19 裁图视觉确认)；25MHz 晶振 Y8100；S0/S1/S2+PDn/OE 控制 (网络名 PI6C_S*/PI6C_PDN/PI6C_OE 为遗留命名)；CLK0-3 差分输出 33R 串阻 + 49.9R 下拉供 PCIE30 SLOT/PCIE20 REFCLK
+  confidence: 0.9
+  id: rs2cg5705b
+  observed:
+    bbox:
+    - 448.557
+    - 317.575
+    - 477.03
+    - 322.53
+    page: 19
+    text: RS2CG5705B
+  part: RS2CG5705B
+  reason: part text on schematic page role 'clock'
+  role: clock_reset
+  source_refs:
+  - rs2cg5705b-datasheet
+  - schematic-p19
+  state: CONFIRMED
+omitted_component_summary:
+  esd: 246
+  ferrite: 5
+  omit: 7453
+  passive: 1493
+  test_point: 7
+open_questions:
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-combo_mux0-combo_phy
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does PCIE20_0/SATA30_0 (combo_phy) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-combo_mux1-combo_phy
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does PCIE20_1/SATA30_1 (combo_phy) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-combo_mux2-combo_phy
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does PCIE20_2/SATA30_2/USB30_2 (combo_phy) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-emmc-boot_storage
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does EMMC (boot_storage) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-gmac0-ethernet
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does GMAC0 (ethernet) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-gmac1-ethernet
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does GMAC1 (ethernet) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-hdmi_tx1-display
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does HDMI_TX1 (display) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-i2s0-audio
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does I2S0 (audio) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-mipi_csi0-camera
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does MIPI_CSI0 (camera) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-mipi_csi1-camera
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does MIPI_CSI1 (camera) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-sdmmc0-storage_sd
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does SDMMC0 (storage_sd) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-typec_otg0-usb
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does TYPEC0_USB3_OTG0 (usb) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-uart2-debug_uart
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does UART2 (debug_uart) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-usb2_host0-usb
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does USB2_HOST0 (usb) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+- answer:
+    answered_by: agent:ws-e2-board-create
+    evidence_refs:
+    - ws-e2-som-schematic
+    option_id: confirm_endpoint
+  id: q-if-usb2_host1-usb
+  impact: the endpoint decides the capability, connector and driver facts
+  question: Where does USB2_HOST1 (usb) terminate on the board?
+  state: ANSWERED
+  topic: interface-endpoint
+  why_blocking: routed signals without a confirmed endpoint cannot become a Catalog capability
+revision: V01
+schema_version: '1.0'

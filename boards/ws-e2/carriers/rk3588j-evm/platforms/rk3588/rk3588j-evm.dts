@@ -1,0 +1,42 @@
+/dts-v1/;
+#include "rk3588.dtsi"
+
+/*
+ * Initial board device-tree skeleton for rk3588j-evm revision V01.
+ * Derived only from confirmed schematic facts. Unknown compatible strings,
+ * clocks, resets, regulators, PHY settings, calibration, and driver
+ * properties remain unresolved and disabled where necessary; DDR training
+ * data, firmware, and vendor magic values are never derived here.
+ */
+
+/ {
+	model = "TJ375_RK3588J EVM Baseboard (V01)";
+	/* compatible UNRESOLVED: the board-level compatible string must come
+	 * from the board vendor's BSP; a guessed string must not be used. */
+	/* compatible = "<vendor>,rk3588j-evm", "rockchip,rk3588"; */
+
+	chosen {
+		/* debug UART: UART2 — bind to the BSP serial alias before use */
+	};
+
+	/* DDR topology (schematic fact, not training data): 2x LPDDR4X 4GB 32-bit packages: U3800 = CH0 (dies A+B, 数据符号 U3800A + 电源符号 U3800B), U3801 = CH1 (dies C+D, U3801A + U3801B); 每封装双料号行 BWMZCX32H2A-64GI-X (主) | ATL4X8G32M2D-46 (备) (p15 视觉+text layer 2026-12-07); 总线 64-bit, 总容量 8GB */
+	/* selected boot storage: eMMC */
+};
+
+/* gmac0-ethernet: endpoint confirmed by schematic; board properties unresolved. */
+&gmac0 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};
+
+/* gmac1-ethernet: endpoint confirmed by schematic; board properties unresolved. */
+&gmac1 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};
+
+/* uart2-debug_uart: endpoint confirmed by schematic; board properties unresolved. */
+&uart2 {
+	status = "disabled";
+	/* Enable only after supplies/reset/pinctrl/timing are bound. */
+};
