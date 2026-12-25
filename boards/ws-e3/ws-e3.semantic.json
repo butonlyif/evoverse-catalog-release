@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "WS-E3 单板模块：TJ375N484X 加 M.2 Key-M PCIe x4 与 MIPI2 TX 硬核",
+  "introduction": "ws-e3 是基于 Efinix Titanium TJ375N484X 的单板模块（board.yaml kind=standalone，composition.mode=standalone，display_name 为 WS-E3 Titanium TJ375N484X Module，revision 1，material 1.0.0，status=validated，product_category=single_board_product）。唯一开发目标是 fpga（adapter efinity，器件 Efinix TJ375N484X，family Titanium，timing model C4，pinout 为 pinout/ws-e3-v1.csv，validation_state CONFIRMED）。物料权威是板卡规格 md（91 行 pinout，全部带 interface 标注）与 stage0 的 pins ISF，证据源 owner 为 wsmicro，observed_at 2026-09-22，均 CONFIRMED；生成手册标注 pin coverage 为 FUNCTIONAL_PINOUT_ONLY，未声明冲突或未决事实。\n\n板载资源集中在三块：Q2 SERDES 硬核以 PCIe x4 Gen3 接 M.2 Key-M 连接器（4 对 TX/RX 加两路参考时钟与 PERST 复位），MIPI2 硬核 TX 在 TR bank 提供 4 数据道加 1 时钟对，以及 33 路 M.2 连接器 GPIO；此外有 QSPI 配置 Flash（GS12341）、eMMC 数据线、3 线 JTAG、TPS3840 POR 配置复位、CDONE 与用户 LED。IO bank 电压由 constraints/ws-e3.banks.isf 声明：2A_2B_2C、2D、2E、4A_4B、4C、4D 为 1.8 V，BR0、BR3_BR4、TR1 为 3.3 V，TR bank 走 MIPI。\n\n目录内附 stage0 骨架工程（时钟 R3、复位 A3、用户 LED C1），其 SDC 按 100 MHz（10 ns 周期）约束主时钟；信号名沿用 SDK 的 clk_50m 约定，实际主频以板载 100 MHz HCSL 振荡器为准。本物料未声明独立的原生编译或板上验证回执。",
+  "features": [
+    "单颗 Efinix Titanium TJ375N484X（timing model C4），独立单板形态，revision 1",
+    "M.2 Key-M 连接器提供 PCIe x4 Gen3（Q2 SERDES 硬核），含板载与 M.2 两路参考时钟",
+    "MIPI2 TX 硬核提供 4 数据道加 1 时钟对（TR bank），MIPI2 RX 在 pinout 中仅登记 1 路时钟",
+    "板载 QSPI 配置 Flash（GS12341）与 eMMC 数据线 DAT0 至 DAT3，均位于 1.8 V 域",
+    "33 路 M.2 连接器 GPIO 跨 4D、4A_4B、2A_2B_2C、BR0、TR1 五个 bank",
+    "主时钟为 100 MHz HCSL 振荡器 Y3（信号名沿用 clk_50m），PCIe 参考时钟为 100 MHz HCSL Y2",
+    "3 线 JTAG（BR3_BR4，3.3 V）、TPS3840 POR 配置复位、CDONE 绿色 LED D4 与蓝色用户 LED D6",
+    "附 stage0 骨架工程（SDC 按 100 MHz 约束主时钟），pinout 共 91 行且全部带 interface 标注"
+  ],
+  "interfaces": [
+    {
+      "name": "M.2 Key-M 连接器（PCIE）",
+      "direction": "inout",
+      "width": 4,
+      "description": "Q2 SERDES 硬核以 PCIe x4 Gen3 接 M.2：PETp0/n0（M.2 引脚 49/47）、PERp0/n0（43/41）、PETp1/n1（37/35）、PERp1/n1（31/29）、PETp2/n2（25/23）、PERp2/n2（19/17）、PETp3/n3（13/11）、PERp3/n3（7/5）；TX 侧近端 0.1 uF AC 耦合，REFCLK1 取 M.2 引脚 55/53，PERST 复位为引脚 50（球 J6，bank BR0），CAL_RES 接 3.01K 到 GND"
+    },
+    {
+      "name": "MIPI2_TX（TR bank）",
+      "direction": "output",
+      "width": 10,
+      "description": "MIPI2 硬核 TX：4 对数据（TXD0 至 TXD3）加 1 对时钟（TXDP4/TXDN4），球 F22/F21、E22/E21、D21/C21、C22/B22、B21/A21"
+    },
+    {
+      "name": "MIPI2_RX（TR bank）",
+      "direction": "input",
+      "width": 1,
+      "description": "pinout 中 MIPI2 RX 仅登记 RXCLKP 一路（mipi2_rxdp4，球 G20），其余 RX 通道未在资料中列出"
+    },
+    {
+      "name": "JTAG（BR3_BR4，3.3 V）",
+      "direction": "inout",
+      "width": 3,
+      "description": "3 线 JTAG：TDO 球 F6、TMS 球 F7、TCK 球 F8，TCK 与 TMS 各带 4.7K 上拉；资料未登记 TDI"
+    },
+    {
+      "name": "QSPI_FLASH（4A_4B，1.8 V）",
+      "direction": "inout",
+      "width": 5,
+      "description": "板载 QSPI 配置 Flash（器件 GS12341）：flash_clk 球 G4（CCK_PLLIN0）加 flash_io0 至 io3（球 J4/J5/G3/C2，对应 CDI0 至 CDI3）；片选 flash_csn 与用户 LED 共用球 C1"
+    },
+    {
+      "name": "EMMC（2A_2B_2C，1.8 V）",
+      "direction": "inout",
+      "width": 4,
+      "description": "eMMC 数据线 emmc_dat0 至 emmc_dat3（球 T17/R16/N17/N16）；pinout 未登记 CLK、CMD 等其余 eMMC 信号"
+    },
+    {
+      "name": "M2_CONN GPIO",
+      "direction": "inout",
+      "width": 33,
+      "description": "M.2 连接器 GPIO gpio_m2_00 至 gpio_m2_32，跨 4D、4A_4B、2A_2B_2C、BR0、TR1 五个 bank；其中 gpio_m2_29 至 gpio_m2_32 方向为输入，gpio_m2_29 标注为 OSC33_133M 输入"
+    },
+    {
+      "name": "OSC_100M（主时钟）",
+      "direction": "input",
+      "width": 2,
+      "description": "100 MHz HCSL 振荡器 Y3 接球 R3（GPIOB_P_03_PLLIN0，信号名沿用 clk_50m），N 侧接球 R2；bank 4D，1.8 V LVCMOS，作骨架工程 main_clock"
+    },
+    {
+      "name": "PCIe 参考时钟（Y2 AX3HAF1）",
+      "direction": "input",
+      "width": 2,
+      "description": "100 MHz HCSL 差分对 E11/F11（Q2_REFCLK0_P/N），为默认 PCIe 参考时钟"
+    },
+    {
+      "name": "CRESET_N@G10",
+      "direction": "input",
+      "width": 1,
+      "description": "配置复位入口，来自板载 TPS3840 POR 器件，硬件 IP 球 G10，bank 4A_4B"
+    },
+    {
+      "name": "CDONE@H10",
+      "direction": "output",
+      "width": 1,
+      "description": "配置完成指示，驱动绿色 LED D4，bank 4A_4B，1.8 V LVCMOS"
+    },
+    {
+      "name": "参考电阻 ref_res_2a/4a/4b/4d",
+      "direction": "input",
+      "width": 4,
+      "description": "4 个参考电阻球各接 10K 到 GND：ref_res_2a 球 P16（R69）、ref_res_4a 球 G5（R76）、ref_res_4b 球 H5（R47）、ref_res_4d 球 M7（R57）"
+    },
+    {
+      "name": "POR 复位入口 arst_n@A3",
+      "direction": "input",
+      "width": 1,
+      "description": "骨架工程 reset 角色，球 A3（GPIOB_P_43_CSO_CLK10_P），10K 上拉到 1.8 V，bank 4A_4B"
+    },
+    {
+      "name": "用户 LED D6",
+      "direction": "output",
+      "width": 1,
+      "description": "蓝色 LED D6 经 NPN 三极管驱动，与 QSPI Flash 片选共用球 C1（GPIOB_N_38_SSL_N），作骨架工程 user_led"
+    },
+    {
+      "name": "SPARE GPIO",
+      "direction": "inout",
+      "width": 3,
+      "description": "备用 GPIO：gpio_spare_0 球 M4、gpio_spare_1 球 M3（bank 4D）、gpio_spare_3 球 A2（bank 4A_4B）"
+    }
+  ],
+  "id": "ws-e3"
+}

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "软核经 I2C 写 Si5338 寄存器表，LVDS 接收 156.25MHz 后由 PLL 锁定并分频计数。",
+  "introduction": "这个 demo 在 WS-E1 底板的 TJ180A484S（timing model C4）上完成 Si5338A 可编程时钟发生器的配置与时钟回测。工程入口是 soc.xml，顶层为 top_soc.v，设计文件只有 design_modules.v 与 top_soc.v，IP 为 ip/sapphire_soc（efx_soc v3.2.3）。SoC 配置为单核 RISC-V、I/D Cache 各 4096 字节、Frequency 100 MHz，只使能 APB slave0、UART0、SPI0、I2C0、GPIO0（4 位）与一个 32 位 AXI master，DDR 侧 DDRWidth 512、IdWidth 8。\n\n时钟链路是本 demo 的核心。Si5338 的差分输出由 peri.xml 中的 LVDS RX 实例 FPGA_SI5338_CLK_IN（GPIOB_PN_16，ops_type 为 rx，termination 为 on）接收，其数据总线 FPGA_SI5338_CLK_IN_RX_DATA 在 peri 内部作为 pll_inst3（PLL_BL2）的参考时钟，参考频率 156.25 MHz、倍频 1、反馈时钟为 si5338_pll_clk_156m25（分频 17）。SDC 对 si5338_pll_clk_156m25 约束 6.4 ns，即 156.25 MHz。top_soc.v 用该时钟驱动 32 位自由计数器 si5338_cnt（以 si5338_pll_locked 为异步复位，无同步释放），并取 si5338_cnt[25] 作为 led0，156.25 MHz 除以 2 的 26 次方约 2.3 Hz。\n\n需要注意的是 led0 在 top_soc.v 中只是内部 wire，没有引出为端口，peri.xml 中也没有对应 GPIO，因此按当前 RTL 与约束，LED0 不会出现在任何引脚上。另一个方向冲突是：si5338_pll_clk_156m25 在 top_soc.v 中声明为 input，而 peri.xml 把同名网络配成 pll_inst3 的输出时钟并接到 GPIOL_33 的 clkout GPIO（output_config 的 clock_name 为 si5338_pll_clk_156m25）。LVDS RX 的 RX_DATA、RX_RST、RX_ENA、RX_LOCK、RX_TERM 等引脚在 RTL 中没有被引用。\n\n其余时钟由 main_pll（PLL_TL0）与 ddr_pll（PLL_TL2）提供。main_pll 以 50 MHz 为参考、倍频 1、反馈时钟 pll_fb_CLKOUT0（分频 54），输出 pll_fb_CLKOUT0（SDC 20 ns）、io_systemClk 与 io_memoryClk（分频均为 27，SDC 10 ns 即 100 MHz）。ddr_pll 以 33.33 MHz 为参考、倍频 4、反馈时钟 ddr_pll_CLKOUT0（分频 20），SDC 约束 7.501 ns 即 133.3 MHz，另有 ddr_pll_CLKOUT4（分频 5）在 RTL 中没有端口；README 声称 ddr_pll 提供 io_memoryClk，与 peri.xml 不符，io_memoryClk 实际来自 main_pll。DDR 硬核 ddr_inst1 为 LPDDR4x、2G、x16、1 rank，只使能 AXI target0（512 位），ACLK_0 接 io_memoryClk，而 CTRL_CLK 引脚名为空。参考时钟引脚为 CLK_50M_GPIO（GPIOL_26）与 ddr_pll_refclk（GPIOL_32），均为 3.3 V。\n\ntop_soc.v 里的 DDR 配置状态机与 ti180 系列参考设计一致：cfg_count 在 IDLE 状态计到 0xff 后拉高 cfg_start，收到 cfg_done 后进入 CFG_DONE 并把 cfg_ok 作为 io_memoryResetn 输出，cfg_sel 恒为 0。SoC 的 io_ddrA 接到 DDR AXI 端口 0，AXI ID 在 8 位与 6 位之间转换，apcmd、allstrb、cobuf 恒为 0。systemClk_rstn、memoryClk_rstn、ddr_pll_rstn 三个端口在 RTL 中恒为 1，即两个 PLL 的复位脚被固定释放；复位信号 reset 由 systemClk_locked、ddr_pll_locked 与 cfg_ok 相与取反得到，送入 SoC 的 io_asyncReset。\n\n除 SoC 外，top_soc.v 还例化了 design_modules.v 中的 apb3_slave（ADDR_WIDTH 16）、memory_checker（START_ADDR 0x00100000、STOP_ADDR 0x001FF800、ALEN 63、WIDTH 32）、axi4_slave（32 位地址与数据）、两个 timer_start（分别 10 秒带脉冲与 3 秒）以及 reset_synchronizer。memory_checker 由 3 秒定时器启动，结果 m_pass_0 输出到 memoryCheckerPass 端口；10 秒定时器的脉冲接到 SoC 的 userInterruptA。\n\n软件方面，Si5338 配置程序只存在于 embedded_sw/sapphire_soc_backup/software/standalone/i2cCfgSi5338，主软件树 embedded_sw/sapphire_soc 中没有该应用。main.c 先 bsp_init 并按 100 kHz 配置 I2C（I2C_FREQUENCY 100000，samplingClockDivider 3），从机地址 0x70 左移一位后使用；随后遍历 Si5338-RevB-Registers.h 中 NUM_REGS_MAX 为 350 的寄存器表，Reg_Mask 为 0xff 时直接写，为其他非零值时先读回再按掩码合并后写，为 0 时只读回，每条读写都经 UART 打印；最后向寄存器 246 写 0x02 触发软复位并打印 Done。寄存器表头注释显示输入为 25 MHz 晶振、VCO 2.5 GHz、输出时钟 1 为 156.25 MHz、Driver 1 为 1.8 V LVDS。\n\n约束与验证状态方面，constraints.sdc 由 Interface Designer 生成（文件头标注 2025.1.110.4.9），只对 I2C0、SPI0 与 DDR 端口给出 IO 延迟，UART 的 IO 延迟仍是注释模板；文件里还有一组 jtag_inst2_* 约束，而 peri.xml 只实例化了 jtag_inst1。工程 XML 的 unified_flow 为 false，inter_file 的 name 为空字符串；XML 与 peri.xml 记录的版本是 2026.1.132.1.15，SDC 文件头与 IP settings.json 记录的是 2025.1.110.4.9。工程记录 last_run_state 为 pass、last_run_flow 为 bitstream、配置模式为 active，但目录内没有 bitstream 或 hex 产物，也没有板上验证记录。README 声称仓库内没有 ip 目录、且根目录含 sapphire_soc.v 与 4 个 ram_symbol bin 文件，实际 ip/sapphire_soc 存在（含 settings.json 与 sapphire_soc.v），根目录只有 sapphire_soc_define.vh，没有任何 bin 文件。\n\n顶层 top_soc 共 82 个端口（32 输入、50 输出），此处列出时钟、PLL 复位与锁定、DDR 配置、Si5338 时钟链路、I2C0、SPI0、UART0、GPIO0、JTAG USER1 与 DDR AXI 的主要端口；system_gpio_0_io_IN、system_gpio_0_io_OUT、system_gpio_0_io_OE、memoryCheckerPass 与 cfg_ok 在 peri.xml 中没有对应的引脚或硬核引脚绑定。",
+  "features": [
+    "i2cCfgSi5338 用 I2C0 以 100 kHz 向 0x70 地址逐条写 350 项寄存器表。",
+    "Reg_Mask 为 0xff 时直接写，否则读-改-写，每条读写都经 UART 打印。",
+    "写完寄存器表后向寄存器 246 写 0x02 触发 Si5338 软复位。",
+    "Si5338 的 156.25 MHz 差分时钟由 GPIOB_PN_16 的 LVDS RX 接收并作 PLL_BL2 参考。",
+    "pll_inst3 锁定后 si5338_cnt 自由计数，取第 25 位得到约 2.3 Hz 的 led0。",
+    "led0 只是内部 wire，没有引出端口，peri.xml 中也没有对应 GPIO。",
+    "DDR 只使能 AXI target0，memory_checker 由定时器每 3 秒启动一次自检。",
+    "工程记录 bitstream 流程 pass，但目录内无 bitstream 或 hex 产物。"
+  ],
+  "interfaces": [
+    {
+      "name": "si5338_pll_clk_156m25",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc.v 中声明为输入并驱动 si5338_cnt；peri.xml 中同名网络是 pll_inst3 的输出时钟并接 GPIOL_33 的 clkout GPIO，SDC 约束 6.4 ns。"
+    },
+    {
+      "name": "si5338_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst3（PLL_BL2）的锁定指示，作 si5338_cnt 的异步复位，无同步释放。"
+    },
+    {
+      "name": "io_systemClk",
+      "direction": "input",
+      "width": 1,
+      "description": "main_pll 输出，SDC 约束 10 ns，驱动 SoC 系统时钟、APB、I2C0、SPI0 与 DDR 配置状态机。"
+    },
+    {
+      "name": "io_memoryClk",
+      "direction": "input",
+      "width": 1,
+      "description": "main_pll 输出，SDC 约束 10 ns，作 SoC io_memoryClk、memory_checker 时钟与 DDR AXI 端口 0 的 ACLK_0。"
+    },
+    {
+      "name": "systemClk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "main_pll 锁定指示，参与生成送入 SoC 的复位信号 reset。"
+    },
+    {
+      "name": "ddr_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "ddr_pll 锁定指示，参与生成送入 SoC 的复位信号 reset。"
+    },
+    {
+      "name": "systemClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "main_pll 的复位脚，RTL 中恒为 1，即固定释放。"
+    },
+    {
+      "name": "memoryClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "ddr_pll 的复位脚，RTL 中恒为 1，即固定释放。"
+    },
+    {
+      "name": "ddr_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "顶层输出端口，RTL 中恒为 1，peri.xml 中没有对应绑定。"
+    },
+    {
+      "name": "io_asyncResetn_in",
+      "direction": "input",
+      "width": 1,
+      "description": "外部异步复位输入，经 reset_synchronizer 同步后用于 DDR 配置状态机。"
+    },
+    {
+      "name": "cfg_start",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置启动，cfg_st 不为 IDLE 时拉高，peri 中接 DDR 的 CFG_START。"
+    },
+    {
+      "name": "cfg_reset",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置复位，cfg_st 为 IDLE 时拉高，peri 中接 DDR 的 CFG_RESET。"
+    },
+    {
+      "name": "cfg_sel",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置选择，RTL 中恒为 0，peri 中接 DDR 的 CFG_SEL。"
+    },
+    {
+      "name": "cfg_done",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 配置完成指示，配置状态机据此进入 CFG_DONE。"
+    },
+    {
+      "name": "cfg_ok",
+      "direction": "output",
+      "width": 1,
+      "description": "cfg_st 为 CFG_DONE 时为 1，驱动 io_memoryResetn；peri.xml 中没有对应引脚绑定。"
+    },
+    {
+      "name": "io_memoryResetn",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR AXI 端口 0 复位，值等于 cfg_ok，peri 中接 DDR 的 ARSTN_0。"
+    },
+    {
+      "name": "memoryCheckerPass",
+      "direction": "output",
+      "width": 1,
+      "description": "memory_checker 的 pass 结果，peri.xml 中没有对应引脚绑定。"
+    },
+    {
+      "name": "io_ddrA_ar_payload_addr",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR AXI 端口 0 读地址，高位补 0 后接 SoC 的 32 位地址。"
+    },
+    {
+      "name": "io_ddrA_aw_payload_addr",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR AXI 端口 0 写地址，高位补 0 后接 SoC 的 32 位地址。"
+    },
+    {
+      "name": "io_ddrA_ar_payload_id",
+      "direction": "output",
+      "width": 6,
+      "description": "DDR AXI 端口 0 读 ID，由 SoC 8 位 ID 的高 2 位与低 4 位拼成。"
+    },
+    {
+      "name": "io_ddrA_b_payload_id",
+      "direction": "input",
+      "width": 6,
+      "description": "DDR AXI 端口 0 写响应 ID，RTL 还原成 8 位送回 SoC。"
+    },
+    {
+      "name": "io_ddrA_w_payload_data",
+      "direction": "output",
+      "width": 512,
+      "description": "DDR AXI 端口 0 写数据，直接接 SoC io_ddrA 的 512 位写数据。"
+    },
+    {
+      "name": "io_ddrA_r_payload_data",
+      "direction": "input",
+      "width": 512,
+      "description": "DDR AXI 端口 0 读数据，直接接 SoC io_ddrA 的 512 位读数据。"
+    },
+    {
+      "name": "io_ddrA_w_payload_strb",
+      "direction": "output",
+      "width": 64,
+      "description": "DDR AXI 端口 0 写选通，接 SoC io_ddrA 的 64 位写选通。"
+    },
+    {
+      "name": "io_ddrA_ar_apcmd",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 读自动预充电命令，RTL 中恒为 0。"
+    },
+    {
+      "name": "io_ddrA_aw_apcmd",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写自动预充电命令，RTL 中恒为 0。"
+    },
+    {
+      "name": "io_ddrA_aw_payload_allstrb",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写全选通控制，RTL 中恒为 0。"
+    },
+    {
+      "name": "io_ddrA_awcobuf",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写合并缓冲控制，RTL 中恒为 0。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 时钟输出，peri 中接 GPIOL_42（3.3 V），输出带 io_systemClk 寄存器。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 时钟输出使能，RTL 中取 scl_write 的反相，peri 中带寄存器。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 时钟输入，peri 中接 GPIOL_42 并带 io_systemClk 输入寄存器。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 数据输出，peri 中接 GPIOL_50（3.3 V），输出带 io_systemClk 寄存器。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 数据输出使能，RTL 中取 sda_write 的反相，peri 中带寄存器。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 数据输入，peri 中接 GPIOL_50 并带 io_systemClk 输入寄存器。"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART0 接收，peri 中接 GPIOR_61（3.3 V），输入未寄存。"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART0 发送，peri 中接 GPIOR_57（3.3 V），输出未寄存。"
+    },
+    {
+      "name": "system_spi_0_io_sclk_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 时钟输出，peri 中接 GPIOB_N_01（1.8 V）。"
+    },
+    {
+      "name": "system_spi_0_io_ss",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 片选输出，peri 中接 GPIOB_P_08（1.8 V）。"
+    },
+    {
+      "name": "system_spi_0_io_data_0_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据 0 输入，peri 中接 GPIOB_P_09（1.8 V）。"
+    },
+    {
+      "name": "system_spi_0_io_data_0_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 0 输出，peri 中接 GPIOB_P_09（1.8 V）。"
+    },
+    {
+      "name": "system_spi_0_io_data_1_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据 1 输入，peri 中接 GPIOB_N_09（1.8 V）。"
+    },
+    {
+      "name": "system_spi_0_io_data_1_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 1 输出，peri 中接 GPIOB_N_09（1.8 V）。"
+    },
+    {
+      "name": "system_gpio_0_io_IN",
+      "direction": "input",
+      "width": 4,
+      "description": "GPIO0 输入，接 SoC 的 system_gpio_0_io_read，peri.xml 中没有对应 GPIO。"
+    },
+    {
+      "name": "system_gpio_0_io_OUT",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出，接 SoC 的 system_gpio_0_io_write，peri.xml 中没有对应 GPIO。"
+    },
+    {
+      "name": "system_gpio_0_io_OE",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出使能，接 SoC 的 system_gpio_0_io_writeEnable，peri.xml 中没有对应 GPIO。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 时钟，接 SoC 的 jtagCtrl_tck。"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 数据输入，接 SoC 的 jtagCtrl_tdi。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG USER1 数据输出，来自 SoC 的 jtagCtrl_tdo。"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 选择，接 SoC 的 jtagCtrl_enable。"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 捕获，接 SoC 的 jtagCtrl_capture。"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 移位，接 SoC 的 jtagCtrl_shift。"
+    },
+    {
+      "name": "jtag_inst1_UPDATE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 更新，接 SoC 的 jtagCtrl_update。"
+    },
+    {
+      "name": "jtag_inst1_RESET",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 复位，接 SoC 的 jtagCtrl_reset。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "START_ADDR",
+      "default": "32'h00100000",
+      "description": "design_modules.v 中 memory_checker 的参数，top_soc.v 例化 memcheck_0 时设为 0x00100000。"
+    },
+    {
+      "name": "STOP_ADDR",
+      "default": "32'h001FF800",
+      "description": "memory_checker 的结束地址参数，top_soc.v 例化时设为 0x001FF800。"
+    },
+    {
+      "name": "ALEN",
+      "default": "63",
+      "description": "memory_checker 的突发长度参数，模块默认 23，top_soc.v 例化时设为 63。"
+    },
+    {
+      "name": "WIDTH",
+      "default": "32",
+      "description": "memory_checker 的数据位宽参数，模块默认与例化值均为 32。"
+    },
+    {
+      "name": "MHZ",
+      "default": "100",
+      "description": "timer_start 的时钟频率参数，两个实例均设为 100，对应 io_systemClk。"
+    },
+    {
+      "name": "SECOND",
+      "default": "3",
+      "description": "timer_start 的周期参数，memcheck_s0 设为 3 秒，intr_s0 设为 10 秒。"
+    },
+    {
+      "name": "PULSE",
+      "default": "1",
+      "description": "timer_start 的脉冲模式参数，模块默认 0，intr_s0 例化时设为 1。"
+    },
+    {
+      "name": "ADDR_WIDTH",
+      "default": "16",
+      "description": "apb3_slave 的地址位宽参数，模块默认 16，top_soc.v 例化 apb_slave_0 时同为 16。"
+    },
+    {
+      "name": "DATA_WIDTH",
+      "default": "32",
+      "description": "axi4_slave 的数据位宽参数，模块默认与 top_soc.v 例化值均为 32。"
+    },
+    {
+      "name": "NUM_STAGE",
+      "default": "10",
+      "description": "reset_synchronizer 的同步级数参数，top_soc.v 例化时未覆盖，取模块默认 10。"
+    }
+  ],
+  "id": "si5338-clock-config"
+}

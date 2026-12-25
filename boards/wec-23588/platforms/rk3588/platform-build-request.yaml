@@ -1,0 +1,90 @@
+adapter:
+  id: rk3588
+  min_api_version: '1.2'
+  min_knowledge_version: '2026.11'
+board:
+  carrier: wec-23588
+  id: wec-23588
+  revision: v10
+bsp_source_requirements:
+- component: buildroot
+  trusted_source_id: buildroot
+- component: kernel
+  trusted_source_id: kernel
+- component: rkbin
+  trusted_source_id: rkbin
+- component: u-boot
+  trusted_source_id: u-boot
+compatibility_set:
+  id: rk3588-2026.11
+  requirements:
+  - rknpu-0.9
+firmware:
+  boot:
+  - loader
+  - trust
+  - uboot
+  kernel: '6.1'
+  partitions:
+  - boot
+  - rootfs
+  - uboot
+  rootfs: buildroot
+functions:
+- id: combo_mux0-combo_phy
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: emmc-boot_storage
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: gmac0-ethernet
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: gmac1-ethernet
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: hdmi_tx0-display
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: sdmmc0-storage_sd
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: typec_otg0-usb
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: uart2-debug_uart
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+- id: usb2_host1-usb
+  material_digest: sha256:b205d1e086d1750fe1fb82f0859e574d3c6936c982c18e8999e296769549b63d
+  material_ref: soc-major-topology.yaml
+  required: true
+material_digest: sha256:afe06b35159857da9704acdf6e1040c0adbfd533b30d39c92bc2df18c2811501
+prohibited_capabilities: []
+schema_version: '1.0'
+target_pack:
+  exports:
+  - headers
+  recovery:
+  - maskrom-tool
+unresolved_items:
+- interface combo_mux1-combo_phy is ROUTED_ON_BOARD and is not projected as a required capability
+- interface combo_mux2-combo_phy is ROUTED_ON_BOARD and is not projected as a required capability
+- interface hdmi_tx1-display is ROUTED_ON_BOARD and is not projected as a required capability
+- interface i2s0-audio is ROUTED_ON_BOARD and is not projected as a required capability
+- interface mipi_csi0-camera is ROUTED_ON_BOARD and is not projected as a required capability
+- interface mipi_csi1-camera is ROUTED_ON_BOARD and is not projected as a required capability
+- interface pcie30-pcie is ROUTED_ON_BOARD and is not projected as a required capability
+- interface usb2_host0-usb is ROUTED_ON_BOARD and is not projected as a required capability
+verification:
+  gates:
+  - evidence-complete
+  matrix: []

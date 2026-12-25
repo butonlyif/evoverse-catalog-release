@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 MIPI CSI-2 接收工程：4 通道硬核接收加 SmartSens 传感器 I2C 初始化。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用硬件 MIPI DPHY RX 与 CSI-2 控制器接收 SmartSens SC850SL 摄像头的视频流，并用 I2C 完成传感器寄存器初始化。顶层是 rtl/top_2_5g.sv，模块名是 top，不是文件名 top_2_5g，共 62 个端口，本语义层只列功能上重要的端口。顶层只直接例化了两个模块：硬核封装 hard_csi_rx 与传感器初始化 smartsens_init；条目里的 data_unpack、efx_csi2_tx_top、vga_gen、pattern_gen、pattern_gen2、datatype_gen、dual_clock_fifo、simple_dual_port_ram、shift_reg、lfsr、single_port_rom、sc535_i2c_init、reset 等文件没有被顶层直接例化，属于随条目附带的配套逻辑。\n\n硬核配置在 rtl/settings.json，标识为 efinixinc.com 的 mipi 库 efx_csi2_rx_top 5.5.1 版，数据通道数 4、异步同步级数 2、时钟频率 100MHz、像素 FIFO 深度 1024、帧模式为 GENERIC。端口主体是 DPHY 接收侧的 4 个通道信号：每通道 16 位高速数据、VALID、SKEWCAL、SYNC、SOTSYNC 错误、ESC 时钟与错误、LINESTATE 错误、STOPSTATE、ULPS 进入与激活，以及时钟通道的 ULPS 信号；顶层另外输出 DPHY 复位与 FIFO 复位，并留一组 I2C 三态端口和触发输出 trig_o。trig_o 在帧率计数器落在 100 到 500 之间时为高，内部帧率按 50MHz 除以 30 帧计算。\n\n说明文档与源码有三处不一致需要按源码使用。文档说 3840x2160 60fps 与 10 位 RAW，但顶层默认参数是 1920x1080、帧率常量 30、数据类型 6'h24 即 RGB888、像素位宽 24。文档说像素时钟 50MHz、DPHY 高速字节时钟 312.5MHz，而 SDC 给 pixel_clk 定义 5 纳秒即 200MHz、给 mipi_dphy_rx_clk_CLKOUT 定义 6.4 纳秒即 156.25MHz。文档列出的视频输出端口 hsync、vsync、data_enable 在顶层端口表里不存在。约束目录只有 Ti180_mipi.sdc，文档提到的 Ti180_mipi.peri.xml 在本条目内不存在，因此 DPHY 引脚分配无法从本条目确认。SDC 还给 cfg_clk 定义 10 纳秒、esc_clk 定义 50 纳秒、mipi_dphy_rx_inst2_CAL_CLK 定义 10 纳秒，并把 mipi_clk、DPHY 高速时钟、pixel_clk 与 JTAG 时钟设为互斥组。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层模块名为 top，只直接例化硬核封装 hard_csi_rx 与传感器初始化 smartsens_init",
+    "硬核配置为 4 数据通道、异步同步级数 2、100MHz、像素 FIFO 深度 1024、帧模式 GENERIC",
+    "每通道提供 16 位高速数据以及 VALID、SKEWCAL、SYNC、SOTSYNC 错误等 DPHY 状态信号",
+    "顶层输出 DPHY 复位与 FIFO 复位两个低有效复位信号",
+    "传感器初始化经 I2C 三态端口 scl_o、scl_oe、scl_i 与 sda_o、sda_oe、sda_i 完成",
+    "触发输出 trig_o 在帧率计数器落在 100 到 500 之间时为高，内部帧率按 50MHz 除以 30 计算",
+    "默认参数是 1920x1080、数据类型 RGB888、像素位宽 24，与文档的 4K RAW10 描述不一致",
+    "SDC 给 pixel_clk 定义 5 纳秒、给 DPHY 高速时钟定义 6.4 纳秒，与 RTL 注释的 50MHz 和 312.5MHz 不一致"
+  ],
+  "interfaces": [
+    {
+      "name": "mipi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 侧时钟，RTL 注释标 100MHz，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "像素时钟，RTL 注释标 50MHz，SDC 周期 5 纳秒"
+    },
+    {
+      "name": "cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "配置时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "50MHz 时钟，用于帧率计数与传感器初始化"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL0 锁定指示"
+    },
+    {
+      "name": "pll1_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL1 锁定指示"
+    },
+    {
+      "name": "mipi_dphy_rx_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY 时钟通道输出的高速字节时钟，SDC 周期 6.4 纳秒"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "给 DPHY 接收侧的低有效异步复位"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RST0_N",
+      "direction": "output",
+      "width": 1,
+      "description": "给接收 FIFO 的低有效异步复位"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "通道 0 高速数据；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 高速数据有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SKEWCAL",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 偏斜校准指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SYNC",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 同步指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SOTSYNC_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 起始同步错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ESC_LAN0_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 ESC 时钟；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ESC_LAN0_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 ESC 错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_LINESTATE_LAN0_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 线状态错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_STOPSTATE_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 停止态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_LAN0_ACTIVEN",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 超低功耗态激活指示，低有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_LAN0_ENTER",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 进入超低功耗态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_CLK_ACTIVEN",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道超低功耗态激活指示，低有效"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_CLK_ENTER",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道进入超低功耗态指示"
+    },
+    {
+      "name": "scl_o",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C 时钟输出值"
+    },
+    {
+      "name": "scl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C 时钟输出使能"
+    },
+    {
+      "name": "scl_i",
+      "direction": "input",
+      "width": 1,
+      "description": "传感器 I2C 时钟输入值"
+    },
+    {
+      "name": "sda_o",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C 数据输出值"
+    },
+    {
+      "name": "sda_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C 数据输出使能"
+    },
+    {
+      "name": "sda_i",
+      "direction": "input",
+      "width": 1,
+      "description": "传感器 I2C 数据输入值"
+    },
+    {
+      "name": "trig_o",
+      "direction": "output",
+      "width": 1,
+      "description": "触发输出，帧率计数器大于 100 且小于 500 时为高"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "MIPI 数据通道数"
+    },
+    {
+      "name": "PIXEL_BIT",
+      "default": "24",
+      "description": "像素位宽，默认 24 对应 RGB888"
+    },
+    {
+      "name": "PACK_BIT",
+      "default": "48",
+      "description": "打包后的数据位宽"
+    },
+    {
+      "name": "DATATYPE",
+      "default": "6'h24",
+      "description": "CSI-2 数据类型，默认 0x24 即 RGB888"
+    },
+    {
+      "name": "HSA",
+      "default": "5",
+      "description": "行同步脉冲宽度，注释标明最小值等于每时钟像素数"
+    },
+    {
+      "name": "HBP",
+      "default": "5",
+      "description": "行后肩宽度"
+    },
+    {
+      "name": "HFP",
+      "default": "1024",
+      "description": "行前肩宽度"
+    },
+    {
+      "name": "HACT_CNT",
+      "default": "1920",
+      "description": "一行有效像素数"
+    },
+    {
+      "name": "VSA",
+      "default": "1",
+      "description": "场同步脉冲宽度，单位为行"
+    },
+    {
+      "name": "VBP",
+      "default": "1",
+      "description": "场后肩宽度，单位为行"
+    },
+    {
+      "name": "VFP",
+      "default": "100",
+      "description": "场前肩宽度，单位为行"
+    },
+    {
+      "name": "VACT_CNT",
+      "default": "1080",
+      "description": "一场有效行数"
+    }
+  ],
+  "id": "mipi-csi-rx-sc850"
+}

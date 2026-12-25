@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "视频时序发生器，按参数生成行场同步、数据使能、有效标志与像素坐标，默认 640x480 时序。",
+  "introduction": "这个 IP 按一组时序参数产生视频输出所需的行同步、场同步、数据使能、数据有效标志和当前像素坐标，典型用途是 MIPI 视频输出与 4K 显示的时序生成。行周期、场周期和有效区起止位置都由同步脉冲、后肩、有效区、前肩四个参数求和推导，坐标只在有效显示区内递增。\n\n条目内两个文件都定义同名模块 vga_gen，端口名完全一致，区别在于坐标位宽和有效拍生成方式，因此不能同时编译进同一个工程。rtl/vga_gen.v 来自 MIPI_RX_sc850，out_x 与 out_y 位宽同由 FIFO_WIDTH 控制，默认 11 位；rtl/vga_gen_csi.v 来自 TJ180J484_CSI_4k_2370Ma，out_x 位宽由 PW 控制默认 14 位，out_y 固定 12 位。实际端口名是 in_pclk、in_rstn、out_x、out_y、out_valid、out_de、out_hs、out_vs，比说明文档多一个 out_valid 数据有效标志，文档里的 h_cnt 与 v_cnt 在源码中不存在。\n\n复位是低有效同步复位，两个变体复位后行同步与场同步的初值不同：vga_gen.v 复位为 0，vga_gen_csi.v 复位为 1。来源是 MIPI_RX_sc850 与 TJ180J484_CSI_4k_2370Ma 两个 demo 工程。条目目录内只有 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "行周期与场周期由同步脉冲、后肩、有效区、前肩四项求和推导，有效区起止由同步脉冲加后肩决定",
+    "行同步、场同步、数据使能与有效标志都经过两级寄存器输出，与坐标同拍对齐",
+    "out_x 在有效标志出现时递增，离开数据使能区清零；out_y 在数据使能下降沿加一并按有效行数回绕",
+    "vga_gen.v 的 out_x 与 out_y 位宽同由参数 FIFO_WIDTH 决定，默认 11 位",
+    "vga_gen_csi.v 的 out_x 位宽由参数 PW 决定默认 14 位，out_y 固定 12 位",
+    "vga_gen.v 在数据使能区内每 P_Cnt 拍给出一次有效标志；vga_gen_csi.v 用递减计数到 0 给有效并重载 P_Cnt 减一",
+    "两个文件模块名相同，坐标位宽与有效拍生成方式不同，不能同时编译进一个工程",
+    "复位为低有效同步复位，两个变体复位后行场同步初值分别为 0 和 1"
+  ],
+  "interfaces": [
+    {
+      "name": "in_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "像素时钟，两个文件的 vga_gen 都有"
+    },
+    {
+      "name": "in_rstn",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效同步复位，两个文件的 vga_gen 都有"
+    },
+    {
+      "name": "out_x",
+      "direction": "output",
+      "width": 11,
+      "description": "当前像素横坐标；vga_gen.v 位宽为 FIFO_WIDTH 默认 11，vga_gen_csi.v 位宽为 PW 默认 14"
+    },
+    {
+      "name": "out_y",
+      "direction": "output",
+      "width": 11,
+      "description": "当前像素纵坐标；vga_gen.v 位宽为 FIFO_WIDTH 默认 11，vga_gen_csi.v 固定 12 位"
+    },
+    {
+      "name": "out_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "输出数据有效标志，有效显示区内按 P_Cnt 分频给出"
+    },
+    {
+      "name": "out_de",
+      "direction": "output",
+      "width": 1,
+      "description": "数据使能，高电平表示处于有效显示区"
+    },
+    {
+      "name": "out_hs",
+      "direction": "output",
+      "width": 1,
+      "description": "行同步输出"
+    },
+    {
+      "name": "out_vs",
+      "direction": "output",
+      "width": 1,
+      "description": "场同步输出"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "H_SyncPulse",
+      "default": "96",
+      "description": "行同步脉冲宽度，单位为像素时钟"
+    },
+    {
+      "name": "H_BackPorch",
+      "default": "48",
+      "description": "行后肩宽度"
+    },
+    {
+      "name": "H_ActivePix",
+      "default": "640",
+      "description": "一行内的有效像素数"
+    },
+    {
+      "name": "H_FrontPorch",
+      "default": "16",
+      "description": "行前肩宽度"
+    },
+    {
+      "name": "V_SyncPulse",
+      "default": "2",
+      "description": "场同步脉冲宽度，单位为行"
+    },
+    {
+      "name": "V_BackPorch",
+      "default": "33",
+      "description": "场后肩宽度"
+    },
+    {
+      "name": "V_ActivePix",
+      "default": "480",
+      "description": "一场内的有效行数"
+    },
+    {
+      "name": "V_FrontPorch",
+      "default": "10",
+      "description": "场前肩宽度"
+    },
+    {
+      "name": "FIFO_WIDTH",
+      "default": "11",
+      "description": "仅 vga_gen.v 有，决定 out_x 与 out_y 以及内部计数器的位宽"
+    },
+    {
+      "name": "P_Cnt",
+      "default": "1",
+      "description": "有效标志的分频拍数，两个文件都有；vga_gen.v 向上计数到它，vga_gen_csi.v 递减到 0 后重载它减一"
+    },
+    {
+      "name": "PW",
+      "default": "14",
+      "description": "仅 vga_gen_csi.v 有，决定 out_x 与行计数器的位宽"
+    }
+  ],
+  "id": "vga-timing-gen"
+}

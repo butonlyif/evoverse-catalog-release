@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 Si5338 时钟配置工程：RISC-V SoC 经 I2C 写 Si5338 寄存器。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 Sapphire RISC-V SoC 的 I2C0 外设配置板载 Si5338A 可编程时钟芯片，演示 SoC、DDR 与 I2C 时钟配置流程。顶层是 rtl/top_soc.v，模块名 top_soc，共 82 个端口，本语义层只列功能上重要的端口，未列出的有：JTAG 的 SEL、CAPTURE、SHIFT、UPDATE、RESET，DDR 读地址通道的 size、burst、lock、qos、apcmd，DDR 写地址通道的 id、len、size、burst、lock、cache、qos、allstrb、apcmd、awcobuf，以及 DDR 读写响应通道的 resp。顶层直接例化 6 个模块：复位同步器 reset_synchronizer、两个定时器 timer_start、APB 从机 apb3_slave、内存校验 memory_checker、AXI4 从机 axi4_slave，以及 SoC 封装 sapphire_soc。I2C 三态转换是内联的两条 assign，写使能等于写值的取反。\n\n硬件行为上，顶层用 io_systemClk 域的三态状态机驱动 DDR 配置引脚：IDLE 状态计数到 0xff 后进入 CFG_START，cfg_done 为高后停在 CFG_DONE；cfg_ok 同时作为 io_memoryResetn 输出并参与 SoC 复位，SoC 的异步复位等于系统时钟锁定、DDR PLL 锁定与 cfg_ok 三者相与后取反。两个 timer_start 实例都以 MHZ 100 例化，模块内部每 MHZ 乘一百万除以二个时钟周期产生一次节拍，也就是半秒一拍；中断定时器 SECOND 为 10，计满 10 拍后输出一个短脉冲并接 SoC 的用户中断 0，校验定时器 SECOND 为 3，计满 3 拍后输出电平并启动内存校验；start 变高后节拍停止，输出保持；内存校验器经 SoC 的 DDR 主端口 0 写读 0x00100000 到 0x001FF800 的地址段，校验通过标志直接输出为 memoryCheckerPass。SoC 的 DDR 从端口经 33 位地址扩展与 6 位事务 ID 压缩接到顶层 DDR 接口。systemClk_rstn、ddr_pll_rstn、memoryClk_rstn 三个复位输出被恒置为 1。si5338_pll_clk_156m25 与 si5338_pll_locked 只驱动一个 32 位计数器，其第 25 位赋给内部 led0，没有引出端口。\n\n固件 fw/main.c 把 I2C 配成 100kHz、从机地址 0x70，按 fw/Si5338-RevB-Registers.h 的寄存器表逐条写 Si5338，带掩码的寄存器先读后改写，写完再向寄存器 246 写 0x02 做软复位，随后进入死循环。该寄存器表由 ClockBuilder Pro 3.0.0.0 生成，输入 25MHz 晶振、VCO 2.5GHz，只启用输出 1 为 156.25MHz 的 1.8V LVDS。\n\n按源码核对，说明文档与源码有多处不一致。文档列出的 rtl/sapphire_soc.v 在本条目内不存在，条目只带了 rtl/ip/sapphire_soc/settings.json 与 rtl/sapphire_soc_define.vh，而顶层例化的 sapphire_soc 模块需要它。文档列出的 constraints/soc.peri.xml 在本条目内不存在，约束目录只有 constraints.sdc。SDC 给 pll_fb_CLKOUT0 与 ddr_pll_CLKOUT0 定义了时钟，但这两个端口在顶层端口表里不存在；SDC 引用了整套 jtag_inst2 端口，顶层只有 jtag_inst1；jtag_inst1_TCK 的 create_clock 被注释成占位符，却仍被输入输出延迟引用；LVDS 时钟 FPGA_SI5338_CLK_IN_RX_DATA 也只是注释占位。文档没有提到顶层还有 system_spi_0、system_uart_0、system_gpio_0 与 si5338_pll 两组端口。design_modules.v 里的 ext_mem、custom_instruction_tea、tiny_encrytion、fd_to_hd_wrapper、pulse_synchronizer 与四个 Asic256To512Upsizer 模块都没有被顶层例化。顶层里 sys_cnt 声明后未使用，SoC 输出的 io_memoryReset 未被使用。固件引用的 bsp.h、i2cDemo.h、type.h、io.h 以及 I2C_CTRL、I2C_CTRL_HZ 宏都不在条目内。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层模块名为 top_soc，共 82 个端口，直接例化 6 个模块",
+    "SoC 的 I2C0 经内联三态转换驱动 Si5338，固件以 100kHz、地址 0x70 写寄存器表",
+    "寄存器表由 ClockBuilder Pro 生成，只启用输出 1 为 156.25MHz 的 1.8V LVDS",
+    "顶层用三态状态机驱动 DDR 配置引脚，cfg_ok 兼作内存复位输出与 SoC 复位条件",
+    "内存校验器经 DDR 主端口 0 校验 0x00100000 到 0x001FF800，通过标志直接输出",
+    "文档列出的 sapphire_soc.v 与 soc.peri.xml 在条目内不存在，SDC 引用了不存在的端口",
+    "固件依赖的 bsp.h、i2cDemo.h、type.h、io.h 与 I2C_CTRL 宏都不在条目内"
+  ],
+  "interfaces": [
+    {
+      "name": "io_systemClk",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟，驱动配置状态机、两个定时器、APB 从机与 AXI 从机，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "io_memoryClk",
+      "direction": "input",
+      "width": 1,
+      "description": "存储器时钟，驱动内存校验器与 SoC 的 DDR 主端口 0，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "si5338_pll_clk_156m25",
+      "direction": "input",
+      "width": 1,
+      "description": "Si5338 输出的 156.25MHz 时钟，SDC 周期 6.4 纳秒，只驱动内部计数器"
+    },
+    {
+      "name": "si5338_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "Si5338 侧 PLL 锁定指示，作为内部计数器的异步复位"
+    },
+    {
+      "name": "systemClk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟锁定指示，参与 SoC 异步复位"
+    },
+    {
+      "name": "ddr_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR PLL 锁定指示，参与 SoC 异步复位"
+    },
+    {
+      "name": "io_asyncResetn_in",
+      "direction": "input",
+      "width": 1,
+      "description": "外部低有效异步复位输入，经复位同步器后驱动配置状态机"
+    },
+    {
+      "name": "systemClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "系统时钟域复位输出，源码恒置为 1"
+    },
+    {
+      "name": "ddr_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR PLL 复位输出，源码恒置为 1"
+    },
+    {
+      "name": "memoryClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "存储器时钟域复位输出，源码恒置为 1"
+    },
+    {
+      "name": "cfg_start",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置启动，状态机离开 IDLE 后为高"
+    },
+    {
+      "name": "cfg_reset",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置复位，状态机处于 IDLE 时为高"
+    },
+    {
+      "name": "cfg_sel",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置选择，源码恒置为 0"
+    },
+    {
+      "name": "cfg_done",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 配置完成输入，状态机在 CFG_START 状态等待它"
+    },
+    {
+      "name": "cfg_ok",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置成功标志，状态机停在 CFG_DONE 时为高"
+    },
+    {
+      "name": "io_memoryResetn",
+      "direction": "output",
+      "width": 1,
+      "description": "存储器复位输出，直接等于 cfg_ok；SoC 输出的 io_memoryReset 未被使用"
+    },
+    {
+      "name": "memoryCheckerPass",
+      "direction": "output",
+      "width": 1,
+      "description": "内存校验通过标志，直接等于内存校验器的 pass 输出"
+    },
+    {
+      "name": "system_i2c_0_io_sda_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 数据线输出值，接 SoC 的 I2C0"
+    },
+    {
+      "name": "system_i2c_0_io_sda_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 数据线输出使能，内联赋为写值的取反"
+    },
+    {
+      "name": "system_i2c_0_io_sda_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 数据线输入，SDC 已给输入延迟"
+    },
+    {
+      "name": "system_i2c_0_io_scl_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 时钟线输出值"
+    },
+    {
+      "name": "system_i2c_0_io_scl_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 时钟线输出使能，内联赋为写值的取反"
+    },
+    {
+      "name": "system_i2c_0_io_scl_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 时钟线输入，SDC 已给输入延迟"
+    },
+    {
+      "name": "system_spi_0_io_sclk_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 时钟输出"
+    },
+    {
+      "name": "system_spi_0_io_ss",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 片选输出"
+    },
+    {
+      "name": "system_spi_0_io_data_0_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据 0 输入"
+    },
+    {
+      "name": "system_spi_0_io_data_0_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 0 输出值"
+    },
+    {
+      "name": "system_spi_0_io_data_0_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 0 输出使能"
+    },
+    {
+      "name": "system_spi_0_io_data_1_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据 1 输入"
+    },
+    {
+      "name": "system_spi_0_io_data_1_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 1 输出值"
+    },
+    {
+      "name": "system_spi_0_io_data_1_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据 1 输出使能；数据 2 与数据 3 在 SoC 侧悬空"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART0 发送输出；SDC 的输入输出延迟是注释占位"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART0 接收输入；SDC 的输入延迟是注释占位"
+    },
+    {
+      "name": "system_gpio_0_io_IN",
+      "direction": "input",
+      "width": 4,
+      "description": "GPIO0 输入，接 SoC 的 GPIO0 读端口"
+    },
+    {
+      "name": "system_gpio_0_io_OUT",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出值，接 SoC 的 GPIO0 写端口"
+    },
+    {
+      "name": "system_gpio_0_io_OE",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出使能"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 时钟，接 SoC 调试桥；SDC 的时钟定义被注释成占位符"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 数据输入；SEL、CAPTURE、SHIFT、UPDATE、RESET 同名规律"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG 数据输出"
+    },
+    {
+      "name": "io_ddrA_ar_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 读地址有效，来自 SoC 的 DDR 从端口"
+    },
+    {
+      "name": "io_ddrA_ar_ready",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 读地址就绪"
+    },
+    {
+      "name": "io_ddrA_ar_payload_addr",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 读地址，最高位补 0；另有 size、burst、lock、qos、apcmd 未列出"
+    },
+    {
+      "name": "io_ddrA_ar_payload_id",
+      "direction": "output",
+      "width": 6,
+      "description": "DDR 读事务 ID，由 SoC 的 8 位 ID 取高低两段拼成"
+    },
+    {
+      "name": "io_ddrA_ar_payload_len",
+      "direction": "output",
+      "width": 8,
+      "description": "DDR 读突发长度"
+    },
+    {
+      "name": "io_ddrA_aw_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写地址有效"
+    },
+    {
+      "name": "io_ddrA_aw_ready",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 写地址就绪"
+    },
+    {
+      "name": "io_ddrA_aw_payload_addr",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 写地址，最高位补 0；另有 id、len、size、burst、lock、cache、qos 未列出"
+    },
+    {
+      "name": "io_ddrA_w_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写数据有效"
+    },
+    {
+      "name": "io_ddrA_w_ready",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 写数据就绪"
+    },
+    {
+      "name": "io_ddrA_w_payload_data",
+      "direction": "output",
+      "width": 512,
+      "description": "DDR 写数据"
+    },
+    {
+      "name": "io_ddrA_w_payload_strb",
+      "direction": "output",
+      "width": 64,
+      "description": "DDR 写选通"
+    },
+    {
+      "name": "io_ddrA_w_payload_last",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写数据末拍标志"
+    },
+    {
+      "name": "io_ddrA_b_valid",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 写响应有效"
+    },
+    {
+      "name": "io_ddrA_b_ready",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 写响应就绪"
+    },
+    {
+      "name": "io_ddrA_b_payload_id",
+      "direction": "input",
+      "width": 6,
+      "description": "DDR 写响应事务 ID；另有 2 位 resp 未列出"
+    },
+    {
+      "name": "io_ddrA_r_valid",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 读数据有效"
+    },
+    {
+      "name": "io_ddrA_r_ready",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 读数据就绪"
+    },
+    {
+      "name": "io_ddrA_r_payload_data",
+      "direction": "input",
+      "width": 512,
+      "description": "DDR 读数据"
+    },
+    {
+      "name": "io_ddrA_r_payload_id",
+      "direction": "input",
+      "width": 6,
+      "description": "DDR 读数据事务 ID；另有 2 位 resp 未列出"
+    },
+    {
+      "name": "io_ddrA_r_payload_last",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 读数据末拍标志"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ADDR_WIDTH",
+      "default": "16",
+      "description": "design_modules.v 中 apb3_slave 的地址位宽，顶层例化时显式传 16；axi4_slave 的同名参数为 32"
+    },
+    {
+      "name": "DATA_WIDTH",
+      "default": "32",
+      "description": "design_modules.v 中 apb3_slave 与 axi4_slave 的数据位宽，顶层取值均为 32"
+    },
+    {
+      "name": "NUM_REG",
+      "default": "7",
+      "description": "apb3_slave 的寄存器个数，顶层未覆盖"
+    },
+    {
+      "name": "WIDTH",
+      "default": "32",
+      "description": "memory_checker 的数据位宽，顶层显式传 32"
+    },
+    {
+      "name": "ALEN",
+      "default": "23",
+      "description": "memory_checker 的突发长度，顶层覆盖为 63"
+    },
+    {
+      "name": "START_ADDR",
+      "default": "32'h00000000",
+      "description": "memory_checker 的起始地址，顶层覆盖为 0x00100000"
+    },
+    {
+      "name": "STOP_ADDR",
+      "default": "32'h00100000",
+      "description": "memory_checker 的结束地址，顶层覆盖为 0x001FF800"
+    },
+    {
+      "name": "MHZ",
+      "default": "50",
+      "description": "timer_start 的时钟频率，顶层两个实例都覆盖为 100"
+    },
+    {
+      "name": "SECOND",
+      "default": "3",
+      "description": "timer_start 的节拍计数目标值，一拍为半秒；顶层中断定时器传 10，校验定时器传 3"
+    },
+    {
+      "name": "PULSE",
+      "default": "0",
+      "description": "timer_start 的输出模式，1 输出短脉冲，0 输出保持电平；顶层中断定时器传 1"
+    },
+    {
+      "name": "NUM_STAGE",
+      "default": "10",
+      "description": "reset_synchronizer 的同步级数，顶层未覆盖"
+    },
+    {
+      "name": "ACTIVE_LOW",
+      "default": "1",
+      "description": "reset_synchronizer 的复位有效电平，1 表示低有效，顶层未覆盖"
+    }
+  ],
+  "id": "si5338-clkgen"
+}

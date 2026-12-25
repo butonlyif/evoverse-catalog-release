@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "kind": "carrier",
+  "summary": "WS-E1 底板：FMC HPC、双 MIPI、千兆网、eMMC 与 microSD 扩展载板",
+  "introduction": "ws-e1-base 是与 WS-E1 核心板配对的应用底板（board.yaml kind=carrier，composition.mode=carrier，parent_module=ws-e1，display_name 为 WS-E1 Base Carrier Board，revision 1，material 1.0.0，status=validated；条目 md 标注 kind=carrier、belongs_to_board=ws-e1、constraint_owner=carrier、version 0.1.0、jackets=[stage0]）。开发目标为 fpga（adapter efinity，器件 Efinix TJ180A484S，family Titanium，timing model C4，pinout 为 pinout/ws-e1-fpga-v1.csv，validation_state CONFIRMED），文档基线是底板原理图 TJ180A484S_BASE_SCH_260323A0.pdf。\n\n底板通过 P4 板对板连接器（DF40C-100DS，md 另称 168-pin B2B，与核心板 P10 对接）把 FPGA 的 100 个用户 IO、JTAG 与电源扩展为标准接口：USB Type-C（PD 受电加 USB3.2 数据）、MIPI DSI 与 CSI 各一个 40-pin B2B、FMC HPC（400-pin，经 P4 透传）、千兆以太网（YT8512H PHY）、microSD（SDIO3.0）、4-pin 风扇、用户按键与 LED、3 个 PMOD、BMI088 六轴 IMU、Si5338A 可编程时钟与 32 GB eMMC 5.1。pinout/ws-e1-base.csv 登记了 JTAG、QSPI 配置 Flash、4 位 DIP、eMMC 12 线、RGMII 13 线、IMU I2C、Si5338A 的 I2C 与 156.25 MHz 输出、风扇、SDIO1 7 线、MIPI0 与 MIPI2 各 20 线、摄像头与 DSI 控制线各 6 线、DDR 与 MIPI 参考时钟以及 UART。\n\n验证状态：banks.isf 的 bank 电压声明与板上跑通过的 demo 工程 peri.xml 一致（2A_2B、2C、3A、3B、3C、4A、4B、4C 为 1.8 V，BL、BR、TL、TR 为 3.3 V）；载板 demos 目录 README 记录 9 个 demo 在 2026-10 执行 efx_run --flow compile，map、interface、pnr、pgm 四段全部 PASS，物料库内不含 bitstream。生成手册标注 pin coverage 为 FUNCTIONAL_PINOUT_ONLY，并记录 memories.lpddr-interface 为 UNVERIFIED；pinout 中 S1 至 S4 按键标注 3.3 V 上拉超出 1.8 V HSIO bank 的绝对最大值，需硬件复核。",
+  "features": [
+    "与 WS-E1 核心板配对的应用底板（parent_module=ws-e1，constraint_owner=carrier）",
+    "通过 P4 板对板连接器把核心板 100 个用户 IO、JTAG 与电源扩展为标准接口",
+    "FMC HPC（J3，400-pin，135 条网络经 P4 透传）与 2 个 40-pin QSE MIPI 连接器",
+    "千兆以太网（YT8512H-CA RGMII）、32 GB eMMC 5.1、microSD SDIO3.0 与 Si5338A 可编程时钟",
+    "12 V 输入（DC barrel 或 USB-C PD 经 CH224Q）加 GM6503 与 BL3315 产生 5 V、1.8 V、3.3 V 轨",
+    "板载 BMI088 六轴 IMU、4 个用户按键、2 个用户 LED、4 位 DIP 开关、3 个 PMOD 与 4-pin 风扇接口",
+    "bank 供电以 constraints/ws-e1-base.banks.isf 为准：HSIO 1.8 V，四角 3.3 V",
+    "demos README 记录 9 个 demo 于 2026-10 全量 efx_run --flow compile 四段全 PASS"
+  ],
+  "interfaces": [
+    {
+      "name": "P4 板对板连接器（DF40C-100DS，对接核心板 P10）",
+      "direction": "inout",
+      "description": "核心板与底板的互联连接器，承载 FPGA 的 100 个用户 IO、JTAG 与电源；md 另称其为 168-pin B2B；FMC 的 135 条 FPGA 网络经 P4 与 P10 之间的 B2B 路由到 J3"
+    },
+    {
+      "name": "J3 FMC HPC（ASP-134486-01 ×2，400-pin）",
+      "direction": "inout",
+      "description": "FMC HPC 连接器，经 P4 透传；135 条 FPGA 网络对应核心板 2B/2C/3B 与 SPI、3C、4A/4B 的球位，逐球与 TJ180A484S pinout 报告交叉核对；连接器料号确认是 HPC 而非 LPC"
+    },
+    {
+      "name": "P5 MIPI CSI-2 摄像头连接器（QSE-020-01-F-D-A，40-pin；md 接插件表记为 J5）",
+      "direction": "input",
+      "width": 10,
+      "description": "接传感器：左奇数列 MIPI0_RX lanes 0-4、右偶数列 MIPI2_RX lanes 0-4；另有 6 条摄像头控制线 cam_1_scl/cam_1_sda/cam_1_en 与 3 条 spare（标注 IMX415）"
+    },
+    {
+      "name": "P6 MIPI DSI 连接器（QSE-020-01-F-D-A，40-pin；md 接插件表记为 J6）",
+      "direction": "output",
+      "width": 10,
+      "description": "接 HDMI 侧：左奇数列 MIPI0_TX lanes 0-4、右偶数列 MIPI2_TX lanes 0-4；另有 6 条控制线 mipi_tx_io0 至 mipi_tx_io5"
+    },
+    {
+      "name": "J1 12 V DC barrel（PJ-102BH）",
+      "direction": "input",
+      "description": "VIN12V 供电入口之一，12 V 直流"
+    },
+    {
+      "name": "J2 USB-C PD 12 V 输入（KH-TYPE-C-16P）",
+      "direction": "input",
+      "description": "VIN12V 另一入口，由板载 CH224Q PD 控制器协商 USB-C 12 V 受电；CC 经 FX10，usb_dp/dn 球位在旧数据中未映射"
+    },
+    {
+      "name": "J4 USB3.2 Type-C（TYPE-C-16P）",
+      "direction": "inout",
+      "description": "USB3.2 数据口，连接到核心板 FX10 控制器"
+    },
+    {
+      "name": "J8 microSD（TF-01A）",
+      "direction": "inout",
+      "width": 7,
+      "description": "SDIO3.0 卡座：sdio1_d0 至 d3、cmd、clk 与卡检测 cd，分布在 BL 与 TL bank，3.3 V LVCMOS"
+    },
+    {
+      "name": "J7 风扇接口（47053-1000，4-pin）",
+      "direction": "inout",
+      "width": 2,
+      "description": "fan_pwm（球 V14）输出 PWM，fan_det（球 Y13）输入转速反馈，TL bank 3.3 V"
+    },
+    {
+      "name": "J9/J10/J11 PMOD ×3（CN_2x6，12-pin）",
+      "direction": "inout",
+      "width": 8,
+      "description": "3 个 PMOD 插座；pinout 仅登记 PMOD2（J11）的 8 条 IO pmod2_io1 至 pmod2_io8，位于 2C bank、1.8 V LVCMOS"
+    },
+    {
+      "name": "千兆以太网（YT8512H-CA PHY，RGMII）",
+      "direction": "inout",
+      "width": 13,
+      "description": "RGMII 信号 eth_txd0-3、eth_tx_ctl、eth_txc（125 MHz DDIO）、eth_rxd0-3、eth_rx_ctl、eth_rxc 加 eth_mdc 与 eth_mdio，位于 3A bank、1.8 V；对外网口连接器未在接插件表中列出"
+    },
+    {
+      "name": "eMMC KLMBG2JETD-B041（Samsung 32 GB eMMC 5.1）",
+      "direction": "inout",
+      "width": 12,
+      "description": "emmc_dat0 至 dat7 加 clk、ds、cmd、rstn 共 12 线，位于 3A bank、1.8 V LVCMOS"
+    },
+    {
+      "name": "Si5338A 可编程时钟发生器",
+      "direction": "inout",
+      "width": 3,
+      "description": "I2C 配置线 clkchip_sda 与 clkchip_scl（独立于 IMU 的 I2C 总线，TL bank 3.3 V）加 156.25 MHz 参考输出 clkchip_clkout（进 GPIOL_33）；器件为 4 路差分输出"
+    },
+    {
+      "name": "BMI088 六轴 IMU",
+      "direction": "inout",
+      "width": 2,
+      "description": "imu_sda 与 imu_scl 两线 I2C，位于 3A bank、1.8 V"
+    },
+    {
+      "name": "QSPI 配置 Flash（W25Q256JWPIQ）",
+      "direction": "inout",
+      "width": 6,
+      "description": "flash_csn（球 Y3）、flash_clk（球 R3）与 flash_io0 至 io3（球 W2/W3/AA1/Y1），位于 4A/4B/4C bank、1.8 V"
+    },
+    {
+      "name": "JTAG（BL bank）",
+      "direction": "inout",
+      "width": 4,
+      "description": "jtag_tck（球 L6）、jtag_tdi（K6）、jtag_tms（J6）、jtag_tdo（H6），TCK/TDI/TMS 各带 4K7 上拉"
+    },
+    {
+      "name": "CRESET_N 配置复位",
+      "direction": "input",
+      "width": 1,
+      "description": "creset_n 位于球 T9，4C bank、1.8 V LVCMOS"
+    },
+    {
+      "name": "用户按键 S1 至 S4",
+      "direction": "input",
+      "width": 4,
+      "description": "arst_n（球 H21，S1）与 user_btn2 至 user_btn4（球 J21/H22/G22），2C bank、1.8 V；pinout 标注 10K 上拉到 D3V3 超出 1.8 V HSIO 绝对最大 1.98 V，需硬件复核"
+    },
+    {
+      "name": "用户 LED D25 与 D26",
+      "direction": "output",
+      "width": 2,
+      "description": "led_user（球 F21，经 Q4 MMBT3904T-7-F）与 led_user2（球 F22，经 Q5），2C bank、1.8 V"
+    },
+    {
+      "name": "DIP 开关 SW1（4 位）",
+      "direction": "input",
+      "width": 4,
+      "description": "dip_sw1 至 dip_sw4（球 Y16/AB15/AB17/AA16），TL bank、3.3 V，各带 10K 上拉到 D3V3"
+    },
+    {
+      "name": "UART（经 FX10 到 USB-UART 桥）",
+      "direction": "inout",
+      "width": 2,
+      "description": "uart_rxd（球 F16）与 uart_txd（球 G16），TR bank、3.3 V"
+    },
+    {
+      "name": "时钟入口（核心板晶振与参考时钟）",
+      "direction": "input",
+      "width": 4,
+      "description": "clk_50m（球 T18，核心板 U13 50 MHz，TL 3.3 V）、ddr_clk_ref（球 Y14，33.33 MHz）、mipi0_refclk（球 AA10，27 MHz）与 mipi2_refclk（球 AA15）"
+    },
+    {
+      "name": "电源轨（VIN12V / VBUS / VDD5V / D1V8 / D3V3）",
+      "direction": "input",
+      "description": "VIN12V 12 V 来自 J1 或 J2 PD；VBUS 5 V 来自 USB-C；VDD5V 由 GM6503AA2.8R7 buck 产生，D1V8 与 D3V3 由 BL3315-1.5R2 buck 产生"
+    }
+  ],
+  "id": "ws-e1-base"
+}

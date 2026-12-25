@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "视频测试图案源条目，含挂接式 8 选 1 图案器与自带 4K/1080p 时序的 8 图案轮播发生器。",
+  "introduction": "这个条目提供两类视频测试图案源，用来在没有真实图像源时验证视频通路。一类是 rtl/pattern_gen.v 加 rtl/pattern_gen2.v：pattern_gen 接收外部送来的像素坐标、同步、数据使能和有效标志，各打一拍后原样输出，同时把图案选择交给 pattern_gen2 生成数据；pattern_gen2 是一个 8 选 1 的图案器，含伪随机、计数器、全 0、全 1 和棋盘格等图案。另一类是 rtl/video_pattern_gen.v 与 rtl/video_pattern_gen_gray.v：自带行列计数器和完整时序，每时钟输出 4 个像素、每个像素 16 位 YUV，并按场同步上升沿每 180 场自动轮换 8 种图案，区别是前者默认 3840x2160、后者默认 1920x1080 且渐变按灰度给出。\n\n按源码核对，pattern_gen 与 pattern_gen2 不能只靠本条目编译：pattern_gen2 例化的 lfsr_wrapper 不在本条目目录内，只存在于板载 mipi-csi-rx-sc850 物料和 mipi-csi-rx-sc850sl demo 的 lfsr.v 里，选用伪随机图案时必须补齐该文件。两个 4K 变体的打包字节序不同，video_pattern_gen 每个像素先放低字节，video_pattern_gen_gray 先放高字节，替换时不能直接互换。\n\n实际端口名与说明文档不一致：没有 clk、rst、hs、vs、de、r、g、b 这组名字，而是 in_pclk、in_rstn、in_x、in_y、in_valid、in_de、in_hs、in_vs、in_pattern、out_x、out_y、out_valid、out_de、out_hs、out_vs、out_data；4K 变体则是 clk、rst_n、vsync_r、hsync_r、de_r 和 64 位 pixel_data。来源是 MIPI_RX_sc850 与 TJ180J484_CSI_4k_2370Ma 两个 demo 工程。条目目录内只有 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "pattern_gen 把输入的坐标、行场同步、数据使能和有效标志各打一拍后原样输出，只负责挂接图案源",
+    "pattern_gen2 是 8 选 1 图案器：伪随机、计数器、全 0、全 1、两种棋盘格和两种按位重复图案",
+    "pattern_gen2 的伪随机图案依赖 lfsr_wrapper，该模块不在本条目内，需从板载物料补齐",
+    "两个 4K 变体自带行列计数器与完整时序，默认分别是 3840x2160 与 1920x1080",
+    "两个 4K 变体每时钟输出 4 个像素共 64 位，水平时序参数先除以 PPC 再计数，垂直参数按行计数",
+    "8 种图案依次为彩条、十字线加渐变、水平渐变、垂直渐变、红、绿、蓝纯色和 32x32 棋盘格，按场同步上升沿每 180 场轮换",
+    "两个 4K 变体打包字节序不同：video_pattern_gen 每个像素先放低字节，video_pattern_gen_gray 先放高字节",
+    "4K 变体的行场同步是低有效脉冲，有效区外输出固定值，前者为 16 位 1080 重复四次，后者为全 0"
+  ],
+  "interfaces": [
+    {
+      "name": "in_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的像素时钟"
+    },
+    {
+      "name": "in_rstn",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的低有效复位，同步使用"
+    },
+    {
+      "name": "in_x",
+      "direction": "input",
+      "width": 11,
+      "description": "pattern_gen 的输入像素横坐标，位宽为参数 FIFO_WIDTH，默认 11"
+    },
+    {
+      "name": "in_y",
+      "direction": "input",
+      "width": 11,
+      "description": "pattern_gen 的输入像素纵坐标，位宽为参数 FIFO_WIDTH，默认 11"
+    },
+    {
+      "name": "in_valid",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的输入有效标志，同时作为图案器的使能"
+    },
+    {
+      "name": "in_de",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的输入数据使能"
+    },
+    {
+      "name": "in_hs",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的输入行同步"
+    },
+    {
+      "name": "in_vs",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen 的输入场同步"
+    },
+    {
+      "name": "in_pattern",
+      "direction": "input",
+      "width": 3,
+      "description": "pattern_gen 的图案选择，取值 0 到 7"
+    },
+    {
+      "name": "out_x",
+      "direction": "output",
+      "width": 11,
+      "description": "pattern_gen 的输出像素横坐标，打一拍后等于 in_x"
+    },
+    {
+      "name": "out_y",
+      "direction": "output",
+      "width": 11,
+      "description": "pattern_gen 的输出像素纵坐标，打一拍后等于 in_y"
+    },
+    {
+      "name": "out_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "pattern_gen 的输出有效标志，打一拍后等于 in_valid"
+    },
+    {
+      "name": "out_de",
+      "direction": "output",
+      "width": 1,
+      "description": "pattern_gen 的输出数据使能，打一拍后等于 in_de"
+    },
+    {
+      "name": "out_hs",
+      "direction": "output",
+      "width": 1,
+      "description": "pattern_gen 的输出行同步，打一拍后等于 in_hs"
+    },
+    {
+      "name": "out_vs",
+      "direction": "output",
+      "width": 1,
+      "description": "pattern_gen 的输出场同步，打一拍后等于 in_vs"
+    },
+    {
+      "name": "out_data",
+      "direction": "output",
+      "width": 8,
+      "description": "pattern_gen 的图案数据输出，位宽为参数 PIXEL_BIT，默认 8"
+    },
+    {
+      "name": "i_arstn",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen2 的低有效异步复位"
+    },
+    {
+      "name": "i_sysclk",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen2 的工作时钟"
+    },
+    {
+      "name": "i_pt_sel",
+      "direction": "input",
+      "width": 3,
+      "description": "pattern_gen2 的图案选择，取值 0 到 7"
+    },
+    {
+      "name": "i_af_sel",
+      "direction": "input",
+      "width": 3,
+      "description": "pattern_gen2 的辅助图案选择，只在图案 6 和 7 时生效；pattern_gen 例化时固定接 0"
+    },
+    {
+      "name": "i_load",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen2 的伪随机种子装载使能；pattern_gen 例化时固定接 0"
+    },
+    {
+      "name": "i_en",
+      "direction": "input",
+      "width": 1,
+      "description": "pattern_gen2 的图案推进使能，pattern_gen 用 in_valid 驱动"
+    },
+    {
+      "name": "i_seed",
+      "direction": "input",
+      "width": 8,
+      "description": "pattern_gen2 的伪随机种子，位宽为参数 DW，默认 8；pattern_gen 例化时固定接 0"
+    },
+    {
+      "name": "o_pattern",
+      "direction": "output",
+      "width": 8,
+      "description": "pattern_gen2 的图案数据输出，位宽为参数 DW，默认 8"
+    },
+    {
+      "name": "clk",
+      "direction": "input",
+      "width": 1,
+      "description": "video_pattern_gen 与 video_pattern_gen_gray 的像素时钟"
+    },
+    {
+      "name": "rst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "video_pattern_gen 与 video_pattern_gen_gray 的低有效复位"
+    },
+    {
+      "name": "vsync_r",
+      "direction": "output",
+      "width": 1,
+      "description": "4K 变体的场同步输出，打一拍后的低有效脉冲"
+    },
+    {
+      "name": "hsync_r",
+      "direction": "output",
+      "width": 1,
+      "description": "4K 变体的行同步输出，打一拍后的低有效脉冲"
+    },
+    {
+      "name": "de_r",
+      "direction": "output",
+      "width": 1,
+      "description": "4K 变体的数据使能输出，高电平为有效显示区"
+    },
+    {
+      "name": "pixel_data",
+      "direction": "output",
+      "width": 64,
+      "description": "4K 变体的像素数据，每时钟 4 个像素，每个像素 16 位 YUV"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "PIXEL_BIT",
+      "default": "8",
+      "description": "pattern_gen 的输出数据位宽，同时传给 pattern_gen2 的 DW"
+    },
+    {
+      "name": "FIFO_WIDTH",
+      "default": "11",
+      "description": "pattern_gen 的坐标位宽，决定 in_x、in_y、out_x、out_y"
+    },
+    {
+      "name": "H_ActivePix",
+      "default": "1920",
+      "description": "pattern_gen 声明的有效像素宽度参数，模块体内未使用"
+    },
+    {
+      "name": "V_ActivePix",
+      "default": "1080",
+      "description": "pattern_gen 声明的有效行数参数，模块体内未使用"
+    },
+    {
+      "name": "DW",
+      "default": "8",
+      "description": "pattern_gen2 的图案数据位宽"
+    },
+    {
+      "name": "HACT",
+      "default": "3840（video_pattern_gen）/ 1920（video_pattern_gen_gray）",
+      "description": "一行有效像素数，除以 PPC 后参与计数"
+    },
+    {
+      "name": "VACT",
+      "default": "2160（video_pattern_gen）/ 1080（video_pattern_gen_gray）",
+      "description": "一场有效行数"
+    },
+    {
+      "name": "HSP",
+      "default": "88（video_pattern_gen）/ 44（video_pattern_gen_gray）",
+      "description": "行同步脉冲宽度，单位为像素，除以 PPC 后计数"
+    },
+    {
+      "name": "HBP",
+      "default": "296（video_pattern_gen）/ 148（video_pattern_gen_gray）",
+      "description": "行后肩宽度，单位为像素"
+    },
+    {
+      "name": "HFP",
+      "default": "176（video_pattern_gen）/ 88（video_pattern_gen_gray）",
+      "description": "行前肩宽度，单位为像素"
+    },
+    {
+      "name": "VSP",
+      "default": "10（video_pattern_gen）/ 5（video_pattern_gen_gray）",
+      "description": "场同步脉冲宽度，单位为行"
+    },
+    {
+      "name": "VBP",
+      "default": "72（video_pattern_gen）/ 36（video_pattern_gen_gray）",
+      "description": "场后肩宽度，单位为行"
+    },
+    {
+      "name": "VFP",
+      "default": "8（video_pattern_gen）/ 4（video_pattern_gen_gray）",
+      "description": "场前肩宽度，单位为行"
+    },
+    {
+      "name": "PPC",
+      "default": "4",
+      "description": "每时钟像素数，两个 4K 变体都用它除水平参数并把像素坐标乘回去"
+    }
+  ],
+  "id": "video-pattern-gen"
+}

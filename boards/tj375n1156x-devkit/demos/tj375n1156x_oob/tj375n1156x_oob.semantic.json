@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "TJ375N1156X 官方 PCIe Gen4 x4 Endpoint 设计，含调试核与预构建 bitstream。",
+  "introduction": "这是 TJ375N1156X devkit 的官方 out-of-box 参考设计（PCIe endpoint 方向），以原样入库作为 bitstream 级权威参考物料。工程面向 Titanium 器件 TJ375N1156X（时序模型 C4），由 Efinity 工程 XML、PT 接口设计库 peri.xml、Interface Designer 生成的 pt.sdc、参考 RTL（pcie_top.v 与自动生成的调试核 debug_top.v）以及预构建 bitstream 组成。Interface Designer 中例化了 QUAD_0 PCIe 硬核（x4 通道、Gen4、Endpoint 模式，厂商 ID 0x1f7a、设备 ID 0x0100）、两个 PLL、片内振荡器与用户 JTAG；硬件 bitstream 目录同时提供 .bit 与 .hex。\n\nRTL 顶层模块为 top（pcie_top.v），把 PCIe 硬核的 AXI 目标接口（PCIe 侧作为 AXI 主机、FPGA 侧作为 AXI 从机）实现成一个最小响应器：写地址、读地址、写数据三路 ready 恒为 1，写响应 BVALID 由 WLAST 寄存产生，读响应 RVALID 与 RLAST 由 ARVALID 寄存产生，响应状态固定为 2'b00；读数据 q0_TARGET_AXI_RDATA 不是由逻辑产生，而是由 Efinix JTAG 调试核 VIO 的 256 位输出探针驱动，其初值按低位在前解码为 ASCII 文本 Ti375: Hello World（后补空格）。同一套调试核还把 PCIe 链路状态（LTSSM、链路状态、PIPE 速率、PMA 就绪）以及 AXI 读写地址、长度、尺寸、写数据与写选通接进 VIO 与 LA 探针，LA 数据深度为 1024。\n\n用法上，主机侧 scripts-driver 提供三种驱动变体：python-script 用 pypci 找到设备后通过 /dev/mem mmap 读写 BAR0；c-code-sysfs 的 pcimem 通过 sysfs 的 resource 文件按字节、半字、字、双字访问；linux-kernel-mod 是一个 GPL 内核模块，加载后对 BAR0 做 ioread32/iowrite32。验证状态方面，本 demo 为官方原样参考物料，工程可编译性、bitstream 功能与 PCIe 链路均以官方发布态为准，catalog 未对 bitstream 做独立复测（无板复测 NOT_RUN）；驱动脚本属外部来源物料，按仓库规则视为不可信输入，使用前须自行评审与验证。顶层模块 top 共 77 个端口，此处只列出时钟、复位、AXI 数据与关键状态信号，同族的握手、奇偶校验、APB 与 JTAG 辅助端口未逐一列出。",
+  "features": [
+    "例化 QUAD_0 PCIe 硬核：x4 通道、Gen4、Endpoint 模式，VID 0x1f7a、DID 0x0100。",
+    "顶层把 PCIe 硬核的 AXI 目标接口实现为最小响应器，写地址、读地址、写数据三路 ready 恒为 1。",
+    "写响应 BVALID 由 WLAST 寄存产生，读响应 RVALID 与 RLAST 由 ARVALID 寄存产生，响应状态固定 2'b00。",
+    "读数据通道 q0_TARGET_AXI_RDATA 由调试核 VIO 的 256 位输出探针驱动，可在调试器中改写返回给主机的数据。",
+    "内置 Efinix JTAG 调试核：1 个 VIO（10 路输入探针加 1 路 256 位输出探针）与 1 个 LA（8 个探针、数据深度 1024）。",
+    "工程自带 PT 接口设计库 peri.xml 与 Interface Designer 生成的 pt.sdc，覆盖 axiclk 等时钟约束。",
+    "随附预构建 .bit/.hex 与三套主机驱动（python、sysfs C 程序、内核模块）读写 BAR0。",
+    "复位与错误通路做最简处理：q0_RESET_ACK 直连 q0_RESET_REQ，q0_USER_AXI_RESET_N 恒为 1，错误输入恒为 0。"
+  ],
+  "interfaces": [
+    {
+      "name": "axiclk",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 硬核 AXI 时钟，来自 PLL pllep 输出，pt.sdc 中 create_clock 周期为 4 ns。"
+    },
+    {
+      "name": "in_user",
+      "direction": "input",
+      "width": 1,
+      "description": "配置控制器（CONFIG_CTRL0）的用户模式状态信号，低电平时把 BVALID、RVALID、RLAST 清零。"
+    },
+    {
+      "name": "q0_RESET_REQ",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 硬核复位请求输入，顶层直接连到 q0_RESET_ACK。"
+    },
+    {
+      "name": "q0_RESET_ACK",
+      "direction": "output",
+      "width": 1,
+      "description": "PCIe 硬核复位应答输出，等于 q0_RESET_REQ。"
+    },
+    {
+      "name": "q0_HOT_RESET_OUT",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 硬核热复位指示输出，接到顶层后未参与逻辑。"
+    },
+    {
+      "name": "q0_LINK_DOWN_RESET_OUT",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 链路断开复位指示，接到顶层后未参与逻辑。"
+    },
+    {
+      "name": "q0_USER_AXI_RESET_N",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 AXI 复位输出（低有效），本设计恒为 1。"
+    },
+    {
+      "name": "q0_TARGET_AXI_AWADDR",
+      "direction": "input",
+      "width": 64,
+      "description": "AXI 目标写地址，接入 LA 与 VIO 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_AWLEN",
+      "direction": "input",
+      "width": 8,
+      "description": "AXI 目标写突发长度，接入 LA 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_AWSIZE",
+      "direction": "input",
+      "width": 3,
+      "description": "AXI 目标写传输尺寸，接入 LA 与 VIO 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_AWVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标写地址有效，接入 LA 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_AWREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标写地址就绪，顶层恒为 1。"
+    },
+    {
+      "name": "q0_TARGET_AXI_WDATA",
+      "direction": "input",
+      "width": 256,
+      "description": "AXI 目标写数据，同时送入 LA 探针与寄存后的 VIO 观察信号。"
+    },
+    {
+      "name": "q0_TARGET_AXI_WSTRB",
+      "direction": "input",
+      "width": 32,
+      "description": "AXI 目标写字节选通，接入 LA 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_WLAST",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标写突发最后一拍，接入 LA 探针并寄存为 BVALID。"
+    },
+    {
+      "name": "q0_TARGET_AXI_WVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标写数据有效，接入 LA 探针并用于采样写数据。"
+    },
+    {
+      "name": "q0_TARGET_AXI_WREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标写数据就绪，顶层恒为 1。"
+    },
+    {
+      "name": "q0_TARGET_AXI_BVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标写响应有效，由 WLAST 寄存产生。"
+    },
+    {
+      "name": "q0_TARGET_AXI_BRESP",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI 目标写响应状态，固定为 2'b00。"
+    },
+    {
+      "name": "q0_TARGET_AXI_BREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标写响应就绪输入。"
+    },
+    {
+      "name": "q0_TARGET_AXI_ARADDR",
+      "direction": "input",
+      "width": 64,
+      "description": "AXI 目标读地址，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_ARLEN",
+      "direction": "input",
+      "width": 8,
+      "description": "AXI 目标读突发长度，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_ARSIZE",
+      "direction": "input",
+      "width": 3,
+      "description": "AXI 目标读传输尺寸，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_TARGET_AXI_ARVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标读地址有效，寄存后产生 RVALID 与 RLAST。"
+    },
+    {
+      "name": "q0_TARGET_AXI_ARREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标读地址就绪，顶层恒为 1。"
+    },
+    {
+      "name": "q0_TARGET_AXI_RDATA",
+      "direction": "output",
+      "width": 256,
+      "description": "AXI 目标读数据，由调试核 VIO 的 256 位输出探针驱动，初值为 ASCII 文本 Ti375: Hello World。"
+    },
+    {
+      "name": "q0_TARGET_AXI_RVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标读响应有效，由 ARVALID 寄存产生。"
+    },
+    {
+      "name": "q0_TARGET_AXI_RLAST",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 目标读突发最后一拍，由 ARVALID 寄存产生。"
+    },
+    {
+      "name": "q0_TARGET_AXI_RRESP",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI 目标读响应状态，固定为 2'b00。"
+    },
+    {
+      "name": "q0_TARGET_AXI_RREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 目标读响应就绪输入。"
+    },
+    {
+      "name": "q0_LTSSM_STATE",
+      "direction": "input",
+      "width": 6,
+      "description": "PCIe 链路 LTSSM 状态，接入 VIO 探针用于观察链路训练过程。"
+    },
+    {
+      "name": "q0_LINK_STATUS",
+      "direction": "input",
+      "width": 2,
+      "description": "PCIe 链路状态，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_PIPE_P00_RATE",
+      "direction": "input",
+      "width": 2,
+      "description": "PIPE P00 通道速率指示，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_PMA_CMN_READY",
+      "direction": "input",
+      "width": 1,
+      "description": "PMA 公共模块就绪指示，接入 VIO 探针。"
+    },
+    {
+      "name": "q0_FUNCTION_STATUS",
+      "direction": "input",
+      "width": 16,
+      "description": "PCIe 功能状态输入，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_PCIE_MAX_PAYLOAD_SIZE",
+      "direction": "input",
+      "width": 3,
+      "description": "协商后的最大负载尺寸指示，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_PCIE_MAX_READ_REQ_SIZE",
+      "direction": "input",
+      "width": 3,
+      "description": "协商后的最大读请求尺寸指示，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_CORRECTABLE_ERROR_OUT",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 可纠正错误指示输入，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_NON_FATAL_ERROR_OUT",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 非致命错误指示输入，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_FATAL_ERROR_OUT",
+      "direction": "input",
+      "width": 1,
+      "description": "PCIe 致命错误指示输入，顶层未参与逻辑。"
+    },
+    {
+      "name": "q0_CORRECTABLE_ERROR_IN",
+      "direction": "output",
+      "width": 1,
+      "description": "PCIe 可纠正错误输入端，顶层恒为 0。"
+    },
+    {
+      "name": "q0_UNCORRECTABLE_ERROR_IN",
+      "direction": "output",
+      "width": 1,
+      "description": "PCIe 不可纠正错误输入端，顶层恒为 0。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 时钟，接入 Efinix 调试核 edb_top，调试核其余扫描端口未逐一列出。"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 数据输入，接入调试核。"
+    },
+    {
+      "name": "jtag_inst1_TMS",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 模式选择，接入调试核。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 JTAG 数据输出，由调试核驱动。"
+    }
+  ],
+  "id": "tj375n1156x_oob"
+}

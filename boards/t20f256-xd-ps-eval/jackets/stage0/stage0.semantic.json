@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "T20F256 评估板 stage0 骨架工程：24 位计数器驱动单颗 LED 闪烁，用于打通工具链链路",
+  "introduction": "stage0 是 EvoVerse SDK 为 t20f256-xd-ps-eval 独立评估板（Trion T20F256，timing model C4）生成的最小可运行骨架工程：一个 LED 闪烁设计，只占用时钟、复位、LED 三类骨架信号，用于在上手阶段打通工程生成、综合、布局布线、烧录、板上观察的完整链路。目录内全部文件由 SDK 从板卡 pin map 生成，不应手工编辑。\n\nrtl/top.v 的顶层 t20f256_xd_ps_eval_stage0 为单时钟域逻辑：24 位计数器 cnt 在 clk_50m 上升沿递增，arst_n 为低时清零（RTL 敏感列表只含时钟上升沿，属同步清零），计数器最高位 cnt[23] 直接驱动 led_user，50 MHz 下完整闪烁周期约 0.34 s。设计无 PLL、无 IP 依赖。\n\n验证状态：目录内附带 Efinity 编译产物（outflow 下的 .bit、.hex 等）与工程快照 t20f256-xd-ps-eval-stage0.xml；md 给出的验收标准是烧录上电后用户 LED 以约 0.34 s 周期闪烁，未声明硬件验证结论，条目内也没有仿真目录。",
+  "features": [
+    "最小骨架：顶层只有 clk_50m、arst_n、led_user 三个信号",
+    "24 位计数器 cnt 的最高位 cnt[23] 直驱 LED，50 MHz 下闪烁周期约 0.34 s",
+    "单时钟域、无 PLL、无 IP 依赖，适合复核工具链与板卡健康状态",
+    "pins.isf 由板卡 pin map 生成：H13、A4、T8，3.3 V LVTTL/LVCMOS，7 个 bank 均 3.3 V",
+    "sdc 只声明主时钟 create_clock -name clk_50m -period 20.000",
+    "Efinity 2026.1 工程快照，unified_flow=true，顶层 t20f256_xd_ps_eval_stage0"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "50 MHz 系统时钟输入；管脚 H13，3.3 V LVTTL/LVCMOS；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效复位，接板上复位按键；管脚 A4，3.3 V LVTTL/LVCMOS；RTL 中在 clk_50m 上升沿采样清零计数器"
+    },
+    {
+      "name": "led_user",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 LED 驱动，由计数器最高位 cnt[23] 直接驱动；管脚 T8，3.3 V LVTTL/LVCMOS"
+    }
+  ],
+  "id": "stage0"
+}

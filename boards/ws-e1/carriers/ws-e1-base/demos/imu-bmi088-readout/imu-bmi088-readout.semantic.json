@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "Sapphire RISC-V 软核经 I2C 读取 BMI088 六轴 IMU，换算后 UART 周期打印。",
+  "introduction": "这个 demo 在 WS-E1 Base 载板上用 Sapphire RISC-V 软核经 I2C0 读取板载 Bosch BMI088 六轴 IMU（加速度计加陀螺仪），把原始值换算成 mg 与 mdps 后经 UART0 周期打印，是软核加 I2C 传感器集成的最小完整样例。FPGA 侧只有标准 SoC 顶层 top_soc，业务逻辑全部在 C 代码里，换传感器只需改软件。器件为 Titanium TJ180A484S（timing model C4），工程入口是 soc.xml，IP 实例名 soc，软件树在 embedded_sw/soc/，主程序是 i2cMasterDemo 的 main.c。\n\n硬件上，Interface Designer 配置了 main_pll（50MHz 参考，输出 io_systemClk）、用户 JTAG（JTAG_USER1）、I2C0 的 SCL 与 SDA（GPIOR_N_37 与 GPIOR_P_37，1.8V LVCMOS 双向，开漏由 writeEnable 取反实现，引脚未启用内部上拉）、SPI0 四线、UART0 收发，以及一组 LVDS 接收加 pll_inst2（Si5338 156.25MHz，README 说明属模板残留、非本 demo 必需）。I2C0 是本 demo 唯一必需的外设通路。\n\n软件流程是：I2C 以 100kHz 初始化，先读加速度计（0x18）与陀螺仪（0x68）的 CHIP_ID 校验（期望 0x1E 与 0x0F），不符则打印传感器异常并死循环；通过后按先加速度计后陀螺仪的顺序配置量程与带宽，然后每 200ms 读一次六轴原始值并打印。验证状态方面，工程 XML 记录 last_run_state=pass、last_run_flow=bitstream，但目录内未随附 bitstream，也没有板上或串口验证记录，README 描述的串口输出与静止 Z 轴读数属预期而非入库证据。顶层 top_soc 共 31 个端口，此处全部列出。",
+  "features": [
+    "Sapphire SoC 软核（实例名 soc）提供 UART0、SPI0、I2C0、4 位 GPIO0 与 JTAG_USER1 调试接口。",
+    "I2C0 走 GPIOR_N_37（SCL）与 GPIOR_P_37（SDA），1.8V LVCMOS 双向，由 writeEnable 取反实现开漏。",
+    "软件以 100kHz 初始化 I2C，先读 0x18/0x68 的 CHIP_ID 校验 0x1E 与 0x0F，不符即打印异常并死循环。",
+    "初始化按先加速度计后陀螺仪顺序：加速度计 ±2g / 25Hz，陀螺仪 ±250°/s / 25Hz。",
+    "主循环每 200ms 读六轴原始值并经 UART0 打印 ACC 三轴 mg 与 GYRO 三轴 mdps。",
+    "换算系数写在 main.c：加速度 raw*6000/32768 得 mg，陀螺仪 raw*250000/32768 得 mdps。",
+    "main_pll 以 50MHz 参考产生 io_systemClk，SDC 约束 10.0 ns 并与 JTAG 时钟设为互斥组。",
+    "Si5338 相关 LVDS 接收与 pll_inst2 为模板残留，README 说明可从 peri 删除而不影响 IMU 功能。"
+  ],
+  "interfaces": [
+    {
+      "name": "io_systemClk",
+      "direction": "input",
+      "width": 1,
+      "description": "SoC 系统时钟，由 main_pll 输出，constraints.sdc 约束周期 10.0 ns。"
+    },
+    {
+      "name": "systemClk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "main_pll 锁定指示，取反后作为 SoC 的异步复位输入。"
+    },
+    {
+      "name": "systemClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "main_pll 复位输出（低有效），顶层固定为 1。"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "外部异步复位输入（低有效），经 reset_synchronizer 同步为 io_asyncResetn，顶层未将其接入 SoC。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 SCL 输出数据，对应引脚 GPIOR_N_37，1.8V LVCMOS。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 SCL 输出使能，等于 scl_write 取反，实现开漏驱动。"
+    },
+    {
+      "name": "system_i2c_0_io_scl_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 SCL 输入回读，连接 BMI088 的 SCL。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 SDA 输出数据，对应引脚 GPIOR_P_37，1.8V LVCMOS。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C0 SDA 输出使能，等于 sda_write 取反，实现开漏驱动。"
+    },
+    {
+      "name": "system_i2c_0_io_sda_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C0 SDA 输入回读，连接 BMI088 的 SDA。"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART0 发送，对应引脚 GPIOR_57，3.3V LVCMOS，输出六轴数据打印。"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART0 接收，对应引脚 GPIOR_61，3.3V LVCMOS。"
+    },
+    {
+      "name": "system_spi_0_io_sclk_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 时钟输出，对应引脚 GPIOB_N_01，1.8V LVCMOS，本 demo 未使用。"
+    },
+    {
+      "name": "system_spi_0_io_ss",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 片选输出，对应引脚 GPIOB_P_08，1.8V LVCMOS，本 demo 未使用。"
+    },
+    {
+      "name": "system_spi_0_io_data_0_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据线 0 输出，对应引脚 GPIOB_P_09，1.8V LVCMOS。"
+    },
+    {
+      "name": "system_spi_0_io_data_0_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据线 0 输出使能。"
+    },
+    {
+      "name": "system_spi_0_io_data_0_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据线 0 输入回读。"
+    },
+    {
+      "name": "system_spi_0_io_data_1_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据线 1 输出，对应引脚 GPIOB_N_09，1.8V LVCMOS。"
+    },
+    {
+      "name": "system_spi_0_io_data_1_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI0 数据线 1 输出使能。"
+    },
+    {
+      "name": "system_spi_0_io_data_1_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI0 数据线 1 输入回读。"
+    },
+    {
+      "name": "system_gpio_0_io_read",
+      "direction": "input",
+      "width": 4,
+      "description": "GPIO0 输入，peri 中未指定引脚。"
+    },
+    {
+      "name": "system_gpio_0_io_write",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出，peri 中未指定引脚。"
+    },
+    {
+      "name": "system_gpio_0_io_writeEnable",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO0 输出使能，peri 中未指定引脚。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 时钟，constraints.sdc 约束周期 100 ns，并与 io_systemClk 设为互斥时钟组。"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 数据输入，接入 SoC 的 jtagCtrl_tdi。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 JTAG 数据输出，由 SoC 驱动。"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 选择，接入 SoC 的 jtagCtrl_enable。"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG CAPTURE，接入 SoC 的 jtagCtrl_capture。"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG SHIFT，接入 SoC 的 jtagCtrl_shift。"
+    },
+    {
+      "name": "si5338_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 锁定指示，仅用于该时钟域计数器的复位。"
+    },
+    {
+      "name": "si5338_pll_clk_156m25",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 输出时钟，RTL 声明为输入，peri 中同时接到 GPIOL_33 的 clkout 引脚，仅驱动一个自由运行计数器。"
+    }
+  ],
+  "id": "imu-bmi088-readout"
+}

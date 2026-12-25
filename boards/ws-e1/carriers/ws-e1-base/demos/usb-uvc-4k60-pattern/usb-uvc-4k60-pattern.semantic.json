@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "FPGA 生成 4K60 YUYV 彩条，经 20 组 LVDS TX 送 FX10 以 UVC 摄像头输出。",
+  "introduction": "这个 demo 由三部分组成：Efinity FPGA 工程、Cypress EZ-USB FX10 固件源码和 OpenOCD 烧录工具树。FPGA 侧在 TJ180A484S（timing model C4）内生成 3840×2160 的 YUYV 彩条，经 LVDS 送入 FX10 的 SIP 口，FX10 以 UVC 1.1 摄像头加 UAC 的形式通过 USB3.2 Gen2 Bulk 上传到 PC。\n\nFPGA 工程入口是 patten_fx10_ency/cam_uvc/cam_uvc.xml，顶层模块为 top，设计文件是 ../src/top.sv 与 ../src/uvc_top_ency.v，约束是 ../sdc/constrain.sdc，工程 ip_info 引用 csi2_hard_mipi_rx、slfifo_buffer、y_data_fifo、uv_data_fifo 四个 IP。top.sv 是明文顶层：它用 6 个 32 位 YUYV 常量（白 0x80ff80ff、黄 0x94ff00ff、蓝 0x1ac8bfc8、绿 0x4aca55ca、粉 0xf3969f96、红 0xff4c544c）加末尾的 0x80008000，按 line_pixel_counter 的六等分阈值拼成 512 位 axis_data；计数器在 axis_ready 与 axis_en 同时有效时递增，计到 3840*2/64-1 即 119 后归零，也就是每行 120 个 512 位 beat、每 beat 32 个 YUYV 像素。axis_valid 直接等于 axis_ready，axis_clk 取 clk_100m，axis_rst 为 pll_all_locked 取反（异步复位、无同步释放）。top.sv 还用 localparam DELAY_TIME 等于 100000000*3 生成约 3 秒的 dly_cnt 延时，把 pll_all_locked 与 dly_rstn 相与后作为 uvc_top_ency 的 rstn_100m 与 fx10_gpif_lvds_pclk_reset_n。pll0_rstn、pll1_rstn、pll_ddr_rstn 三个端口在 RTL 中恒为 1。\n\nuvc_top_ency.v 是 Verific 导出的网表（注释标注 EFINITY_VERSION 2025.2.288.3.8，并带有原开发路径 D:\\J\\Jinchen\\board\\TJ180A484\\demo\\fx10\\patten_fx10_ency\\src\\uvc_top.sv），端口声明可读：除 SPI、GPIF 与 LVDS 端口外，还有 axis_clk、axis_rst、axis_en_o、axis_valid_i、axis_ready_o 与 512 位的 axis_data_i。网表内部不可审查，检索不到 slfifo_buffer、y_data_fifo、uv_data_fifo 或 csi2_hard_mipi_rx 的实例名，因此 README 所述的内部例化关系无法从网表确认。\n\n时钟由 peri.xml 中的三个 PLL 提供。pll0（PLL_TR0）以 GPIOL_06 的 pllin27m 27 MHz 为参考、倍频 1、反馈时钟为 esc_clk（分频 88），据此推得 VCO 约 2376 MHz，输出 esc_clk 27 MHz、fx10_gpif_lvds_sclk 297 MHz、fx10_gpif_lvds_ck 594 MHz、fx10_gpif_lvds_pclk 74.25 MHz。pll1（PLL_TL0）以 50 MHz 为参考、倍频 2、反馈时钟为 clk_100m（分频 27），输出 100 MHz。pll_ddr（PLL_TL2）以 33.33 MHz 为参考、倍频 4、反馈时钟为 ddr_clk（分频 29），输出 ddr_clk 与 pll_ddr_ref，但 RTL 中没有这两个时钟的端口，锁定信号名 ddr_pll_lock 也不在顶层端口里，属于残留配置。\n\nLVDS 发送在 peri.xml 中共 20 组 TX 实例：fx10_gpif_lvds0 与 fx10_gpif_lvds1 各有 ctrl、data0 至 data7 与 pclk，README 写的 18 组与实际不符。数据组使用 fx10_gpif_lvds_sclk 作快时钟、fx10_gpif_lvds_pclk 作慢时钟，is_half_rate 为 true、is_serial 为 true、serial_width 为 8，diff_type 为 lvds，vod 为 large，pre_emphasis 为 medium high，delay 为 30；pclk 组用 fx10_gpif_lvds_ck 作快慢时钟、mode 为 clkout、is_serial 为 false。GPIOL_26 的 gpif_clk_ref 与 GPIOL_32 的 ddr_clk_ref 是 PLL 参考输入。\n\n约束文件 constrain.sdc 只有 7 行：create_clock 分别为 S_AXI_CPU_ACLK 10.0、fx10_gpif_lvds_pclk 13.333、axi_m0_clk 6.25、axi_m1_clk 6.25、csi_cfg_clk 10.0、mipi_pclk 6.25，并有一条 set_clock_groups -exclusive。这些 create_clock 都没有 get_ports，是不绑定端口的虚拟时钟；其中 S_AXI_CPU_ACLK、axi_m0_clk、axi_m1_clk、csi_cfg_clk、mipi_pclk 在 top.sv 中不存在，而顶层实际使用的 clk_100m 没有任何时钟约束。fx10_gpif_lvds_pclk 约束为 75 MHz，与 peri 推得的 74.25 MHz 有约 1% 偏差。\n\nFX10 固件在 fx10_fw/fx3g2_uvc，Makefile 在未启用 LPBK_EN 时的默认值是 LVDS_LB_EN 0、LVCMOS_EN 0、LVCMOS_DDR_EN 1、PORT1_EN 0、INMD_EN 0、WL_EN 1、PORT0_THREAD_INTLV 1、PTM_ENABLE 0、CY_VENDOR_IF_EN 0、AUDIO_IF_EN 1、STEREO_ENABLE 0、FORCE_USBHS 0，并定义 BCLK__BUS_CLK__HZ 为 75000000。cy_usb_uvc_device.h 中 UVC 头最大 32 字节，3840×2160 模式每帧 269 个 61440 字节的满缓冲，另定义 640×480 与 1280×720 的缓冲数。OpenOCD 目录提供 bin/download.bat 与 KitProg3 相关的脚本和 flm 烧录算法。\n\n验证状态方面，工程 XML 记录 last_run_state 为 pass、last_run_flow 为 bitstream，但目录内没有 bitstream、hex 或综合布局布线产物，也没有板上或 PC 端验证记录。工程 XML 的 unified_flow 为 false，inter_file 的 name 为空字符串；XML 记录的版本是 2026.1.132.1.15，README 与网表注释记录的是 2025.2.288.3.8。顶层 top 共 91 个端口（23 输入、68 输出），此处列出时钟、PLL 复位与锁定、SPI、GPIF 握手以及每通道 LVDS 的时钟、控制、数据、使能与复位代表端口；fx10_gpif_m 的 6 个握手端口与 fx10_gpif_lvds1_ctl0 至 ctl6 在 peri.xml 中没有 GPIO 绑定。",
+  "features": [
+    "top.sv 用 6 段彩条常量拼 512 位 AXIS 数据，每行 120 个 beat。",
+    "AXIS 数据送入加密网表 uvc_top_ency，由它完成缓存、流控与 LVDS 发送。",
+    "peri.xml 配置 20 组 LVDS TX，8:1 串化，VOD large、预加重 medium high。",
+    "pll0 以 27 MHz 为参考产生 74.25 MHz pclk 与 297 MHz 串化时钟。",
+    "pll1 以 50 MHz 为参考产生 clk_100m，top.sv 用它驱动彩条与 3 秒延时。",
+    "FX10 固件默认 LVDS、WideLink、关闭元数据插入并开启音频接口。",
+    "UVC 每 61440 字节视频数据加 32 字节头，3840×2160 共 269 个满缓冲。",
+    "GPIF 握手与 lvds1 的 7 个 ctl 输入在 peri.xml 中没有 GPIO 绑定。"
+  ],
+  "interfaces": [
+    {
+      "name": "fx10_gpif_lvds_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "top.sv 声明为输入并送入 uvc_top_ency；peri.xml 中是 pll0 的输出时钟（分频 32），SDC 约束 13.333 ns。"
+    },
+    {
+      "name": "clk_100m",
+      "direction": "input",
+      "width": 1,
+      "description": "top.sv 声明为输入并作 axis_clk；peri.xml 中是 pll1 的输出时钟（分频 27），SDC 中没有约束。"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll0 锁定指示，与 pll1_locked 相与得到 pll_all_locked。"
+    },
+    {
+      "name": "pll1_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll1 锁定指示，与 pll0_locked 相与得到 pll_all_locked。"
+    },
+    {
+      "name": "pll0_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll0 的复位脚，RTL 中恒为 1。"
+    },
+    {
+      "name": "pll1_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll1 的复位脚，RTL 中恒为 1。"
+    },
+    {
+      "name": "pll_ddr_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll_ddr 的复位脚，RTL 中恒为 1；pll_ddr 的输出与锁定信号在顶层没有端口。"
+    },
+    {
+      "name": "fx10_spi_sck",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 时钟输入，peri 中接 GPIOB_P_00（1.8 V）。"
+    },
+    {
+      "name": "fx10_spi_csn",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 片选输入，peri 中接 GPIOB_P_01（1.8 V）。"
+    },
+    {
+      "name": "fx10_spi_mosi",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 数据输入，peri 中接 GPIOR_N_17（1.8 V）。"
+    },
+    {
+      "name": "fx10_spi_miso",
+      "direction": "output",
+      "width": 1,
+      "description": "FX10 SPI 数据输出，peri 中接 GPIOR_P_17（1.8 V）。"
+    },
+    {
+      "name": "fx10_gpif_m_oe_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "GPIF 从机握手输出，注释标为复位引脚、低有效；peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_m_pktend_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "GPIF 包结束输出，peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_m_addr_o",
+      "direction": "output",
+      "width": 2,
+      "description": "GPIF 地址输出，peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_m_rd_req_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "GPIF 从机读请求输出，peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_m_full_flag_i",
+      "direction": "input",
+      "width": 1,
+      "description": "GPIF DMA 满标志输入，peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_m_par_flag_i",
+      "direction": "input",
+      "width": 1,
+      "description": "GPIF DMA 部分标志输入，peri.xml 中没有 GPIO 绑定。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pclk_data",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 0 的 LVDS 时钟输出总线，peri 中对应 fx10_gpif_lvds0_pclk（GPIOT_PN_15）。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pctrl",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 0 的 LVDS 控制输出总线，peri 中对应 fx10_gpif_lvds0_ctrl（GPIOT_PN_20）。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pdata0",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 0 的第 0 组 LVDS 数据输出，peri 中对应 fx10_gpif_lvds0_data0（GPIOT_PN_11）；pdata1 至 pdata7 同为 8 位。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pclk_data",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 1 的 LVDS 时钟输出总线，peri 中对应 fx10_gpif_lvds1_pclk（GPIOR_PN_25）。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pctrl",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 1 的 LVDS 控制输出总线，peri 中对应 fx10_gpif_lvds1_ctrl（GPIOR_PN_16）。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pdata7",
+      "direction": "output",
+      "width": 8,
+      "description": "通道 1 的第 7 组 LVDS 数据输出，peri 中对应 fx10_gpif_lvds1_data7（GPIOR_PN_19）；pdata0 至 pdata6 同为 8 位。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_ctl0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 的 LVDS 控制输入，peri 中接 GPIOT_P_24（1.8 V）；ctl1 至 ctl6 分别接 GPIOT_N_24、GPIOT_P_25、GPIOT_N_25、GPIOT_P_26、GPIOT_N_26、GPIOT_P_27。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_ctl0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 1 的 LVDS 控制输入，top.sv 中 ctl0 至 ctl6 共 7 个，peri.xml 中没有对应 GPIO。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_clk_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 时钟组的输出使能，peri 中对应 OE 引脚；同通道还有 ctrl_oe 与 data0_oe 至 data7_oe。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_data7_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 1 第 7 组数据的输出使能，peri 中对应 fx10_gpif_lvds1_data7_oe；同通道还有 clk_oe、ctrl_oe 与 data0_oe 至 data6_oe。"
+    },
+    {
+      "name": "fx10_gpif_lvds0_clk_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 时钟组的输出复位，peri 中对应 OUTRST 引脚；同通道还有 ctrl_rst 与 data0_rst 至 data7_rst。"
+    },
+    {
+      "name": "fx10_gpif_lvds1_data7_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 1 第 7 组数据的输出复位，peri 中对应 fx10_gpif_lvds1_data7_rst；同通道还有 clk_rst、ctrl_rst 与 data0_rst 至 data6_rst。"
+    }
+  ],
+  "id": "usb-uvc-4k60-pattern"
+}

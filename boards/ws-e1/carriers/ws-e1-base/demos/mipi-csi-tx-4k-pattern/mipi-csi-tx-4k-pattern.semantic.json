@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "片内生成 3840×2160 YUV422 彩条，经 MIPI DPHY TX 硬核 4 通道发出 CSI-2 流。",
+  "introduction": "这个 demo 在 WS-E1 Base 载板的 TJ180A484S（timing model I3）上验证 MIPI CSI-2 发送链路。顶层 rtl/top.sv 实例化 video_pattern_gen，在 i_sysclk_div2 像素时钟域按 HACT 3840、VACT 2160、HSP 88、HBP 296、HFP 176、VSP 10、VBP 72、VFP 8 的时序生成 vsync/hsync/de 与 64 位像素数据（每个时钟 4 个像素，YUV422 8bit，Y 与 Cb/Cr 各 8 位）。图案共 8 种：8 条彩条、十字线加渐变、水平渐变、垂直渐变、红/绿/蓝纯色、32×32 棋盘格，按 VSYNC 上升沿每 180 帧切换一次，循环回彩条。\n\n像素流送入 mipi_csi_tx_2p5g IP（efx_csi2_tx_top v5.14，配置 NUM_DATA_LANE 4、HS_BYTECLK_MHZ 125、PIXEL_FIFO_DEPTH 2048、FRAME_MODE GENERIC、ENABLE_VCX 0、ENABLE_SKEWCAL_INIT 1），datatype 由顶层参数 DATATYPE 固定为 0x1E，haddr 接 HACT。IP 的 PPI 侧信号经顶层直接连到 MIPI DPHY TX 硬核 mipi_dphy_tx_inst1（MIPI_TX2，ops_type tx，data_width 16，phy_bandwidth 2370 Mbps，ssc 关闭，clock lane 2，数据 lane 0/1/3/4 使能），TX_WORD_VALID_HS_LANx 取 IP 输出的 TxReqValidHSx[1]。\n\n时钟来自三个 PLL：pll_inst2（PLL_BL0，参考 clk_27m 27 MHz）输出 i_fb_clk 与 i_sysclk_div2；mipi_tx_pll（PLL_BL2，参考 i_fb_50m 50 MHz）输出 mipi_rx_cfg_clk、dphy_byte_clk、dbg_clk 与 CLK_5M；pll_inst3（PLL_TL0，外部参考 50 MHz）输出 i_fb_50m、esc_clk 与 mipi_ref_clk。reset_ctrl（NUM_RST 6、CYCLE 2、IN_RST_ACTIVE 6'b000000、OUT_RST_ACTIVE 6'b101010）为 i_fb_clk、esc_clk、mipi_dphy_tx_pclk 三个时钟域各生成一对高有效与低有效的同步复位。顶层把 i_arstn 内部固定为 1，因此 DPHY TX 的 RESET_N 与三个 PLL 复位输出恒为高。\n\n验证状态方面，工程 XML 记录 last_run_state=pass、last_run_flow=bitstream（active 配置模式），但目录内没有 bitstream 或 hex 产物，Debugger 自动例化关闭（auto_instantiation=off，debug_top.v 不在工程文件列表），也没有板上验证记录，因此发送链路是否被接收端正确识别需要自行用采集卡、另一块板或协议分析仪确认。顶层 top 共 61 个端口，此处列出时钟、PLL 锁定与复位、时钟通道以及四条数据通道的 HS 数据/有效/请求/就绪共 37 个，其余 24 个为各通道的 ULPS、LP 请求与 STOPSTATE、SKEW_CAL 状态信号，未逐一列出。",
+  "features": [
+    "video_pattern_gen 按 3840×2160 时序每时钟输出 4 像素共 64 位 YUV422 数据。",
+    "8 种图案（彩条、十字线、水平与垂直渐变、红绿蓝纯色、棋盘格）每 180 帧循环切换。",
+    "mipi_csi_tx_2p5g IP 以 datatype 0x1E 打包 CSI-2，驱动 MIPI_TX2 硬核 4 条数据通道。",
+    "三个 PLL 分别由 27 MHz 与 50 MHz 参考产生像素、字节、配置、ESC 等时钟。",
+    "reset_ctrl 为 i_fb_clk、esc_clk、mipi_dphy_tx_pclk 三个时钟域各生成 2 级同步复位。",
+    "顶层只有 3 个时钟输入 GPIO（clk_27m、clk_50m、mipi2_refclk），无 DDR、无软核、无 MIPI RX。",
+    "LED、irq 与 lcd 复位未声明为顶层端口，AXI-Lite 状态轮询信号在顶层无驱动。",
+    "工程记录 bitstream 流程 pass，但目录内无 bitstream 产物，Debugger 自动例化已关闭。"
+  ],
+  "interfaces": [
+    {
+      "name": "i_fb_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 输出时钟，同时作 mipi_csi_tx_2p5g 的 axi_clk，SDC 约束周期 40 ns。"
+    },
+    {
+      "name": "i_sysclk_div2",
+      "direction": "input",
+      "width": 1,
+      "description": "像素时钟，驱动 video_pattern_gen、led_ctrl 与 IP 的 clk_pixel，SDC 约束周期 6.8 ns。"
+    },
+    {
+      "name": "dphy_byte_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "mipi_tx_pll 输出的 DPHY 字节时钟，SDC 约束周期 4 ns，顶层未在逻辑中使用。"
+    },
+    {
+      "name": "mipi_rx_cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "mipi_tx_pll 输出并作为其反馈时钟，SDC 约束周期 10 ns，顶层未在逻辑中使用。"
+    },
+    {
+      "name": "CLK_5M",
+      "direction": "input",
+      "width": 1,
+      "description": "mipi_tx_pll 输出的 5 MHz 时钟，SDC 约束周期 200 ns，顶层未在逻辑中使用。"
+    },
+    {
+      "name": "pll_mipi_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll_inst2 复位输出，顶层直接赋为常量 1。"
+    },
+    {
+      "name": "pll0_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll_inst3 复位输出，顶层直接赋为常量 1。"
+    },
+    {
+      "name": "pll_byteclk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "mipi_tx_pll 复位输出，顶层直接赋为常量 1。"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst3 锁定指示，参与 pll_locked 相与。"
+    },
+    {
+      "name": "pll_mipi_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 锁定指示，参与 pll_locked 相与。"
+    },
+    {
+      "name": "pll_byteclk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "mipi_tx_pll 锁定指示，参与 pll_locked 相与。"
+    },
+    {
+      "name": "mipi_dphy_tx_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX 硬核输出的 HS 字时钟，接 IP 的 clk_byte_HS，SDC 约束周期 6.4 ns。"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX 硬核的 ESC 时钟，接 IP 的 clk_esc，SDC 约束周期 50 ns。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_UNLOCK",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX 硬核 PLL 失锁指示，顶层端口未在逻辑中使用。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_RESET_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX 异步复位（低有效），顶层赋为常量 1。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_SSC_EN",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX 扩频使能，顶层固定赋 0，与 peri 中 ssc_enable=false 一致。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_STOPSTATE_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道 STOPSTATE 状态，接 IP 的 TxStopStateC。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道 HS 发送请求，来自 IP 的 TxRequestHSc。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_CLK",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道进入 ULPS 请求，来自 IP 的 TxUlpsClk。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_EXIT",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道退出 ULPS 请求，来自 IP 的 TxUlpsExitClk。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_ACTIVE_CLK_NOT",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道 ULPS 激活状态（低有效），接 IP 的 TxUlpsActiveClkNot。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_HS_LAN0",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 0 的 HS 发送数据，来自 IP 的 TxDataHS0。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_HS_LAN1",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 1 的 HS 发送数据，来自 IP 的 TxDataHS1。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_HS_LAN2",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 2 的 HS 发送数据，来自 IP 的 TxDataHS2。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_HS_LAN3",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 3 的 HS 发送数据，来自 IP 的 TxDataHS3。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_WORD_VALID_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 0 的 HS 字有效，取 IP 的 TxReqValidHS0[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_WORD_VALID_HS_LAN1",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 1 的 HS 字有效，取 IP 的 TxReqValidHS1[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_WORD_VALID_HS_LAN2",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 2 的 HS 字有效，取 IP 的 TxReqValidHS2[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_WORD_VALID_HS_LAN3",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 3 的 HS 字有效，取 IP 的 TxReqValidHS3[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 0 的 HS 发送请求，来自 IP 的 TxRequestHS[0]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS_LAN1",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 1 的 HS 发送请求，来自 IP 的 TxRequestHS[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS_LAN2",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 2 的 HS 发送请求，来自 IP 的 TxRequestHS[2]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS_LAN3",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 3 的 HS 发送请求，来自 IP 的 TxRequestHS[3]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_READY_HS_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 就绪，接 IP 的 TxReadyHS[0]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_READY_HS_LAN1",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 1 的 HS 就绪，接 IP 的 TxReadyHS[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_READY_HS_LAN2",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 2 的 HS 就绪，接 IP 的 TxReadyHS[2]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_READY_HS_LAN3",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 3 的 HS 就绪，接 IP 的 TxReadyHS[3]。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "HACT",
+      "default": "16'd3840",
+      "description": "行有效像素数，传给 video_pattern_gen 并作为 IP 的 haddr 输入。"
+    },
+    {
+      "name": "VACT",
+      "default": "14'd2160",
+      "description": "场有效行数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "HSP",
+      "default": "12'd88",
+      "description": "行同步像素数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "HBP",
+      "default": "12'd296",
+      "description": "行后肩像素数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "HFP",
+      "default": "12'd176",
+      "description": "行前肩像素数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "VSP",
+      "default": "12'd10",
+      "description": "场同步行数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "VBP",
+      "default": "12'd72",
+      "description": "场后肩行数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "VFP",
+      "default": "12'd8",
+      "description": "场前肩行数，传给 video_pattern_gen。"
+    },
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "数据通道数，决定顶层 TxUlpsEsc、TxRequestHS 等向量的位宽。"
+    },
+    {
+      "name": "PIXEL_BIT",
+      "default": "16",
+      "description": "像素位宽参数，顶层逻辑未使用。"
+    },
+    {
+      "name": "PACK_BIT",
+      "default": "64",
+      "description": "打包位宽参数，顶层逻辑未使用。"
+    },
+    {
+      "name": "DATATYPE",
+      "default": "6'h1E",
+      "description": "CSI-2 数据类型，注释标为 YUV422 8bit，送入 IP 的 datatype 端口。"
+    }
+  ],
+  "id": "mipi-csi-tx-4k-pattern"
+}

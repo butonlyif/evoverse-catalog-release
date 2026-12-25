@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 BMI088 六轴 IMU 的 I2C 读取工程，含 SoC 顶层与驱动固件。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP：把 Efinix Sapphire SoC 的 I2C 主机接到板载 BMI088 六轴 IMU，由 RISC-V 软件读出加速度计和陀螺仪数据，是惯性测量与姿态感知类应用的外设驱动参考。硬件侧只有顶层 rtl/top_soc.v 加 SoC on-chip 存储实例和 design_modules.v；SoC 本体不在条目内，只有 rtl/ip/soc/settings.json 这份硬核 IP 配置，标识为 efinixinc.com:soc:efx_soc:3.2.3，需要由 Efinity IP Manager 生成后才能编译。\n\n顶层做三件事。第一，把 SoC 的 I2C 写信号取反得到输出使能，I2C 的 sda 与 scl 都没有直接的三态端口，由外部按 writeEnable、write、read 三根线接总线；第二，用 design_modules.v 里的 reset_synchronizer 把 arst_n 同步到 io_systemClk；第三，用 systemClk_locked 取反作为 SoC 的复位，并输出恒为 1 的 systemClk_rstn。源码里还有两处需要知道：对未声明的信号 FPGA_SI5338_CLK_IN_RX_ENA 赋了 1，但它没有连到任何端口；sys_cnt 与 si5338_cnt 两个 32 位自由计数器只用于时钟监测，不参与功能。design_modules.v 另外带了 apb3_slave、axi4_slave、memory_checker、timer_start、ext_mem、custom_instruction_tea、tiny_encrytion、fd_to_hd_wrapper 等示例模块，本顶层只用到 reset_synchronizer。\n\n固件 fw/bmi088_i2cMasterDemo_main.c 用 0x18 访问加速度计、0x68 访问陀螺仪，读回芯片 ID 0x1E 与 0x0F 校验后初始化，再把陀螺仪原始值换算成毫度每秒并通过 bsp_printf 打印。约束 constraints/constraints.sdc 给 io_systemClk 定义 10 纳秒周期即 100MHz、给 jtag_inst1_TCK 定义 100 纳秒周期即 10MHz，两者设为互斥时钟组，并对 JTAG 与 SPI 端口写了输入输出延迟。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层把 SoC 的 I2C 写信号取反生成 sda 与 scl 的输出使能，I2C 三态由外部按 writeEnable、write、read 接出",
+    "用 design_modules.v 里的 reset_synchronizer 把 arst_n 同步到 io_systemClk，默认 10 级、低有效",
+    "SoC 复位由 systemClk_locked 取反得到，systemClk_rstn 输出恒为 1",
+    "SoC 本体只有硬核 IP 配置 settings.json，需由 Efinity IP Manager 生成后才能编译",
+    "两个 32 位自由计数器分别监测 io_systemClk 与 si5338_pll_clk_156m25，不参与功能逻辑",
+    "固件用 0x18 与 0x68 分别访问加速度计与陀螺仪，校验芯片 ID 0x1E 与 0x0F 后初始化",
+    "固件把陀螺仪原始值换算成毫度每秒并用 bsp_printf 打印读数",
+    "SDC 定义 100MHz 系统时钟与 10MHz JTAG 时钟，两者互斥，并对 JTAG 与 SPI 端口约束输入输出延迟"
+  ],
+  "interfaces": [
+    {
+      "name": "io_systemClk",
+      "direction": "input",
+      "width": 1,
+      "description": "SoC 系统时钟，SDC 约束周期 10 纳秒即 100MHz"
+    },
+    {
+      "name": "systemClk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟锁定指示，取反后作为 SoC 复位"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效异步复位，经 reset_synchronizer 同步到 io_systemClk"
+    },
+    {
+      "name": "systemClk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "复位输出，顶层恒定驱动为 1"
+    },
+    {
+      "name": "si5338_pll_clk_156m25",
+      "direction": "input",
+      "width": 1,
+      "description": "Si5338 输出的 156.25MHz 时钟，只用于时钟监测计数"
+    },
+    {
+      "name": "si5338_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "Si5338 锁定指示，为低时监测计数器清零"
+    },
+    {
+      "name": "system_i2c_0_io_sda_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C SDA 输出使能，等于 SoC 写信号取反"
+    },
+    {
+      "name": "system_i2c_0_io_sda_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C SDA 输出值，接板载 BMI088"
+    },
+    {
+      "name": "system_i2c_0_io_sda_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C SDA 输入值，读回总线电平"
+    },
+    {
+      "name": "system_i2c_0_io_scl_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C SCL 输出使能，等于 SoC 写信号取反"
+    },
+    {
+      "name": "system_i2c_0_io_scl_write",
+      "direction": "output",
+      "width": 1,
+      "description": "I2C SCL 输出值"
+    },
+    {
+      "name": "system_i2c_0_io_scl_read",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C SCL 输入值"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART 发送"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART 接收"
+    },
+    {
+      "name": "system_spi_0_io_sclk_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 时钟输出"
+    },
+    {
+      "name": "system_spi_0_io_data_0_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 数据线 0 输出使能"
+    },
+    {
+      "name": "system_spi_0_io_data_0_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 数据线 0 输出值"
+    },
+    {
+      "name": "system_spi_0_io_data_0_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI 数据线 0 输入值"
+    },
+    {
+      "name": "system_spi_0_io_data_1_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 数据线 1 输出使能"
+    },
+    {
+      "name": "system_spi_0_io_data_1_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 数据线 1 输出值"
+    },
+    {
+      "name": "system_spi_0_io_data_1_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI 数据线 1 输入值"
+    },
+    {
+      "name": "system_spi_0_io_ss",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI 片选输出"
+    },
+    {
+      "name": "system_gpio_0_io_read",
+      "direction": "input",
+      "width": 4,
+      "description": "GPIO 输入总线"
+    },
+    {
+      "name": "system_gpio_0_io_write",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO 输出总线"
+    },
+    {
+      "name": "system_gpio_0_io_writeEnable",
+      "direction": "output",
+      "width": 4,
+      "description": "GPIO 输出使能总线"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 时钟，SDC 约束周期 100 纳秒即 10MHz"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 数据输入"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG 数据输出"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 选择信号，接 SoC 的 jtagCtrl_enable"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 捕获控制"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 移位控制"
+    }
+  ],
+  "id": "bmi088-imu"
+}

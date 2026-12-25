@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "RGMII 千兆 UDP 发送与回显，叠加 MIPI 相机与 RAW10 图案源，RX 通路未测通。",
+  "introduction": "这个 demo 在 WS-E1 模块板加 ws-e1-base 载板的 TJ180A484S（timing model C4）上实现 Triple Speed Ethernet 的 RGMII 千兆 UDP 收发，并把 MIPI 相机与片内 RAW10 图案源作为数据源接入。工程入口是 ws_e1_tse.xml，顶层模块为 rtl/ws_e1_tse.v，设计文件共 21 个（rtl 下 20 个加 ip/myriscv/myriscv_define.vh），IP 为 ip/myriscv（myriscv.v）、ip/mytse（mytse.sv）与 ip/my_csi2_rx（my_csi2_rx.sv）。顶层没有参数表，只 include 了 ip/mytse/mytse_define.svh。\n\n顶层直接例化 18 个模块：myriscv 软核 u_mcu、apb3_2_axi4_lite（ADDR_WTH 10）、reg_apb3（ADDR_WTH 10）、cam_fifo_bank（WIDTH 40、BANK0_DEPTH 131072、BANK1_DEPTH 32768）、cam_udp_pacer（QUADS_PER_PKT 290、FIFO_AW 18）、udp_pat_gen_v2、mac_pat_gen、axi4_st_mux、axi4_st_mux3、mytse 以太网 IP u_tsemac、mac_rx2tx、eth_pkt_fifo（FIFO_DEPTH 4096、FRAME_GUARD 1536）、reset_ctrl（NUM_RST 1）、cam_i2c_init（SYS_FREQ 200000000、I2C_FREQ 50000、MODE_4K 0）、my_csi2_rx、raw_2_axi4st（DTYPE 0x2B、LINE_TOTAL_PIX 1944、LEAD_PIX 6、TRAIL_PIX 18、LINE_SKIP_FIRST 11、LINES 1080）、raw10_pat_src 与 async_fifo（WIDTH 40、DEPTH 32768）。工程文件列表里的 DaulClkFifo.v、i2c_master.sv、imx415_rom.sv 在顶层没有直接例化，header.v 的 include 被注释掉。\n\n时钟来自两个 PLL。pll_0（PLL_TL0）以 GPIOL_26 的 pllref50m 50 MHz 为参考、倍频 1、反馈时钟为 clk_50m（分频 20），VCO 为 1000 MHz，输出 clk_50m 50 MHz、clk_125m 125 MHz、clk_125m_90deg 125 MHz（相位 4 即 90 度）、clk_100m 100 MHz、clk_200m 200 MHz。pll_rgmii（PLL_TR0）以 125 MHz 为参考、倍频 1、反馈时钟为 feedback_clk（分频 22，core 反馈），输出 feedback_clk 与 pll_rgmii_rx_clk，均为 125 MHz；peri.xml 中 rgmii_rxc（GPIOR_P_45）的 conn_type 为 pll_clkin，即 RGMII 接收时钟 pad 直接作为该 PLL 的参考输入。\n\nRGMII 侧在 peri.xml 中是 1.8 V LVCMOS 的 GPIOR 引脚：rgmii_txd[0..3]（GPIOR_P_40、GPIOR_N_40、GPIOR_N_43、GPIOR_P_43）、rgmii_tx_ctl（GPIOR_P_42）、rgmii_txc（GPIOR_N_42）、rgmii_rxd0 至 rgmii_rxd3（GPIOR_P_44、GPIOR_N_44、GPIOR_P_41、GPIOR_N_41）、rgmii_rx_ctl（GPIOR_N_45）、rgmii_rxc（GPIOR_P_45）。TX 侧输出为 HI/LO 双极性 DDIO（ddio_type 为 resync），分别挂在 clk_125m 与 clk_125m_90deg；RX 侧输入也是 HI/LO 双极性（ddio_type 为 pipeline，rgmii_rx_ctl 带 delay 3），采样时钟为 pll_rgmii_rx_clk。顶层注释说明载板没有 ETH 复位网络，因此不导出 phy_rstn。MDIO 侧 phy_mdc（GPIOR_P_35）与 phy_mdio（GPIOR_N_35，input_config 名为 phy_mdi、output_config 名为 phy_mdo、输出使能名为 phy_mdo_en）未加寄存器。\n\n相机侧使用 peri.xml 中的 MIPI_RX2 硬核 dphy_rx2：ops_type 为 rx，data_rate 1782 Mbps，data_width 16，cal_clk_freq 100，byte_clkout_conn_type 为 gclk，使能的数据通道为 lane 4、3、1、0。SDC 对恢复字钟 dphy_rx2_clk_CLKOUT 约束 8.9787 ns（约 111.375 MHz，即 1782 除以 16）。顶层有一组 syn_peri_port 为 0 的硬核端口，包括 clk_100m、clk_200m、dphy_rx2_clk_CLKOUT、dphy_rx2_RESET_N、dphy_rx2_RST0_N、四条通道的 16 位 HS 数据与 VALID、SOTSYNC 与 ERR_SOT 与 ESC 与 LINESTATE 错误、ULPS、STOPSTATE、SYNC、SKEWCAL 等状态。相机 I2C pad 为 cam_1_scl（GPIOL_46）与 cam_1_sda（GPIOL_01），3.3 V、弱上拉、输入输出与使能都挂在 clk_200m 寄存器上，另有 cam_1_en（GPIOL_07）输出。UART0 在 GPIOR_72 与 GPIOR_70。工程没有 DDR，peri.xml 的 ddr_info 为空。\n\n固件在 embedded_sw/sapphire/software/standalone/tseDemo，另有 bootloader 应用。tseDemo 的 main.c 包含 YT8531 PHY 驱动与 ARP、ICMP、IPv4 回显等网络服务，默认开机为网络服务模式（不发流），并支持运行时切换：RAW10 图案模式、递增线速流、图案流、相机 RAW10 直推与停流回网络服务，切换在包边界进行。\n\n约束与状态方面，ws_e1_tse.sdc 的 clk_50m、clk_125m、clk_125m_90deg、pll_rgmii_rx_clk 四条 create_clock 没有 get_ports，属于不绑定端口的虚拟时钟；rgmii_rxc 被用作 set_input_delay 的参考时钟并出现在 set_clock_groups 中，但文件里没有为它定义 create_clock；RX 数据约束引用的是 rgmii_rxd_LO[0] 至 rgmii_rxd_HI[3] 这类总线名，而顶层与 peri.xml 的实际端口名是 rgmii_rxd0_LO、rgmii_rxd0_HI 这类标量名；SDC 头注释提到 DDR 双极性，但本工程没有 DDR。ws_e1_tse.xml 没有 last_run_state 或 last_run_flow 属性，目录内也没有 bitstream、hex 或综合布局布线产物；XML 的 debugger 段把 auto_instantiation 设为 on 并引用 debug_profile.wizard.json，而目录中没有这个文件。清单 ws-e1-tse.md 记录的已知状态是 TX 通路实测通过、RX 通路受 rgmii_rxc 时钟连接限制仍在排查。program.md 的命令与路径属于另一个工程（ws-e1-cam-ddr-csi2 与 ws-e1-cam-4K-1080-60fps-ref），不适用于本 demo。顶层在 SIM_MODE 下会把 apb3_* 提升为端口，在 SOFT_TAP 下改用 io_jtag_* 端口，此处列出的是默认综合形态的端口。",
+  "features": [
+    "顶层例化 myriscv 软核、mytse 以太网 IP 与 my_csi2_rx 相机 IP。",
+    "pll_0 由 50 MHz 参考产生 50、125、125 移相、100、200 MHz 五路时钟。",
+    "RGMII TX 用 clk_125m 与 90 度移相时钟，RX 数据经 pll_rgmii_rx_clk 采样。",
+    "相机链路为 MIPI_RX2 硬核 4 条数据通道，速率 1782 Mbps。",
+    "cam_fifo_bank 与 cam_udp_pacer 把 RAW10 流切成每包 290 个四元组。",
+    "cam_i2c_init 以 200 MHz 主频和 50 kHz 速率初始化 IMX415。",
+    "tseDemo 固件默认网络服务模式，可经 UART 或 UDP 切换图案与相机流。",
+    "SDC 的 RX 数据约束端口名与 RTL 不一致，且 rgmii_rxc 没有 create_clock。"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_0 的输出与反馈时钟（分频 20），SDC 约束 20 ns，驱动软核、APB 桥与 reg_apb3。"
+    },
+    {
+      "name": "clk_125m",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_0 输出（分频 8），SDC 约束 8 ns，作 RGMII TX 数据与控制的寄存器时钟。"
+    },
+    {
+      "name": "pll_rgmii_rx_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_rgmii 输出（分频 22），SDC 约束 8 ns，作 RGMII RX 数据的采样时钟。"
+    },
+    {
+      "name": "pll_0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_0 锁定指示，peri 中 is_bypass_lock 为 true。"
+    },
+    {
+      "name": "pll_rgmii_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_rgmii 锁定指示，peri 中 is_bypass_lock 为 true。"
+    },
+    {
+      "name": "pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll_0 的复位脚输出。"
+    },
+    {
+      "name": "pll_rgmii_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "pll_rgmii 的复位脚输出。"
+    },
+    {
+      "name": "rgmii_txd_HI",
+      "direction": "output",
+      "width": 4,
+      "description": "RGMII 发送数据高半拍，peri 中对应 rgmii_txd[0..3] 的 DDIO HI，寄存器时钟 clk_125m。"
+    },
+    {
+      "name": "rgmii_txd_LO",
+      "direction": "output",
+      "width": 4,
+      "description": "RGMII 发送数据低半拍，peri 中对应 rgmii_txd[0..3] 的 DDIO LO。"
+    },
+    {
+      "name": "rgmii_tx_ctl_HI",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送控制高半拍，peri 中接 GPIOR_P_42，寄存器时钟 clk_125m。"
+    },
+    {
+      "name": "rgmii_tx_ctl_LO",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送控制低半拍，peri 中接 GPIOR_P_42。"
+    },
+    {
+      "name": "rgmii_txc_HI",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送时钟高半拍，peri 中接 GPIOR_N_42，寄存器时钟 clk_125m_90deg。"
+    },
+    {
+      "name": "rgmii_txc_LO",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送时钟低半拍，peri 中接 GPIOR_N_42。"
+    },
+    {
+      "name": "rgmii_rxd0_LO",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收数据 0 低半拍，peri 中接 GPIOR_P_44，pipeline DDIO、采样时钟 pll_rgmii_rx_clk。"
+    },
+    {
+      "name": "rgmii_rxd0_HI",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收数据 0 高半拍，peri 中接 GPIOR_P_44。"
+    },
+    {
+      "name": "rgmii_rxd3_LO",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收数据 3 低半拍，peri 中接 GPIOR_N_41；rgmii_rxd1 与 rgmii_rxd2 同为 HI/LO 成对标量。"
+    },
+    {
+      "name": "rgmii_rxd3_HI",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收数据 3 高半拍，peri 中接 GPIOR_N_41。"
+    },
+    {
+      "name": "rgmii_rx_ctl_LO",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收控制低半拍，peri 中接 GPIOR_N_45，pipeline DDIO、delay 为 3。"
+    },
+    {
+      "name": "rgmii_rx_ctl_HI",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收控制高半拍，peri 中接 GPIOR_N_45。"
+    },
+    {
+      "name": "rgmii_rxc",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收时钟输入，peri 中接 GPIOR_P_45 且 conn_type 为 pll_clkin，作 pll_rgmii 的参考。"
+    },
+    {
+      "name": "phy_mdc",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理口时钟输出，peri 中接 GPIOR_P_35，未寄存。"
+    },
+    {
+      "name": "phy_mdo",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理口数据输出，peri 中为 phy_mdio 的 output_config。"
+    },
+    {
+      "name": "phy_mdo_en",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理口输出使能，peri 中为 phy_mdio 的 output_enable_config。"
+    },
+    {
+      "name": "phy_mdi",
+      "direction": "input",
+      "width": 1,
+      "description": "PHY 管理口数据输入，peri 中为 phy_mdio 的 input_config，未寄存。"
+    },
+    {
+      "name": "clk_100m",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_0 输出（分频 10），syn_peri_port 为 0，SDC 约束 10 ns，用于 DPHY 配置时钟域。"
+    },
+    {
+      "name": "clk_200m",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_0 输出（分频 5），syn_peri_port 为 0，SDC 约束 5 ns，作相机 I2C pad 与 raw_2_axi4st 的时钟。"
+    },
+    {
+      "name": "dphy_rx2_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI_RX2 恢复字钟，SDC 约束 8.9787 ns，经 reset_ctrl 生成 csi_byte_rstn。"
+    },
+    {
+      "name": "dphy_rx2_RESET_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX 复位输出，syn_peri_port 为 0。"
+    },
+    {
+      "name": "dphy_rx2_RST0_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX FIFO 复位输出，syn_peri_port 为 0。"
+    },
+    {
+      "name": "dphy_rx2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 0 的 HS 接收数据，syn_peri_port 为 0；LAN1 至 LAN3 同为 16 位。"
+    },
+    {
+      "name": "dphy_rx2_HS_LAN0_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 数据有效；LAN1 至 LAN3 同为 1 位。"
+    },
+    {
+      "name": "dphy_rx2_ERR_SOT_HS_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 SOT 错误状态；LAN1 至 LAN3 与 SOTSYNC、ESC、LINESTATE 错误同为 1 位状态输入。"
+    },
+    {
+      "name": "dphy_rx2_STOPSTATE_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道 STOPSTATE 状态输入，syn_peri_port 为 0。"
+    },
+    {
+      "name": "cam_1_en",
+      "direction": "output",
+      "width": 1,
+      "description": "相机使能输出，peri 中接 GPIOL_07（3.3 V），未寄存。"
+    },
+    {
+      "name": "cam_1_scl_IN",
+      "direction": "input",
+      "width": 1,
+      "description": "相机 I2C 时钟输入，peri 中接 GPIOL_46，带 clk_200m 输入寄存器与弱上拉。"
+    },
+    {
+      "name": "cam_1_scl_OUT",
+      "direction": "output",
+      "width": 1,
+      "description": "相机 I2C 时钟输出，peri 中接 GPIOL_46，带 clk_200m 输出寄存器。"
+    },
+    {
+      "name": "cam_1_scl_OE",
+      "direction": "output",
+      "width": 1,
+      "description": "相机 I2C 时钟输出使能，peri 中带 clk_200m 寄存器。"
+    },
+    {
+      "name": "cam_1_sda_IN",
+      "direction": "input",
+      "width": 1,
+      "description": "相机 I2C 数据输入，peri 中接 GPIOL_01，带 clk_200m 输入寄存器与弱上拉。"
+    },
+    {
+      "name": "cam_1_sda_OUT",
+      "direction": "output",
+      "width": 1,
+      "description": "相机 I2C 数据输出，peri 中接 GPIOL_01，带 clk_200m 输出寄存器。"
+    },
+    {
+      "name": "cam_1_sda_OE",
+      "direction": "output",
+      "width": 1,
+      "description": "相机 I2C 数据输出使能，peri 中带 clk_200m 寄存器。"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART0 接收，peri 中接 GPIOR_72（3.3 V），未寄存。"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART0 发送，peri 中接 GPIOR_70（3.3 V），未寄存。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 时钟，SDC 约束 100 ns。"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 数据输入。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG USER1 数据输出，SDC 有输出延迟约束。"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 选择，SDC 有输入延迟约束。"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 捕获，SDC 有输入延迟约束。"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 移位，SDC 有输入延迟约束。"
+    },
+    {
+      "name": "jtag_inst1_UPDATE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 更新端口，SDC 注释说明未 bonding 到封装引脚。"
+    },
+    {
+      "name": "jtag_inst1_RESET",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 复位端口，SDC 注释说明未 bonding 到封装引脚。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ADDR_WTH",
+      "default": "10",
+      "description": "apb3_2_axi4_lite 与 reg_apb3 的地址位宽参数，顶层两处例化均设为 10。"
+    },
+    {
+      "name": "WIDTH",
+      "default": "40",
+      "description": "cam_fifo_bank 与 async_fifo 的数据位宽参数，两处例化均设为 40。"
+    },
+    {
+      "name": "BANK0_DEPTH",
+      "default": "131072",
+      "description": "cam_fifo_bank 的 bank0 深度，顶层例化设为 2 的 17 次方。"
+    },
+    {
+      "name": "BANK1_DEPTH",
+      "default": "32768",
+      "description": "cam_fifo_bank 的 bank1 深度，顶层例化设为 2 的 15 次方。"
+    },
+    {
+      "name": "QUADS_PER_PKT",
+      "default": "290",
+      "description": "cam_udp_pacer 每个 UDP 包承载的四元组数。"
+    },
+    {
+      "name": "FIFO_AW",
+      "default": "18",
+      "description": "cam_udp_pacer 的 FIFO 地址位宽，对应 163840 的拼接总深度。"
+    },
+    {
+      "name": "FIFO_DEPTH",
+      "default": "4096",
+      "description": "eth_pkt_fifo 的深度参数。"
+    },
+    {
+      "name": "FRAME_GUARD",
+      "default": "1536",
+      "description": "eth_pkt_fifo 的帧保护参数。"
+    },
+    {
+      "name": "NUM_RST",
+      "default": "1",
+      "description": "reset_ctrl 的复位路数参数，顶层例化 u_cam_rst_byte 设为 1。"
+    },
+    {
+      "name": "SYS_FREQ",
+      "default": "200000000",
+      "description": "cam_i2c_init 的系统时钟频率参数，对应 clk_200m。"
+    },
+    {
+      "name": "I2C_FREQ",
+      "default": "50000",
+      "description": "cam_i2c_init 的 I2C 速率参数，50 kHz。"
+    },
+    {
+      "name": "MODE_4K",
+      "default": "1'b0",
+      "description": "cam_i2c_init 的 4K 模式开关，顶层设为 0，注释说明按 1080p 档 VMAX 4500 即 30 fps。"
+    },
+    {
+      "name": "DTYPE",
+      "default": "6'h2B",
+      "description": "raw_2_axi4st 的数据类型参数，0x2B 即 RAW10。"
+    },
+    {
+      "name": "LINE_TOTAL_PIX",
+      "default": "20'd1944",
+      "description": "raw_2_axi4st 的每行总像素数。"
+    },
+    {
+      "name": "LEAD_PIX",
+      "default": "20'd6",
+      "description": "raw_2_axi4st 的行首像素数。"
+    },
+    {
+      "name": "TRAIL_PIX",
+      "default": "20'd18",
+      "description": "raw_2_axi4st 的行尾像素数。"
+    },
+    {
+      "name": "LINE_SKIP_FIRST",
+      "default": "20'd11",
+      "description": "raw_2_axi4st 跳过的起始行数。"
+    },
+    {
+      "name": "LINES",
+      "default": "20'd1080",
+      "description": "raw_2_axi4st 的有效行数。"
+    },
+    {
+      "name": "DEPTH",
+      "default": "32768",
+      "description": "async_fifo 的深度参数，顶层 u_cap_fifo 例化设为 32768。"
+    }
+  ],
+  "id": "ws-e1-TSE"
+}

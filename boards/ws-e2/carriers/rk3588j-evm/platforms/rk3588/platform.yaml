@@ -1,0 +1,122 @@
+schema_version: '1.0'
+target: rk3588
+board_id: rk3588j-evm
+board_revision: V01
+soc:
+  manufacturer: Rockchip
+  part: RK3588
+ddr:
+  bus_width_bits: 64
+  devices: 2
+  size_state: SCHEMATIC_PART_IDENTITY_8GB
+  topology: '2x LPDDR4X 4GB 32-bit packages: U3800 = CH0 (dies A+B, 数据符号 U3800A + 电源符号 U3800B), U3801 = CH1 (dies C+D, U3801A + U3801B); 每封装双料号行 BWMZCX32H2A-64GI-X (主) | ATL4X8G32M2D-46 (备) (p15 视觉+text layer 2026-12-07); 总线 64-bit, 总容量 8GB'
+  type: lpddr4x
+boot_storage:
+  part: FEMDRW128G-88A19
+  type: eMMC
+debug_uart:
+  instance: UART2
+expected_dtb: ws-e2.dtb
+sources:
+  bsp: rockchip-linux-kernel-6.1
+  environment: rockchip-linux-sdk-org
+optional_peripherals:
+- pcie3.0-x4 (PCIE30 PORT0+PORT1 经模组 TJ375 Q0, 载板 PCIe/M.2/SATA 插槽)
+- pcie2.0 x3 (combo_mux0/1/2, 载板 PCIe/M.2/SATA)
+- typec0/typec1 (USB3 + DP mux Type-C)
+- usb2.0-host0/host1
+- hdmi-tx0/hdmi-tx1/hdmi-rx
+- gmac1-gigabit-ethernet (RTL8111HS); gmac0 经模组 TJ375
+- sata (SATA30 combo)
+- sdmmc0 (TF 卡座 J6)
+- audio (I2S0 + ES8388)
+- 'TJ375 侧: SFP+ x2 / SDI 12G x2 / FMC HPC / EtherCAT LAN9252 / CAN-FD x2 / 载板 eMMC 32GB'
+adapter:
+  id: rk3588
+  min_api_version: '1.2'
+  min_knowledge_version: '2026.11'
+bsp_sources:
+- component: kernel
+  trusted_source_id: rockchip-linux-kernel-6.1
+- component: u-boot
+  trusted_source_id: rockchip-linux-uboot
+carrier: rk3588j-evm
+compatibility_set:
+  id: rk3588-2026.11
+  requirements:
+  - rknpu-0.9
+environment: {}
+environment_requirement:
+  profile_ref: platforms/rk3588/profile.template.json
+  state: REQUIRED
+firmware:
+  boot:
+  - loader
+  - trust
+  - uboot
+  kernel: '6.1'
+  partitions:
+  - uboot
+  - boot
+  - rootfs
+  rootfs: buildroot
+interfaces:
+- combo_mux0-combo_phy
+- combo_mux1-combo_phy
+- combo_mux2-combo_phy
+- emmc-boot_storage
+- gmac0-ethernet
+- gmac1-ethernet
+- hdmi_tx0-display
+- hdmi_tx1-display
+- i2s0-audio
+- mipi_csi0-camera
+- mipi_csi1-camera
+- pcie30-pcie
+- sdmmc0-storage_sd
+- typec_otg0-usb
+- uart2-debug_uart
+- usb2_host0-usb
+- usb2_host1-usb
+platform_builder:
+  bl31: bin/rk35/rk3588_bl31_v1.56.elf
+  bl32: bin/rk35/rk3588_bl32_v1.23.bin
+  br2_external: board-ws-e2
+  bsp_manifest: bsp/manifest.json
+  buildroot_defconfig: ws-e2_rk3588j_defconfig
+  flash_package:
+    entries:
+    - artifact: idbloader.img
+      name: bootloader
+      role: loader
+    - artifact: ws-e2-minimal-parameter.txt
+      name: parameter
+      role: parameter
+    - artifact: u-boot.itb
+      name: uboot
+      partition: uboot
+    - artifact: boot.img
+      name: boot
+      partition: boot
+    - artifact: rootfs.ext4
+      name: rootfs
+      partition: rootfs
+    format: rkaf
+    manufacturer: EvoVerse
+    model: ws-e2-rk3588j-evm
+  image_directory: ws-e2-image
+  layout: bsp/layouts/ws-e2-minimal-parameter.txt
+  parameter_artifact: ws-e2-minimal-parameter.txt
+  rkbin_source: rkbin
+  soc_family: rk3588
+  uboot_defconfig: rk3588_defconfig
+  uboot_source: u-boot
+target_pack:
+  exports:
+  - headers
+  recovery:
+  - maskrom-tool
+verification:
+  gates:
+  - evidence-complete
+  matrix: []

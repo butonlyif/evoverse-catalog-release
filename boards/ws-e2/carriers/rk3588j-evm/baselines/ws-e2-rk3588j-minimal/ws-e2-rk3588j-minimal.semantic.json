@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "baseline",
+  "summary": "RK3588J 最小系统固件基线：四阶段交叉编译 BUILD_READY，未烧录未上板",
+  "introduction": "这是 ws-e2 模组加 rk3588j-evm 载板上 RK3588J 最小系统的第一个 BUILD_READY 固件基线，由 RK3588 Adapter 四阶段交叉编译流水线（uboot、kernel、rootfs、package）在容器 rk3588-toolchain:2026.09 内产出，作为后续 RK3588 工程的官方开发基线。构建身份记录在 baseline.yaml：profile 为 ws-e2-rk3588j-minimal-r1，BSP 为 rockchip-linux 提交 b8f5dda574157e5f4545f5dc86eb967153fda6d7，交叉工具链为 aarch64-linux-gnu，启动引导为 rkbin/bin/rk35/rk3588_spl_v1.14.bin，分区布局为 layouts/ws-e2-minimal-parameter.txt，目标启动设备为 emmc。\n\n包内四个产物为 uboot.img（4194304 字节）、kernel-image（40329728 字节，Linux 6.1 arm64）、board-dtb（179292 字节）、rootfs.ext2（62914560 字节），整体打包为 ws-e2-rk3588j-minimal-firmware.tar.gz（18235134 字节）。2026-12-13 起固件包字节已按轻资产 catalog 原则从仓库退役（bundle.retired 为 true，身份登记保留），需要固件时用 RK3588 Adapter 四阶段流水线按构建身份重新产出，不再从 catalog 归档取包。\n\n验证状态：baseline.yaml 记录 build 为 BUILD_READY，program 与 hardware 均为 NOT_RUN（硬件未到位，未烧录、未上板验证），generated_at 为 2026-09-24。该基线没有 RTL 顶层端口，因此 interfaces 列出的是四个交付产物而不是信号，direction 仅表示该产物由构建流水线产出。",
+  "features": [
+    "四阶段流水线 uboot、kernel、rootfs、package 全部成功，产物哈希已留痕",
+    "交付四个产物：uboot.img、kernel-image（Linux 6.1 arm64）、board-dtb、rootfs.ext2",
+    "构建身份可复现：profile ws-e2-rk3588j-minimal-r1、BSP rockchip-linux b8f5dda5、容器 rk3588-toolchain:2026.09",
+    "目标为 ws-e2 模组加 rk3588j-evm 载板、器件 RK3588J、启动设备 emmc",
+    "固件包字节已退役（bundle.retired 为 true），仅保留身份登记，需按构建身份重新产出",
+    "验证状态 build 为 BUILD_READY，program 与 hardware 均为 NOT_RUN，未烧录未上板"
+  ],
+  "interfaces": [
+    {
+      "name": "uboot.img",
+      "direction": "output",
+      "description": "uboot 阶段产物，包内路径 u-boot/uboot.img，4194304 字节；U-Boot 镜像（TPL 与 SPL 合成）"
+    },
+    {
+      "name": "kernel-image",
+      "direction": "output",
+      "description": "kernel 阶段产物，包内路径 kernel/arch/arm64/boot/Image，40329728 字节；Linux 6.1 arm64 内核"
+    },
+    {
+      "name": "board-dtb",
+      "direction": "output",
+      "description": "kernel 阶段产物，包内路径 .evoverse-scratch/dts/rk3588j-evoverse.dtb，179292 字节；EvoVerse 板级设备树"
+    },
+    {
+      "name": "rootfs.ext2",
+      "direction": "output",
+      "description": "rootfs 阶段产物，包内路径 .evoverse-scratch/buildroot/images/rootfs.ext2，62914560 字节；Buildroot 根文件系统"
+    }
+  ],
+  "id": "ws-e2-rk3588j-minimal"
+}

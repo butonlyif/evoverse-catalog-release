@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "Rockchip RK3588 单板计算机：双千兆网、HDMI、Type-C 与 4GB eMMC 启动",
+  "introduction": "wec-23588 是 Rockchip RK3588 单板计算机（standalone 形态，无载板分层；display_name 为 WEC-23588 (RK3588)，material 1.0.0 / revision v10，status=draft，product_category=soc_single_board）。唯一开发目标是 rk3588（adapter rk3588，器件 Rockchip RK3588，validation_state CONFIRMED，environment_requirement REQUIRED，profile 引用 platforms/rk3588/profile.template.json）。物料权威是整板原理图 WEC-23588-V11.pdf，板级拓扑、接口清单与 pinout 由原理图直接派生，顶层 soc-major-topology.yaml 与 hardware.yaml 是机器可读权威。\n\n关键存储与启动：KLM4G1FETE-B041 eMMC（4 GB，HS400）作启动存储；LPDDR4x 双封装（每封装 32-bit，CH0 为 dies A+B、CH1 为 dies C+D，合计 64-bit 总线），DRAM 器件型号原理图未标注（SCHEMATIC_ONLY_NO_PART_IDENTITY，需 BOM 输入确认）；UART2 为调试串口，默认 1500000 波特。平台物料包含 platform-material.json（standalone，boardId=carrierId=moduleId=wec-23588）、bsp/（manifest.json 记录 superproject 7f42e537 加 4 个锁定组件、rkbin 固定提交 3e288fe8 的 spl/ddr/bl31/bl32 引导 blob 与 GPT 分区布局；bundle 字节以 GitHub Release 资产交付）与 platforms/rk3588/（构建请求、platform.yaml、板级 DTS）；固件链为 loader/trust/uboot 加 kernel 6.1 与 buildroot rootfs，rkaf 烧录包含 idbloader、parameter、uboot、boot、rootfs。\n\n资格边界：候选固件 fw-20261206-wec23588-c1（update.img sha256 f7517e76…）已通过 compile/build 门禁，但未做板上启动验证，资格状态为 UNQUALIFIED_NO_BOOT，本板不携带 boot/hardware PASS 声明。hardware.yaml 中 combo_mux1、combo_mux2、HDMI_TX1、I2S0、MIPI_CSI0、MIPI_CSI1、PCIE30、USB2_HOST0 仍为 UNVERIFIED。",
+  "features": [
+    "单颗 Rockchip RK3588 SoC 的单板形态（standalone，无载板分层），revision v10",
+    "2 个 RJ45 网口：CON1 接 GMAC0、CON2 接 GMAC1，各配 RTL8211F-CG PHY，链路灯由 PHY 驱动",
+    "HDMI_TX0 显示、TF-15X15 microSD 与 Type-C USB3 OTG0（配 IP4294CZ10-TBR）",
+    "J13 连接器同时承载 USB2_HOST1 与 combo_mux0（PCIE20_0/SATA30_0）",
+    "4 GB eMMC（KLM4G1FETE-B041，HS400）作启动存储，UART2 调试串口默认 1500000 波特",
+    "LPDDR4x 双封装合计 64-bit 总线；DRAM 器件型号原理图未标注，需 BOM 确认",
+    "板载 J5 电源键（拉低 RK806 PWRON）、J8 Recovery 键（SARADC，低有效）、电源灯与心跳灯（GPIO3_C6_Heart_LED）",
+    "BSP 契约齐备（superproject 7f42e537、rkbin 引导 blob、GPT 布局），未做板上启动验证"
+  ],
+  "interfaces": [
+    {
+      "name": "CON1（gmac0-ethernet）",
+      "direction": "inout",
+      "description": "RJ45 以太网口，接 RK3588 GMAC0，经 RTL8211F-CG(SW) PHY；链路/活动 LED 由 PHY LED 引脚驱动，非用户 GPIO"
+    },
+    {
+      "name": "CON2（gmac1-ethernet）",
+      "direction": "inout",
+      "description": "RJ45 以太网口，接 RK3588 GMAC1，经 RTL8211F-CG(SW) PHY；链路/活动 LED 由 PHY 驱动"
+    },
+    {
+      "name": "HDMI（hdmi_tx0-display）",
+      "direction": "output",
+      "description": "HDMI 连接器，接 RK3588 HDMI_TX0 显示控制器"
+    },
+    {
+      "name": "TF-15X15（sdmmc0-storage_sd）",
+      "direction": "inout",
+      "description": "microSD 卡座，接 RK3588 SDMMC0 控制器"
+    },
+    {
+      "name": "91-USB01-270（typec_otg0-usb）",
+      "direction": "inout",
+      "description": "USB Type-C 连接器，接 TYPEC0_USB3_OTG0；板上配 IP4294CZ10-TBR 接口器件与 usb18-200s-r 连接器"
+    },
+    {
+      "name": "J13（usb2_host1-usb 与 combo_mux0-combo_phy）",
+      "direction": "inout",
+      "description": "J13 连接器同时承载 USB2_HOST1 与 combo_mux0（PCIE20_0/SATA30_0 复用 PHY）"
+    },
+    {
+      "name": "QFA1201P03AC（uart2-debug_uart）",
+      "direction": "inout",
+      "description": "调试串口连接器，接 RK3588 UART2，默认 1500000 波特"
+    },
+    {
+      "name": "KLM4G1FETE-B041（emmc-boot_storage）",
+      "direction": "inout",
+      "description": "板载 4 GB eMMC（HS400），接 RK3588 EMMC 控制器，作启动存储"
+    },
+    {
+      "name": "LPDDR4x 双封装 DRAM",
+      "direction": "inout",
+      "width": 64,
+      "description": "2 颗 32-bit LPDDR4x 封装，DDR CH0 为 dies A+B、CH1 为 dies C+D，合计 64-bit 总线；器件型号原理图未标注（SCHEMATIC_ONLY_NO_PART_IDENTITY）"
+    },
+    {
+      "name": "DC-044A-25A 与 KF2EDGRM-3.5-2P 电源入口",
+      "direction": "input",
+      "description": "直流电源输入（DC 插座与 2 脚端子），板载 RK806 PMIC 与 RK860-2/RK860-3 核心电供电"
+    },
+    {
+      "name": "MIRCO-SIM-KLB-6P",
+      "direction": "inout",
+      "description": "micro-SIM 卡座（原理图第 26 页）；hardware.yaml 未声明其控制器归属"
+    },
+    {
+      "name": "J5 电源键（btn-pwr）",
+      "direction": "input",
+      "width": 1,
+      "description": "按键经 22R 串阻把 PWR_BUT 短接到 GND，接 RK806-1 PWRON（pin 4）并配 C514 100nF 去抖，按下为低电平开机"
+    },
+    {
+      "name": "J8 Recovery 键（btn-recovery）",
+      "direction": "input",
+      "width": 1,
+      "description": "按键经 R116 22R 把 RECOVERY_KEY 短接到 GND，接 RK3588 SARADC pin 27，R59 10K 上拉至 VCCA_1V8，按下读为低（boot-rom recovery 采样电平）"
+    },
+    {
+      "name": "J7 电源灯与心跳灯",
+      "direction": "output",
+      "width": 2,
+      "description": "LED-A 电源灯在 VCC_3V3 存在时点亮；LED-B 心跳灯由 GPIO3_C6_Heart_LED 经 Q20 SI2302CDS 驱动，高电平点亮"
+    }
+  ],
+  "id": "wec-23588"
+}
