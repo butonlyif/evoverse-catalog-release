@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "WS-E1 LPDDR4x 内存读写比对自测：双 AXI 端口 checker + 6 位 LED 指示。",
+  "introduction": "这是 WS-E1 Base 载板上的纯硬件 LPDDR4x 内存自测工程，没有软核也没有串口。FPGA 内两组独立的 memory_checker 状态机分别通过 DDR 硬核控制器的 AXI target0 与 target1 两个 512 位端口，对板载 LPDDR4x 颗粒做先写后读回比对，结果由 6 位 LED 直接指示，适合作为 DDR 硬核集成与 LPDDR4x 引入的最小参考工程。器件为 Efinix Titanium TJ180A484S（timing model C4），工程根在 bsp/tj180A484_lpddr4_2133M/，顶层模块为 test_ddr_start，RTL 位于 rtl/ 并以相对路径被工程 XML 引用。\n\n工作流程是：上电后先等 sys_pll_lock 与 ddr_pll_lock 同时有效，顶层用 IDLE 到 CFG_START 到 CFG_DONE 的状态机驱动 DDR 启动序列（IDLE 期间 CFG_RST 保持有效、非 IDLE 时 CFG_START 拉高、CFG_SEL 固定为 0 即使用硬核内部配置控制器），配置完成后才释放两路 AXI 复位并启动两个 checker。checker0 覆盖地址 0x000000000 至 0x000201900，checker1 覆盖 0x001000000 至 0x002001900，两者并行执行写地址、写数据、读地址、读回比对，全部完成后给出 done 与 fail 标志。\n\n使用方式是 Efinity 打开 bsp/tj180A484_lpddr4_2133M/mem_test.xml 直接跑 bitstream 流程，bitstream 选项为 active x1、压缩开启并同时产出 .bit 与 .hex。验证状态方面，工程 XML 记录 last_run_state=pass、last_run_flow=bitstream，但目录内没有随附 bitstream 或 hex 产物，也没有板上验证记录，因此可核对的证据只到工程编译这一层。顶层 test_ddr_start 共 91 个端口，此处列出时钟、复位、两路 AXI 的主要通道、LED 与 DDR 配置握手信号，Efinix 专有的 QOS、CACHE、COBUF、APCMD、ALLSTRB、LOCK 等边带信号未逐一列出。",
+  "features": [
+    "纯硬件实现，无软核无串口，两组 memory_checker 并行驱动 DDR 硬核的 AXI target0/target1。",
+    "DDR 硬核 ddr_inst1 配置为 LPDDR4x、2G 密度、x16、单 rank，两个 AXI target 均使能为 512 位。",
+    "启动序列由顶层 FSM 完成：等两路 PLL 锁定后驱动 CFG_RST/CFG_START，等 CFG_DONE 后释放 AXI 复位。",
+    "checker0 覆盖 0x0 至 0x201900，checker1 覆盖 0x1000000 至 0x2001900，逐拍比对读回数据。",
+    "6 位 LED 分层指示结果：led5 配置完成，led4/led3 两路测试完成，led2/led1 单路通过，led0 全通过。",
+    "两个 PLL 分别提供系统/AXI 时钟与 DDR PHY 时钟，参考时钟由 sys_clk_ref 与 ddr_clk_ref 两个 GPIO 输入。",
+    "每个 AXI 时钟域各例化一个 reset 复位桥（CYCLE=10，异步复位同步释放），跨时钟域不复用复位。",
+    "constrain.sdc 只启用两条 4.0 ns 的 AXI 时钟约束，PLL/DDR 接口的 input/output delay 模板仍为注释。"
+  ],
+  "interfaces": [
+    {
+      "name": "o_led",
+      "direction": "output",
+      "width": 6,
+      "description": "板载 6 位 LED 结果指示：bit5 为 DDR 配置完成，bit4/bit3 为 checker0/checker1 完成，bit2/bit1 为各自通过，bit0 为双端口全部通过。"
+    },
+    {
+      "name": "i_sw",
+      "direction": "input",
+      "width": 2,
+      "description": "板载 2 位拨码开关输入，顶层未使用（PLL 复位输出处的 i_sw[0] 连接已被注释）。"
+    },
+    {
+      "name": "i_sys_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟，来自 PLL pll_inst1 的输出时钟 3，驱动顶层配置状态机。"
+    },
+    {
+      "name": "axi0_ACLK",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 硬核 AXI target0 时钟，来自 PLL pll_inst1 输出，constrain.sdc 约束周期 4.0 ns。"
+    },
+    {
+      "name": "axi0_ARESETn",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 复位输出（低有效），等于 DDR 配置完成标志 ddr_cfg_ok。"
+    },
+    {
+      "name": "axi0_AWID",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI target0 写事务 ID，checker 内固定为 0。"
+    },
+    {
+      "name": "axi0_AWADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI target0 写地址，checker0 从 0x000000000 起按 ADDR_OFFSET 递增。"
+    },
+    {
+      "name": "axi0_AWLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI target0 写突发长度，取参数 ALEN（默认 5，即每突发 6 拍）。"
+    },
+    {
+      "name": "axi0_AWSIZE",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI target0 写传输尺寸，取参数 ASIZE（默认 6，即每拍 64 字节）。"
+    },
+    {
+      "name": "axi0_AWBURST",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI target0 写突发类型，checker 在写地址阶段置为 2'b01。"
+    },
+    {
+      "name": "axi0_AWVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 写地址有效。"
+    },
+    {
+      "name": "axi0_AWREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 写地址就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_WDATA",
+      "direction": "output",
+      "width": 512,
+      "description": "AXI target0 写数据，按地址与拍计数拼出的测试图样。"
+    },
+    {
+      "name": "axi0_WSTRB",
+      "direction": "output",
+      "width": 64,
+      "description": "AXI target0 写字节选通，checker 内固定全 1。"
+    },
+    {
+      "name": "axi0_WVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 写数据有效。"
+    },
+    {
+      "name": "axi0_WLAST",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 写突发最后一拍指示。"
+    },
+    {
+      "name": "axi0_WREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 写数据就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_BVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 写响应有效，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_BREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 写响应就绪。"
+    },
+    {
+      "name": "axi0_BRESP",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI target0 写响应状态，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi0_BID",
+      "direction": "input",
+      "width": 6,
+      "description": "AXI target0 写响应 ID，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi0_ARID",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI target0 读事务 ID，checker 内固定为 0。"
+    },
+    {
+      "name": "axi0_ARADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI target0 读地址，与写地址同样从 START_ADDR 起递增。"
+    },
+    {
+      "name": "axi0_ARLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI target0 读突发长度，取参数 ALEN。"
+    },
+    {
+      "name": "axi0_ARSIZE",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI target0 读传输尺寸，取参数 ASIZE。"
+    },
+    {
+      "name": "axi0_ARBURST",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI target0 读突发类型，checker 在读地址阶段置为 2'b01。"
+    },
+    {
+      "name": "axi0_ARVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 读地址有效。"
+    },
+    {
+      "name": "axi0_ARREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 读地址就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_RDATA",
+      "direction": "input",
+      "width": 512,
+      "description": "AXI target0 读数据，checker 逐拍与期望图样比对，不一致时置 fail。"
+    },
+    {
+      "name": "axi0_RVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 读数据有效，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_RLAST",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target0 读突发最后一拍指示，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi0_RREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target0 读数据就绪。"
+    },
+    {
+      "name": "axi0_RRESP",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI target0 读响应状态，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi0_RID",
+      "direction": "input",
+      "width": 6,
+      "description": "AXI target0 读事务 ID，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi1_ACLK",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 硬核 AXI target1 时钟，来自 PLL pll_inst1 输出，constrain.sdc 约束周期 4.0 ns。"
+    },
+    {
+      "name": "axi1_ARESETn",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 复位输出（低有效），等于 DDR 配置完成标志 ddr_cfg_ok。"
+    },
+    {
+      "name": "axi1_AWID",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI target1 写事务 ID，checker 内固定为 0。"
+    },
+    {
+      "name": "axi1_AWADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI target1 写地址，checker1 从 0x001000000 起按 ADDR_OFFSET 递增。"
+    },
+    {
+      "name": "axi1_AWLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI target1 写突发长度，取参数 ALEN。"
+    },
+    {
+      "name": "axi1_AWSIZE",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI target1 写传输尺寸，取参数 ASIZE。"
+    },
+    {
+      "name": "axi1_AWBURST",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI target1 写突发类型，checker 在写地址阶段置为 2'b01。"
+    },
+    {
+      "name": "axi1_AWVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 写地址有效。"
+    },
+    {
+      "name": "axi1_AWREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 写地址就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_WDATA",
+      "direction": "output",
+      "width": 512,
+      "description": "AXI target1 写数据，按地址与拍计数拼出的测试图样。"
+    },
+    {
+      "name": "axi1_WSTRB",
+      "direction": "output",
+      "width": 64,
+      "description": "AXI target1 写字节选通，checker 内固定全 1。"
+    },
+    {
+      "name": "axi1_WVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 写数据有效。"
+    },
+    {
+      "name": "axi1_WLAST",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 写突发最后一拍指示。"
+    },
+    {
+      "name": "axi1_WREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 写数据就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_BVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 写响应有效，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_BREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 写响应就绪。"
+    },
+    {
+      "name": "axi1_BRESP",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI target1 写响应状态，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi1_BID",
+      "direction": "input",
+      "width": 6,
+      "description": "AXI target1 写响应 ID，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi1_ARID",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI target1 读事务 ID，checker 内固定为 0。"
+    },
+    {
+      "name": "axi1_ARADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI target1 读地址，与写地址同样从 START_ADDR 起递增。"
+    },
+    {
+      "name": "axi1_ARLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI target1 读突发长度，取参数 ALEN。"
+    },
+    {
+      "name": "axi1_ARSIZE",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI target1 读传输尺寸，取参数 ASIZE。"
+    },
+    {
+      "name": "axi1_ARBURST",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI target1 读突发类型，checker 在读地址阶段置为 2'b01。"
+    },
+    {
+      "name": "axi1_ARVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 读地址有效。"
+    },
+    {
+      "name": "axi1_ARREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 读地址就绪，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_RDATA",
+      "direction": "input",
+      "width": 512,
+      "description": "AXI target1 读数据，checker 逐拍与期望图样比对，不一致时置 fail。"
+    },
+    {
+      "name": "axi1_RVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 读数据有效，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_RLAST",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI target1 读突发最后一拍指示，来自 DDR 硬核。"
+    },
+    {
+      "name": "axi1_RREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI target1 读数据就绪。"
+    },
+    {
+      "name": "axi1_RRESP",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI target1 读响应状态，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "axi1_RID",
+      "direction": "input",
+      "width": 6,
+      "description": "AXI target1 读事务 ID，来自 DDR 硬核，顶层未使用。"
+    },
+    {
+      "name": "ddr_inst_CFG_RST",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 硬核配置控制器复位（高有效），顶层在启动状态机处于 IDLE 期间保持有效。"
+    },
+    {
+      "name": "ddr_inst_CFG_START",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 硬核配置控制器启动信号，状态机离开 IDLE 后拉高。"
+    },
+    {
+      "name": "ddr_inst_CFG_DONE",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 硬核配置完成指示，状态机据此进入 CFG_DONE 并点亮 led5。"
+    },
+    {
+      "name": "ddr_inst_CFG_SEL",
+      "direction": "output",
+      "width": 1,
+      "description": "配置源选择，固定为 0，即使用硬核内部配置控制器。"
+    },
+    {
+      "name": "sys_pll_lock",
+      "direction": "input",
+      "width": 1,
+      "description": "系统 PLL pll_inst1 锁定指示，与 ddr_pll_lock 相与后作为顶层异步复位。"
+    },
+    {
+      "name": "ddr_pll_lock",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR PLL pll_inst2 锁定指示，与 sys_pll_lock 相与后作为顶层异步复位。"
+    },
+    {
+      "name": "sys_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "系统 PLL 复位输出（低有效），顶层固定为 1。"
+    },
+    {
+      "name": "ddr_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR PLL 复位输出（低有效），顶层固定为 1。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ALEN",
+      "default": "5",
+      "description": "memory_checker 的突发长度参数，写地址与读地址的 awlen/arlen 取该值，即每突发 6 拍。"
+    },
+    {
+      "name": "ASIZE",
+      "default": "6",
+      "description": "memory_checker 的传输尺寸参数，awsize/arsize 取该值，即每拍 64 字节。"
+    },
+    {
+      "name": "START_ADDR",
+      "default": "33'h000000000",
+      "description": "memory_checker 的起始地址；顶层 checker0 保持默认，checker1 覆盖为 33'h001000000。"
+    },
+    {
+      "name": "STOP_ADDR",
+      "default": "33'h000001900",
+      "description": "memory_checker 的结束地址，写与读在该地址到达后判定整段完成；checker0 覆盖为 33'h000201900，checker1 覆盖为 33'h002001900。"
+    },
+    {
+      "name": "ADDR_OFFSET",
+      "default": "(ALEN+1)*64",
+      "description": "memory_checker 每次突发后的地址增量，按默认 ALEN 计算为 384 字节。"
+    },
+    {
+      "name": "IN_RST_ACTIVE",
+      "default": "LOW",
+      "description": "reset 复位桥的输入复位有效电平；顶层两处实例均设为 LOW。"
+    },
+    {
+      "name": "OUT_RST_ACTIVE",
+      "default": "HIGH",
+      "description": "reset 复位桥的输出复位有效电平；顶层两处实例均设为 LOW。"
+    },
+    {
+      "name": "CYCLE",
+      "default": "1",
+      "description": "reset 复位桥的同步级数；顶层两处实例均设为 10。"
+    }
+  ],
+  "id": "ddr-memtest"
+}

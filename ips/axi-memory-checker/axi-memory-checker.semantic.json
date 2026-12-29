@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "AXI 主端自测模块：向存储器写测试图样再读回逐拍比对，失配时给出失败标志与实测/期望数据。",
+  "introduction": "这个 IP 是一个 AXI 总线主端 BFM，用于存储器读写校验与压力测试。启动后它先从起始地址开始按 burst 写测试图样，写满到结束地址后再从起始地址读回，并在每拍把读回数据与按同样规则重算的期望值比较，只要有一拍不一致就拉高 fail 并锁存实测与期望数据，全部地址走完后拉高 done。典型用途是 DDR 存储器的读写校验和压力测试。\n\n接口是 Efinix DDR 控制器形态的 AXI 通道：数据位宽 512 位，地址 33 位，另外带一组 Efinix 侧带信号（atype、awcobuf、awapcmd、awallstrb、awqos、awcache、arapcmd、arqos）。模块 memory_checker 共 45 个端口，本语义层列出 36 个功能上重要的端口；省略的 9 个是 Efinix 侧带控制信号 awcache、awcobuf、awapcmd、awallstrb、awqos、arapcmd、arqos 以及写/读 ID 输入 bid、rid，它们在模块内部被驱动为固定值或完全未被使用。\n\n来源是从 DDR_TEST demo 工程提取的 RTL（rtl/memory_checker.v）。条目目录内只有这一个 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据；模块内仅在 EFX_SIM 宏下用 $display 打印逐拍比较结果。",
+  "features": [
+    "十状态状态机串起写地址、写数据、写响应、读地址、读比较与完成全过程",
+    "512 位写数据图样由当前地址低 32 位、其按位取反值和拍数计数器低 8 位重复拼接生成",
+    "写 burst 采用 INCR 突发，awlen 取 ALEN、awsize 取 ASIZE，写完等 BVALID 后地址按 ADDR_OFFSET 递增",
+    "读阶段按同一规则重算期望值，与 rdata 逐拍比较，失配时拉高 fail 并锁存 rdata_obs 与 rdata_exp",
+    "写地址达到 STOP_ADDR 时结束写阶段，读地址达到 STOP_ADDR 时结束读阶段并置 done",
+    "start 输入先经两级同步器再进入状态机，start 拉低后状态机回到空闲并清除标志",
+    "awid 与 arid 固定输出 0，wstrb 固定输出全 1，写锁与缓存等侧带信号固定为 0",
+    "定义 EFX_SIM 宏时逐拍打印 Read match 或 ERROR 读失配信息，便于仿真定位"
+  ],
+  "interfaces": [
+    {
+      "name": "axi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 时钟，模块全部逻辑都在这个时钟域"
+    },
+    {
+      "name": "rstn",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效异步复位"
+    },
+    {
+      "name": "start",
+      "direction": "input",
+      "width": 1,
+      "description": "启动信号，经内部两级同步后触发一次完整校验"
+    },
+    {
+      "name": "awid",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI 写事务 ID，内部固定输出 0"
+    },
+    {
+      "name": "awaddr",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI 写地址，复位后从 START_ADDR 开始按 ADDR_OFFSET 递增"
+    },
+    {
+      "name": "awlen",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI 写突发长度，取参数 ALEN"
+    },
+    {
+      "name": "awsize",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI 写突发大小，取参数 ASIZE，即每拍字节数的 log2"
+    },
+    {
+      "name": "awburst",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI 写突发类型，固定为 2'b01（INCR）"
+    },
+    {
+      "name": "awlock",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 写锁信号，固定为 0"
+    },
+    {
+      "name": "awvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 写地址有效"
+    },
+    {
+      "name": "awready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 写地址就绪，来自被测存储器控制器"
+    },
+    {
+      "name": "atype",
+      "direction": "output",
+      "width": 1,
+      "description": "Efinix DDR 控制器侧带信号，发写地址阶段置 1，写数据阶段清 0"
+    },
+    {
+      "name": "arid",
+      "direction": "output",
+      "width": 6,
+      "description": "AXI 读事务 ID，内部固定输出 0"
+    },
+    {
+      "name": "araddr",
+      "direction": "output",
+      "width": 33,
+      "description": "AXI 读地址，从 START_ADDR 开始按 ADDR_OFFSET 递增"
+    },
+    {
+      "name": "arlen",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI 读突发长度，取参数 ALEN"
+    },
+    {
+      "name": "arsize",
+      "direction": "output",
+      "width": 3,
+      "description": "AXI 读突发大小，取参数 ASIZE"
+    },
+    {
+      "name": "arburst",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI 读突发类型，固定为 2'b01（INCR）"
+    },
+    {
+      "name": "arlock",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 读锁信号，固定为 0"
+    },
+    {
+      "name": "arvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 读地址有效"
+    },
+    {
+      "name": "arready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 读地址就绪，来自被测存储器控制器"
+    },
+    {
+      "name": "wdata",
+      "direction": "output",
+      "width": 512,
+      "description": "AXI 写数据，每拍由地址与拍数计数器拼出的测试图样"
+    },
+    {
+      "name": "wstrb",
+      "direction": "output",
+      "width": 64,
+      "description": "AXI 写字节选通，内部固定全 1"
+    },
+    {
+      "name": "wlast",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 写突发最后一拍标志"
+    },
+    {
+      "name": "wvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 写数据有效"
+    },
+    {
+      "name": "wready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 写数据就绪，来自被测存储器控制器"
+    },
+    {
+      "name": "rdata",
+      "direction": "input",
+      "width": 512,
+      "description": "AXI 读数据，逐拍与内部重算的期望值比较"
+    },
+    {
+      "name": "rlast",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 读突发最后一拍标志，模块内部未使用"
+    },
+    {
+      "name": "rvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 读数据有效，为高时进行逐拍比较"
+    },
+    {
+      "name": "rready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 读数据就绪，读比较阶段置 1"
+    },
+    {
+      "name": "rresp",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI 读响应码，模块内部未使用"
+    },
+    {
+      "name": "bvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI 写响应有效，模块据此确认写突发已被接受"
+    },
+    {
+      "name": "bready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI 写响应就绪，等待写响应期间置 1"
+    },
+    {
+      "name": "fail",
+      "direction": "output",
+      "width": 1,
+      "description": "校验失败标志，任意一拍读数据与期望值不一致即拉高"
+    },
+    {
+      "name": "done",
+      "direction": "output",
+      "width": 1,
+      "description": "校验完成标志，读地址到达 STOP_ADDR 后拉高"
+    },
+    {
+      "name": "rdata_obs",
+      "direction": "output",
+      "width": 512,
+      "description": "失配时锁存的实测读回数据"
+    },
+    {
+      "name": "rdata_exp",
+      "direction": "output",
+      "width": 512,
+      "description": "失配时锁存的期望数据"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "ALEN",
+      "default": "5",
+      "description": "AXI 突发长度，直接写入 awlen 与 arlen；默认 5 表示每突发 6 拍"
+    },
+    {
+      "name": "ASIZE",
+      "default": "6",
+      "description": "AXI 突发大小，即每拍字节数的 log2；默认 6 对应 64 字节每拍，与 512 位数据位宽一致"
+    },
+    {
+      "name": "START_ADDR",
+      "default": "33'h000000000",
+      "description": "写与读阶段的起始字节地址"
+    },
+    {
+      "name": "STOP_ADDR",
+      "default": "33'h000001900",
+      "description": "结束字节地址，地址达到或超过该值时结束写阶段、结束读阶段"
+    },
+    {
+      "name": "ADDR_OFFSET",
+      "default": "(ALEN + 1) * 64",
+      "description": "相邻两个突发之间的地址步进，由 ALEN 推导，等于一个突发的字节数"
+    }
+  ],
+  "id": "axi-memory-checker"
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "TJ375N1156X 开发板：PCIe Gen4 x4、4 个 SFP+、双 FMC HPC 与 MIPI 硬核",
+  "introduction": "tj375n1156x-devkit 是 Elitestek TJ-Series TJ375 N1156X 开发板（kit 料号 TJ375N1156X-DK，board.yaml kind=standalone，revision A1，material 1.0.0，status=draft，product_category=development_board）。主器件为 Efinix/Elitestek TJ375N1156X（Titanium，1156-ball FBGA，timing model C4），开发目标走 efinity adapter，pinout 为 564 行球级确认数据（pinout/fpga.csv），生成手册标注 pin coverage 为 FUNCTIONAL_PINOUT_ONLY。\n\n板载资源覆盖 4 个 SerDes quad（Q0 至 Q3）、2 个 FMC HPC、4 个 QSE MIPI 连接器、2 颗 LPDDR4、eMMC、micro-SD、千兆 RGMII 以太网、USB Type-C 与 FT4232H JTAG；供电为 12 V 输入（DC jack / ATX）经多路 TI 稳压器产生 5 V、3.3 V、1.8 V、1.2 V、1.1 V、0.95 V、0.85 V 轨。物料权威是厂商原理图（Rev A1 v1.2）、用户指南 v1.7、快速上手指南 v1.1 与 Efinity 2026.1 pinout 报告，证据 observed_at 2026-12-10。\n\n验证边界：Stage0 Efinity 编译为 PASS（引导加重放，已生成 bitstream），但未做烧录、eMMC/SD/PCIe/以太网点亮与任何硬件实测；官方 out-of-box 参考设计（demos/tj375n1156x_oob，PCIe endpoint 方向）以原样入库并附预构建 bitstream，catalog 未对 bitstream 做独立复测。hardware.yaml 中 regulator-u32、reset-controller-u12 与 ddr-vddq 三项为 UNVERIFIED。",
+  "features": [
+    "单颗 TJ375N1156X（Titanium，1156-ball FBGA，timing model C4），4 个 SerDes quad（Q0 至 Q3）",
+    "PCIe Gen4 x4 endpoint 金手指（P5，Q0）加 4 个 SFP+ 笼（J9 至 J12，Q1）",
+    "2 个 FMC HPC 连接器：J14 接 Q3 与 bank 2A/2B/2C LA，J15 接 Q2，VADJ 1.8 V",
+    "4 路 MIPI D-PHY 硬核 TX/RX 经 4 个 QSE 连接器引出（P1/P3 为 TX，P2/P4 为 RX）",
+    "2 颗 LPDDR4 MT53E256M32D2（各 32-bit、8 Gbit，接 DDR0/DDR1）、8 GB eMMC 5.1 与 micro-SD",
+    "千兆 RGMII 以太网（RTL8211FI-CG 加 HR911130A）、USB Type-C、FT4232H JTAG 与 2x5 JTAG 排针",
+    "双 GD25LB512MEYIGR 配置 NOR（SPI active x1/x4/x8），SW1 启动开关、SW2 配置复位、CDONE 指示 LED8",
+    "Si5338A 时钟发生器加 2 片 LMK1C1104PWR 扇出，提供 25/33.33/74.25/100/156.25 MHz 多路时钟"
+  ],
+  "interfaces": [
+    {
+      "name": "P5 PCIe 金手指（pcie-gen4-x4）",
+      "direction": "inout",
+      "width": 4,
+      "description": "PCIe Gen4 x4 endpoint，接 FPGA Q0 SerDes；参考时钟可取金手指 PCIE_EDGE_REFCLK 或板载 100 MHz HCSL；原理图第 10 页标注 Q0 lane 顺序反向，官方 OOB 参考设计（BAR0 4 KB）基于此拓扑"
+    },
+    {
+      "name": "J9/J10/J11/J12 SFP+ 笼（sfp-plus-x4）",
+      "direction": "inout",
+      "width": 4,
+      "description": "4 个 SFP+ 光模块笼（连接器 2170088-1），接 FPGA Q1 SerDes，参考时钟为 156.25 MHz HCSL（Q1_REFCLK0）"
+    },
+    {
+      "name": "J14 FMC HPC（fmc-a）",
+      "direction": "inout",
+      "description": "FMC HPC 连接器，接 FPGA Q3 SerDes 与 bank 2A/2B/2C 的 LA IO；FMC VADJ 由 3.3 V 域供电，2A/2B/2C VCCIO 声明为 1.8 V"
+    },
+    {
+      "name": "J15 FMC HPC（fmc-b）",
+      "direction": "inout",
+      "description": "第二个 FMC HPC 连接器，接 FPGA Q2 SerDes 与收发器通道"
+    },
+    {
+      "name": "P1/P3 QSE MIPI TX（qse-mipi-tx）",
+      "direction": "output",
+      "description": "QSE-020 连接器，接 FPGA MIPI 硬核 TX（MIPI D-PHY），QSE/MIPI IO 位于 1.8 V 域"
+    },
+    {
+      "name": "P2/P4 QSE MIPI RX（qse-mipi-rx）",
+      "direction": "input",
+      "description": "QSE-020 连接器，接 FPGA MIPI 硬核 RX（MIPI D-PHY），1.8 V 域"
+    },
+    {
+      "name": "J4 micro-SD（micro-sd）",
+      "direction": "inout",
+      "description": "TF-01A micro-SD 卡座，SDIO 接口接 FPGA bank TL1_TL5"
+    },
+    {
+      "name": "U15 eMMC（emmc）",
+      "direction": "inout",
+      "description": "板载 eMMC 5.1 存储（SK hynix H26M41208HPRI，8 GB），接 FPGA bank 4A"
+    },
+    {
+      "name": "U29 RGMII 以太网（rgmii-ethernet）",
+      "direction": "inout",
+      "description": "Realtek RTL8211FI-CG PHY 经 RGMII 接 FPGA bank BR0/BR1，对外为 HR911130A RJ45 网口，10/100/1000 Mbps，PHY 参考时钟 25 MHz"
+    },
+    {
+      "name": "J16 JTAG 排针与 U25 FT4232H（jtag）",
+      "direction": "inout",
+      "width": 4,
+      "description": "JTAG 调试链：2x5 排针 J16 与板载 FTDI FT4232H-56Q，FPGA 侧 TCK=H5、TDI=G5、TDO=J6、TMS=J5（bank BR4）"
+    },
+    {
+      "name": "USB Type-C（usb-type-c）",
+      "direction": "inout",
+      "description": "TYPE_C_16PIN USB Type-C 连接器，位于原理图第 17 页调试/USB 区域，3.3 V 域为 USB/JTAG 供电"
+    },
+    {
+      "name": "U13/U14 配置 SPI NOR（configuration-spi）",
+      "direction": "inout",
+      "width": 8,
+      "description": "2 颗 GigaDevice GD25LB512MEYIGR（512 Mbit）配置 Flash，接 FPGA bank 4B 配置引脚；SPI active x1/x4/x8 经 JTAG 桥加载，x2 与远程/内部重配置不支持"
+    },
+    {
+      "name": "U19/U20 LPDDR4（lpddr4-0 / lpddr4-1）",
+      "direction": "inout",
+      "width": 32,
+      "description": "2 颗 Micron MT53E256M32D2（每颗 32-bit、8 Gbit、2 通道），分别接 FPGA DDR0 与 DDR1 硬核接口，VDD1/VDD2 为 1.2 V"
+    },
+    {
+      "name": "SW2 配置复位（config-reset）",
+      "direction": "input",
+      "width": 1,
+      "description": "FPGA_CRESET_N 复位按键，FPGA 球 G4；CRESET_N 有板载上拉，按下产生所需的高-低-高跳变"
+    },
+    {
+      "name": "CDONE 指示（config-done）",
+      "direction": "output",
+      "width": 1,
+      "description": "CDONE（球 F2）驱动 LED8，FPGA 配置成功进入用户模式后点亮，高有效"
+    },
+    {
+      "name": "用户 LED（user-leds）",
+      "direction": "output",
+      "width": 6,
+      "description": "6 个用户 LED（LED1 至 LED6）位于 bank 4B（4B_GPIOB_N_41、P_42、N_42、P_33、P_34、P_35），高有效，需在 Interface Designer 配为输出"
+    },
+    {
+      "name": "用户按键（user-buttons）",
+      "direction": "input",
+      "width": 2,
+      "description": "2 个用户按键 SW3（4B_GPIOB_P_31）与 SW4（4B_GPIOB_P_32），按下读为低，需在 Interface Designer 使能内部上拉"
+    },
+    {
+      "name": "SW1 启动模式开关（boot-switch-sw1）",
+      "direction": "input",
+      "width": 1,
+      "description": "SS-12D11G5R 拨动开关，用于选择配置/启动模式（原理图第 3 页、UG 第 9 页）"
+    },
+    {
+      "name": "板载时钟入口（clock-generator / clock-fanout）",
+      "direction": "input",
+      "description": "Silicon Labs Si5338A-CUSTOM 时钟发生器加 2 片 TI LMK1C1104PWR 扇出，输出 25 MHz（4 路）、33.33 MHz、74.25 MHz、100 MHz（3 路）、100 MHz HCSL（PCIe Q0_REFCLK1）与 156.25 MHz HCSL（SFP+ Q1_REFCLK0）；Si5338 自身输出频率在资料中为 UNVERIFIED"
+    },
+    {
+      "name": "12 V 供电入口（vcc-12v）",
+      "direction": "input",
+      "description": "DC jack 或 ATX 12 V 输入，经 U1/U2/U6/U7/U8 等 TI 稳压器产生 5 V、3.3 V、1.8 V、1.2 V、1.1 V、0.95 V、0.85 V 各轨"
+    }
+  ],
+  "id": "tj375n1156x-devkit"
+}

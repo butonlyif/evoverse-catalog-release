@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 UVC 视频工程：YUYV 色带图案经 FX10 GPIF LVDS 输出 4K60。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 FPGA 内部图案发生器产生 YUYV 测试画面，交给 UVC 处理 IP，经 FX10 的 GPIF LVDS 接口输出 4K60 USB 视频流。顶层是 rtl/top.sv，模块名 top，共 91 个端口，本语义层只列功能上重要的端口；未列出的有 lvds0 与 lvds1 的 pdata1 到 pdata7、ctl1 到 ctl6、data1 到 data7 的 oe 与 rst 端口，它们与已列出的同名端口规律一致。顶层只例化一个模块 uvc_top_ency，实例名 uvc_top；CSI-2 接收硬核与三个 FIFO 虽然作为 IP 文件在条目内，但顶层没有例化它们。\n\n顶层的图案发生器用两个 always 块实现：line_pixel_counter 在 axis_ready 与 axis_en 同时为高时计数，到 3840 乘 2 除以 64 减 1 即 119 时归零，也就是每行 120 拍；axis_data 是 512 位，按行内位置依次填入 BAND2 到 BAND6 五个 32 位 YUYV 常量，每拍重复 16 次，最后一段填 32'h80008000，BAND1 只出现在复位值里。axis_valid 直接等于 axis_ready，axis_clk 直接等于 clk_100m，而例化处的注释写的是 160MHz。两个 always 块都用 posedge axis_rst 做异步复位，axis_rst 等于两个 PLL 锁定信号相与后取反，没有同步释放。顶层还有一个 32 位延时计数器，DELAY_TIME 等于 100000000 乘 3，在 clk_100m 下约 3 秒，计满后 dly_rstn 变高，与 pll_all_locked 相与后同时释放 uvc_top_ency 的 100MHz 域复位和 GPIF LVDS 像素时钟域复位。三个 PLL 复位输出 pll0_rstn、pll1_rstn、pll_ddr_rstn 都被恒置为 1，顶层没有例化任何 PLL。\n\n按源码核对，说明文档与源码有多处不一致。文档列出的 rtl/uvc_top_ency.v 在本条目内不存在，而顶层例化的正是这个模块；文档列出的 constraints/cam_uvc.peri.xml 也不存在，约束目录只有 constrain.sdc。文档说顶层含 Pattern Generator、FX10 GPIF LVDS 接口与 PLL，源码里只有图案发生器与 GPIF LVDS 端口，没有任何 PLL 例化。文档说视频流经 MIPI CSI-2 硬核接收，但顶层没有任何 MIPI 端口，CSI-2 接收硬核与三个 FIFO 都没有被顶层例化，只能推断它们属于缺失的 uvc_top_ency。文档的接口清单漏掉了 fx10_gpif_m_par_flag_i 以及全部 40 个 oe 与 rst 端口。SDC 只给 S_AXI_CPU_ACLK、fx10_gpif_lvds_pclk、axi_m0_clk、axi_m1_clk、csi_cfg_clk、mipi_pclk 六个名字定义了时钟，其中只有 fx10_gpif_lvds_pclk 是顶层端口，顶层真实端口 clk_100m 没有时钟定义，也没有任何输入输出延迟约束，只有一条 set_clock_groups -exclusive。三个 FIFO 包装器的 PROG_FULL_NEGATE 都等于 PROG_FULL_ASSERT，而各自 settings.json 里的 PFN_INTERNAL 比 PROG_FULL_ASSERT 小 1。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层模块名为 top，共 91 个端口，只例化一个 uvc_top_ency 实例",
+    "顶层内置 YUYV 色带图案发生器，每行 120 拍 512 位数据",
+    "CSI-2 接收硬核与三个 FIFO 都在条目内，但顶层没有例化它们",
+    "条目缺少 uvc_top_ency.v 与 cam_uvc.peri.xml，顶层无法自洽编译",
+    "SDC 只给 6 个时钟名定义时钟，顶层端口 clk_100m 没有时钟",
+    "三个 PLL 复位输出恒为 1，UVC 复位由两个锁定信号与 3 秒延时共同释放",
+    "FIFO 包装器读写位宽不对称，Y 为 64 进 256 出，UV 为 16 进 128 出"
+  ],
+  "interfaces": [
+    {
+      "name": "fx10_gpif_lvds_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 GPIF LVDS 像素时钟输入，SDC 周期 13.333 纳秒"
+    },
+    {
+      "name": "clk_100m",
+      "direction": "input",
+      "width": 1,
+      "description": "100MHz 时钟输入，驱动图案发生器与延时计数器，SDC 未定义时钟"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL0 锁定指示，与 pll1_locked 相与生成 pll_all_locked"
+    },
+    {
+      "name": "pll1_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL1 锁定指示，与 pll0_locked 相与生成 pll_all_locked"
+    },
+    {
+      "name": "pll0_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "PLL0 复位输出，源码恒置为 1"
+    },
+    {
+      "name": "pll1_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "PLL1 复位输出，源码恒置为 1"
+    },
+    {
+      "name": "pll_ddr_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR PLL 复位输出，源码恒置为 1"
+    },
+    {
+      "name": "fx10_spi_sck",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 配置时钟，直接送入 uvc_top_ency"
+    },
+    {
+      "name": "fx10_spi_csn",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 配置片选"
+    },
+    {
+      "name": "fx10_spi_mosi",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 SPI 配置数据输入"
+    },
+    {
+      "name": "fx10_spi_miso",
+      "direction": "output",
+      "width": 1,
+      "description": "FX10 SPI 配置数据输出"
+    },
+    {
+      "name": "fx10_gpif_m_oe_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "FX10 GPIF 主接口输出使能，源码注释写的是低有效复位"
+    },
+    {
+      "name": "fx10_gpif_m_pktend_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "FX10 GPIF 主接口包结束输出"
+    },
+    {
+      "name": "fx10_gpif_m_addr_o",
+      "direction": "output",
+      "width": 2,
+      "description": "FX10 GPIF 主接口地址输出"
+    },
+    {
+      "name": "fx10_gpif_m_rd_req_n_o",
+      "direction": "output",
+      "width": 1,
+      "description": "FX10 GPIF 主接口读请求输出，低有效"
+    },
+    {
+      "name": "fx10_gpif_m_full_flag_i",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 GPIF 主接口 DMA 满或就绪标志输入"
+    },
+    {
+      "name": "fx10_gpif_m_par_flag_i",
+      "direction": "input",
+      "width": 1,
+      "description": "FX10 GPIF 主接口 DMA 部分标志输入，说明文档未列出"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pclk_data",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 0 像素时钟数据输出"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pctrl",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 0 控制数据输出"
+    },
+    {
+      "name": "fx10_gpif_lvds0_pdata0",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 0 数据通道 0 输出；pdata1 到 pdata7 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pclk_data",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 1 像素时钟数据输出"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pctrl",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 1 控制数据输出"
+    },
+    {
+      "name": "fx10_gpif_lvds1_pdata0",
+      "direction": "output",
+      "width": 8,
+      "description": "LVDS 组 1 数据通道 0 输出；pdata1 到 pdata7 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds0_ctl0",
+      "direction": "input",
+      "width": 1,
+      "description": "LVDS 组 0 控制输入 0；ctl1 到 ctl6 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds1_ctl0",
+      "direction": "input",
+      "width": 1,
+      "description": "LVDS 组 1 控制输入 0；ctl1 到 ctl6 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds0_clk_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 时钟通道输出使能"
+    },
+    {
+      "name": "fx10_gpif_lvds0_ctrl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 控制通道输出使能"
+    },
+    {
+      "name": "fx10_gpif_lvds0_data0_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 数据通道 0 输出使能；data1 到 data7 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds0_clk_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 时钟通道复位输出"
+    },
+    {
+      "name": "fx10_gpif_lvds0_ctrl_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 控制通道复位输出"
+    },
+    {
+      "name": "fx10_gpif_lvds0_data0_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 0 数据通道 0 复位输出；data1 到 data7 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds1_clk_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 时钟通道输出使能"
+    },
+    {
+      "name": "fx10_gpif_lvds1_ctrl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 控制通道输出使能"
+    },
+    {
+      "name": "fx10_gpif_lvds1_data0_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 数据通道 0 输出使能；data1 到 data7 同名规律"
+    },
+    {
+      "name": "fx10_gpif_lvds1_clk_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 时钟通道复位输出"
+    },
+    {
+      "name": "fx10_gpif_lvds1_ctrl_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 控制通道复位输出"
+    },
+    {
+      "name": "fx10_gpif_lvds1_data0_rst",
+      "direction": "output",
+      "width": 1,
+      "description": "LVDS 组 1 数据通道 0 复位输出；data1 到 data7 同名规律"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "csi2_hard_mipi_rx 包装器例化硬核时的数据通道数"
+    },
+    {
+      "name": "ASYNC_STAGE",
+      "default": "2",
+      "description": "csi2_hard_mipi_rx 包装器例化硬核时的异步同步级数"
+    },
+    {
+      "name": "CLOCK_FREQ_MHZ",
+      "default": "100",
+      "description": "csi2_hard_mipi_rx 包装器例化硬核时的配置时钟频率，单位 MHz"
+    },
+    {
+      "name": "PIXEL_FIFO_DEPTH",
+      "default": "1024",
+      "description": "csi2_hard_mipi_rx 包装器例化硬核时的像素 FIFO 深度"
+    }
+  ],
+  "id": "uvc-usb-video"
+}

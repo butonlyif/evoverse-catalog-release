@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "片内 PRBS9 图案经 DPHY TX 与 RX 硬核自环并逐字节比对，LED 仅心跳有效。",
+  "introduction": "这个 demo 在同一颗 TJ180A484S（timing model C4）内构成 MIPI CSI-2 发送与接收自环链路。顶层 Top.v 先由 MipiTxCtrl 按 VIO 配置计算行场同步与消隐长度，MipiTxData8B 用 PRBS9GenX8 的 8 个比特逐位选择 0xAA 或 0x55，组成 64 位像素数据送入 hard_csi_tx IP（efx_csi2_tx_top v5.14，NUM_DATA_LANE 2、HS_BYTECLK_MHZ 60、PIXEL_FIFO_DEPTH 2048、ENABLE_SKEWCAL_INIT 0）；IP 的 PPI 信号直接连到 MIPI_TX0 硬核 mipi_dphy_tx_inst1（phy_bandwidth 1200 Mbps、data_width 16、时钟通道 4、数据通道 0 与 1），经板级走线或外接短线回到 MIPI_RX0 硬核 mipi_dphy_rx_inst2（data_rate 1200、cal_clk_freq 100、时钟通道 0、数据通道 2 与 4），再由 hard_csi_rx IP（efx_csi2_rx_top v5.15，NUM_DATA_LANE 2、CLOCK_FREQ_MHZ 100）解包，MipiRxData8B 逐字节判断是否为 0xAA 或 0x55，并把结果送入 PRBS9ChkX8 得到 MipiRxError 与 MiPiRxRight。\n\nTX 与 RX 的分辨率、帧率、通道数、数据类型并不是常量，而是由 debug_top.v 中的 edb_top 提供：Top.v 实例化 edb_top，其 MipiTx VIO 初值为垂直 0x870（2160）、水平 0xf00（3840）、帧率 0x3c（60）、行消隐 0x6、场消隐 0x5、通道数 0x4、数据类型 0x2c（RAW12）、帧模式 0、DPHY 与 CSI 复位控制 1、发送禁止 0、VC 使能 0；MipiRx VIO 初值为通道数 0x4、DPHY 与 CSI 复位控制 1。debug_top.v 在工程文件列表内且被 Top.v 实例化，因此 VIO 与三组 LA（MipiTx、MipiRx、la0）逻辑实际参与编译；工程 XML 的 Debugger auto_instantiation 为 off、profile 为 NONE，debug_profile.json 未被工程引用。\n\n时钟来自两个 PLL：pll_inst2（PLL_TL0，外部 50 MHz 参考，倍频 2，反馈时钟 cfg_clk）输出 cfg_clk、esc_clk、pll_inst2_CLKOUT2、clk_25m，分频比 13、65、26、52；pll_inst1（PLL_TL1，参考 pll_inst2_CLKOUT2 50 MHz，反馈时钟 clk0）输出 clk0、pixel_clk、mipi_clk、pll_inst1_CLKOUT3，分频比 108、45、27、108。SDC 约束 clk0 40 ns、pixel_clk 5 ns、mipi_clk 10 ns、cfg_clk 10 ns、esc_clk 50 ns、pll_inst2_CLKOUT2 20 ns、pll_inst2_CLKOUT3 40 ns，mipi_dphy_rx_clk_CLKOUT 与 mipi_dphy_tx_SLOWCLK 各被 create_clock 两次（8 ns 与 6.4 ns）。reset 模块为 mipi_clk、RX 字节时钟、TX 字节时钟、pixel_clk、ESC 时钟各生成 3 级同步复位，pixel_clk 域的复位要等 rst_cnt[24] 计数完成。\n\n验证状态方面，工程 XML 记录 last_run_state=pass、last_run_flow=bitstream（active 配置模式，sw_version 2026.1.132.1.15），但目录内没有 bitstream 或 hex 产物，也没有板上验证记录。顶层 Top 共 145 个端口（103 输入、42 输出），此处列出时钟、PLL 锁定、按键、LED、JTAG 以及 TX 与 RX 的 HS 数据、请求、就绪、有效和复位共 37 个，其余为 ESC 低速数据、ULPS、STOPSTATE、SKEWCAL、SYNC、SOTSYNC、LINESTATE 等状态信号，未逐一列出。",
+  "features": [
+    "MipiTxData8B 用 PRBS9 逐位选择 0xAA 或 0x55，组成 64 位发送数据。",
+    "hard_csi_tx 打包后经 MIPI_TX0 硬核 2 条数据通道发出，hard_csi_rx 解包回读。",
+    "MipiRxData8B 逐字节校验 0xAA 或 0x55，并用 PRBS9ChkX8 统计错误与正确。",
+    "TX 与 RX 配置由 debug_top.v 的 edb_top VIO 提供，初值 3840×2160、60 帧、RAW12。",
+    "两个 PLL 产生 clk0、pixel_clk、mipi_clk、cfg_clk、esc_clk 与 clk_25m 等时钟。",
+    "顶层只使用 DPHY 的 HS 高速通道，ESC 低速数据与 LP 状态端口多数未连接。",
+    "led[1] 至 led[3] 与 start_transfer_n 在顶层无驱动或无使用，PASS 与 FAIL 指示无效。",
+    "工程记录 bitstream 流程 pass，但目录内无 bitstream 产物，也无板上验证记录。"
+  ],
+  "interfaces": [
+    {
+      "name": "MIPI_REF_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI_RX0 硬核参考时钟，peri 中接 GPIOL_06（mipi_clkin，1.8 V），Top.v 逻辑未使用。"
+    },
+    {
+      "name": "mipi_pll_refclkp",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL 参考时钟输入，peri 中对应 CLK_50M（GPIOL_26，pll_clkin，1.8 V）。"
+    },
+    {
+      "name": "cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 输出，SDC 约束 10 ns，顶层赋给 mipi_dphy_rx_inst2_CAL_CLK。"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 输出，SDC 约束 50 ns，顶层赋给 mipi_dphy_tx_inst1_ESC_CLK。"
+    },
+    {
+      "name": "clk0",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst1 输出并作其反馈时钟，SDC 约束 40 ns，顶层逻辑未使用。"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst1 输出，SDC 约束 5 ns，同时作为 TxSysClk 与 RxSysClk。"
+    },
+    {
+      "name": "mipi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst1 输出，SDC 约束 10 ns，作两个 CSI IP 的 axi_clk 与调试时钟。"
+    },
+    {
+      "name": "pll_inst2_CLKOUT2",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 输出，SDC 约束 20 ns，在 peri 中作为 pll_inst1 的参考时钟。"
+    },
+    {
+      "name": "pll_inst2_CLKOUT3",
+      "direction": "input",
+      "width": 1,
+      "description": "顶层端口，SDC 约束 40 ns；peri 中同名输出为 clk_25m，作 MIPI TX 参考时钟。"
+    },
+    {
+      "name": "mipi_dphy_rx_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "RX 硬核字节时钟，接 hard_csi_rx 的 clk_byte_HS，SDC 中被约束两次（8 ns 与 6.4 ns）。"
+    },
+    {
+      "name": "mipi_dphy_tx_SLOWCLK",
+      "direction": "input",
+      "width": 1,
+      "description": "TX 硬核字时钟，接 hard_csi_tx 的 clk_byte_HS，SDC 中被约束两次（8 ns 与 6.4 ns）。"
+    },
+    {
+      "name": "pll_inst1_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst1 锁定指示，与常量 1 及 pll_inst2_LOCKED 相与得到 Reset_N。"
+    },
+    {
+      "name": "pll_inst2_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 锁定指示，与常量 1 及 pll_inst1_LOCKED 相与得到 Reset_N。"
+    },
+    {
+      "name": "start_transfer_n",
+      "direction": "input",
+      "width": 1,
+      "description": "按键输入端口，Top.v 中未使用，peri 中也没有引脚分配。"
+    },
+    {
+      "name": "led",
+      "direction": "output",
+      "width": 4,
+      "description": "4 位 LED 输出，led[0] 为 count_led[21] 心跳，led[1] 至 led[3] 的来源信号在顶层无驱动，peri 中无引脚分配。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX 复位输出，顶层赋为常量 1。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_SSC_EN",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX 扩频使能输出端口，顶层无驱动。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_UNLOCK",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX PLL 失锁指示输入端口，顶层未使用。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_CLK_REQUEST",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道 HS 发送请求，来自 hard_csi_tx 的 TxRequestHSc。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_DATA",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 0 的 HS 发送数据，来自 TxDataHS0。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN1_DATA",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 1 的 HS 发送数据，来自 TxDataHS1。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN2_DATA",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 2 的 HS 发送数据，来自 TxDataHS2，peri 中该通道未使能。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN3_DATA",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 3 的 HS 发送数据，来自 TxDataHS3，peri 中该通道未使能。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_REQUEST",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 0 的 HS 发送请求，来自 TxRequestHS[0]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_HIGHVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 0 的 HS 字有效，取 TxReqValidHS0[1]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_READY",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 就绪输入，接 TxReadyHS[0]。"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_ESC",
+      "direction": "output",
+      "width": 8,
+      "description": "DPHY TX 的 ESC 低速发送数据端口，顶层无驱动。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX 复位输出，顶层赋为常量 1。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RST0_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX FIFO 复位输出，顶层赋为常量 1。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_FORCE_RX_MODE",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX 强制接收模式输出端口，顶层无驱动。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 0 的 HS 接收数据，接 RxDataHS[0] 并送入 hard_csi_rx。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN1_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 1 的 HS 接收数据，接 RxDataHS[1] 并送入 hard_csi_rx。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 数据有效，顶层复制两位送入 hard_csi_rx 的 RxValidHS0。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN1_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 1 的 HS 数据有效，顶层复制两位送入 hard_csi_rx 的 RxValidHS1。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SKEWCAL",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 SKEWCAL 状态输入，接 RxSkewCalHS[0]。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 时钟输入，SDC 约束 100 ns，接 edb_top 的 bscan_TCK。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG USER1 数据输出，来自 edb_top 的 bscan_TDO。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "顶层参数，决定 TxUlpsEsc、TxRequestHS、RxDataHS 等向量位宽；两个 IP 与 peri 实际只启用 2 条数据通道。"
+    },
+    {
+      "name": "TCo_C",
+      "default": "1",
+      "description": "仿真延迟单位，用于源码中的 # TCo_C 赋值语句。"
+    },
+    {
+      "name": "RightCntWidth_C",
+      "default": "24",
+      "description": "传给 MipiRxData8B 的正确计数位宽。"
+    }
+  ],
+  "id": "mipi-loopback-test"
+}

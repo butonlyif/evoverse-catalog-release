@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "ws-e3 独立板 stage0 骨架：24 位计数器驱动单颗 LED 闪烁，时钟走 GCLK 能力球 M4",
+  "introduction": "stage0 是 EvoVerse SDK（evoverse new-project）为 ws-e3 独立板生成的最小可运行骨架工程：一个 LED 闪烁设计，只占用时钟、复位、LED 三类骨架信号，用于打通工程生成、综合、布局布线、烧录、板上观察的完整链路。器件为 Titanium TJ375N484X（timing model C4），工程 ws-e3-stage0.xml 是 Efinity 2026.1 快照，unified_flow=true；目录内文件由 SDK 从板卡 pin map 生成，不应手工编辑。\n\n顶层 ws_e3_stage0 为单时钟域逻辑：24 位计数器 cnt 在 clk_50m 上升沿递增，arst_n 为低时清零（RTL 敏感列表只含时钟上升沿，属同步清零），cnt[23] 直接驱动 led_user；无 PLL、无 IP 依赖。约束以 constraints 目录为准：SDC 声明 create_clock -name clk_50m -period 20.000，即 50 MHz；ISF 把 clk_50m 分配到 M4（GPIOB_P_15_CDI17_CLK2_P，bank 4D，1.8 V，载板备用球），注释说明板载晶振球 R3 是 PLL_CLKIN 专用、stage0 不用 PLL，因此改走 GCLK 能力球。条目 md 写的 R3 管脚、100 MHz（10 ns）SDC 以及 arst_n 与 led_user 未显式指定电平，都与实际 ISF 和 SDC 不一致：ISF 中三个信号均显式设为 1.8 V LVCMOS。\n\n验证状态：目录内附带 Efinity 编译产物（outflow 下的 .bit、.hex 等）与 ws-e3-stage0.peri.xml，ISF 中 create_ 前缀的创建行已注释，属重放安全状态；没有仿真目录。md 的验收标准是烧录上电后用户 LED 周期性闪烁，未声明硬件验证结论。",
+  "features": [
+    "最小骨架：顶层只有 clk_50m、arst_n、led_user 三个信号",
+    "24 位计数器最高位 cnt[23] 直驱 LED；SDC 按 20 ns 周期（50 MHz）约束主时钟",
+    "单时钟域、无 PLL、无 IP 依赖，用于复核 ws-e3 板卡健康状态",
+    "ISF 权威管脚：clk_50m 走 M4，arst_n 走 A3，led_user 走 C1，三者均 1.8 V LVCMOS",
+    "ISF 说明晶振球 R3 为 PLL_CLKIN 专用，stage0 不用 PLL 故改走 GCLK 能力球 M4",
+    "ISF bank 电压：2A_2B_2C、2D、2E、4A_4B、4C、4D 为 1.8 V，BR0、BR3_BR4、TR1 为 3.3 V",
+    "目录含 peri.xml 且 ISF 中 create_ 前缀的创建行已注释，属重放安全状态"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟输入；ISF 实际分配管脚 M4（bank 4D），1.8 V LVCMOS，因板载晶振球 R3 为 PLL_CLKIN 专用；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效复位，接板上复位按键；管脚 A3，1.8 V LVCMOS；RTL 中在 clk_50m 上升沿采样清零计数器"
+    },
+    {
+      "name": "led_user",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 LED 驱动，由计数器最高位 cnt[23] 直接驱动；管脚 C1，1.8 V LVCMOS"
+    }
+  ],
+  "id": "stage0"
+}

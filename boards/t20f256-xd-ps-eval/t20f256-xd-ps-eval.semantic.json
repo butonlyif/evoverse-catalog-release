@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "Efinix Trion T20F256 教育评估板：VGA、18 对 LVDS 扩展、数码管与板载调试桥",
+  "introduction": "t20f256-xd-ps-eval 是单 FPGA 独立评估板（board.yaml kind=standalone，product_category=education，status=validated，material 1.0.0 / revision 1），主器件为 Efinix Trion T20F256（F256 封装，timing model C4），开发目标走 efinity adapter。板载 7 个 IO bank（1A、1B_1C、1D_1E、3A_3B_3C、3D_3E、4A、4B）电压全部为 3.3 V，约束由 constraints/t20f256-xd-ps-eval.banks.isf 声明。\n\n物料权威是 110 行球级 pinout（pinout/t20f256-xd-ps-eval-v1.csv）与自动生成的板卡规格 md，证据源为板卡原理图文档与 Efinity pinout 报告（observed_at 2026-09-22，均 CONFIRMED）；生成手册标注 pin coverage 为 FUNCTIONAL_PINOUT_ONLY。目录内附两个 jacket：stage0（SDK 生成的时钟/复位/LED 最小骨架工程）与 marquee（10 位 LED one-hot 跑马灯，含 RTL、自检 testbench、权威 ISF/SDC 与 bitstream 产物；其 Efinity 工程描述字段标注 hardware-validated）。除 marquee 的工程自述外，本物料未声明独立的编译或板上验证回执。",
+  "features": [
+    "单颗 Efinix Trion T20F256（F256 封装，timing model C4），7 个 IO bank 全部 3.3 V",
+    "CN1 40 脚扩展连接器引出 18 对 LVDS 差分 IO（lvds1 至 lvds18），带 ESD 器件 D39",
+    "DSUB1 VGA 输出：R 5 位、G 6 位、B 5 位加 HSYNC/VSYNC 共 18 路，经电阻梯",
+    "8 位七段数码管（FJ3461AH）段驱动加 8 路位选，另有蜂鸣器、10 个用户 LED、4 个按键、10 个拨动开关",
+    "板载 FT232HL JTAG、CH340N UART、W25Q32 SPI Flash 与 AT24C01C I2C EEPROM",
+    "50 MHz 有源晶振 X2 经 R87 到 H13（GCLK 主时钟），同一时钟经 R86 到 L13（PLL_CLKIN）",
+    "附 stage0 骨架工程与 marquee 10-LED 跑马灯 jacket（含 RTL、自检 testbench、ISF/SDC 与 bitstream）"
+  ],
+  "interfaces": [
+    {
+      "name": "JTAG",
+      "direction": "inout",
+      "width": 4,
+      "description": "FPGA 配置与调试接口，jtag_tck/jtag_tdi/jtag_tdo/jtag_tms 接板载 FT232HL(U5)，占用 bank 1A 的配置球 M2/K5/L5/M1，3.3 V LVCMOS"
+    },
+    {
+      "name": "UART_USB",
+      "direction": "inout",
+      "width": 2,
+      "description": "uart_tx(N16)/uart_rx(P16) 经 R70/R64 接 CH340N(U2)，bank 3D_3E，3.3 V LVCMOS；pinout 备注方向由网名推断，需上板确认"
+    },
+    {
+      "name": "SPI_FLASH",
+      "direction": "inout",
+      "width": 5,
+      "description": "板载 W25Q32(U3) SPI Flash：flash_miso/mosi/sclk/cs_n/hold，bank 1A 与 1B_1C，其中 4 个球为用户 IO 与配置复用"
+    },
+    {
+      "name": "I2C_EEPROM",
+      "direction": "inout",
+      "width": 2,
+      "description": "板载 AT24C01C(U6)：i2c_sda(A7) 与 i2c_scl(A8)，R68/R69 上拉至 3.3 V，bank 1D_1E"
+    },
+    {
+      "name": "VGA",
+      "direction": "output",
+      "width": 18,
+      "description": "DSUB1 模拟 VGA 输出：vga_r0-r4、vga_g0-g5、vga_b0-b4 共 16 路经电阻梯，另有 vga_hs/vga_vs；分布在 bank 3A_3B_3C 与 3D_3E"
+    },
+    {
+      "name": "EXP_CN1",
+      "direction": "inout",
+      "width": 36,
+      "description": "CN1 40 脚扩展连接器：18 对 LVDS 差分 IO（lvds1_p/n 至 lvds18_p/n，GPIOL_1 至 GPIOL_18），带 ESD 器件 D39，分布在 bank 1B_1C 与 1D_1E"
+    },
+    {
+      "name": "OSC_50M",
+      "direction": "input",
+      "width": 1,
+      "description": "主时钟入口：clk_50m 位于 H13（GCLK），来自 50 MHz 有源晶振 X2（Q33310F70062200）经 R87，bank 3D_3E"
+    },
+    {
+      "name": "OSC_50M_AUX",
+      "direction": "input",
+      "width": 1,
+      "description": "同一 50 MHz 时钟经 R86 到 clk_50m_aux（L13，PLL_CLKIN），bank 3D_3E，可作 PLL 参考输入"
+    },
+    {
+      "name": "USER_BTN_BUT1",
+      "direction": "input",
+      "width": 1,
+      "description": "复位入口：按键 BUT1 输出 arst_n（A4），RN3 上拉至 3.3 V，低有效，bank 1D_1E"
+    },
+    {
+      "name": "USER_LED1-10",
+      "direction": "output",
+      "width": 10,
+      "description": "10 个红色用户 LED（KT-0603R）：led_user 与 led_user2 至 led_user10，bank 4B/4A；led_user(T8) 为骨架工程 user_led 角色"
+    },
+    {
+      "name": "USER_BTN_BUT2-4",
+      "direction": "input",
+      "width": 3,
+      "description": "3 个用户按键 BUT2/BUT3/BUT4：user_btn2(B4)、user_btn3(A3)、user_btn4(A2)，上拉、低有效，bank 1D_1E"
+    },
+    {
+      "name": "DIP_SW1-10",
+      "direction": "input",
+      "width": 10,
+      "description": "10 个拨动开关 SS-12F44-G5：dip_sw1 至 dip_sw10，bank 3A_3B_3C，3.3 V LVCMOS"
+    },
+    {
+      "name": "SEG_DIG",
+      "direction": "output",
+      "width": 8,
+      "description": "七段数码管段驱动 seg_a 至 seg_g 加 seg_dp，经 RN9/RN11 到 FJ3461AH，bank 1D_1E 与 3A_3B_3C"
+    },
+    {
+      "name": "SEG_DIG_SEL1-8",
+      "direction": "output",
+      "width": 8,
+      "description": "数码管位选 seg_sel1 至 seg_sel8，驱动 FJ3461AH（LED11/LED12），bank 3A_3B_3C"
+    },
+    {
+      "name": "BUZZER",
+      "direction": "output",
+      "width": 1,
+      "description": "蜂鸣器驱动 buzzer(T2)，经 R7 与驱动三极管，bank 4B"
+    }
+  ],
+  "id": "t20f256-xd-ps-eval"
+}

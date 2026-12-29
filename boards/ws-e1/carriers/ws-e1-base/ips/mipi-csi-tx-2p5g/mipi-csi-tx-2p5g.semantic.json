@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 4K MIPI CSI-2 发送工程：4 通道 2.5G 硬核发送加视频测试图案源。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 MIPI CSI-2 发送硬核把 4K UHD 视频图案送到显示面板。顶层是 rtl/top.sv，模块名 top，共 61 个端口，本语义层只列功能上重要的端口。默认参数是 3840x2160 有效区、行同步 88、后肩 296、前肩 176、场同步 10、后肩 72、前肩 8、4 个数据通道、像素位宽 16、打包位宽 64、数据类型 0x1E 即 YUV422。\n\n按源码核对，顶层只直接例化了三个模块：复位控制 reset_ctrl、视频图案发生器 video_pattern_gen 和发送硬核封装 mipi_csi_tx_2p5g。条目里虽然带了接收侧封装 mipi_csi_top（含 rx_out_hs、rx_out_vs、rx_out_valid、64 位 rx_out_data 和整套 DPHY 接收端口）、Hard_csi_rx、dsi_tx 与 efx_dsi_tx_top、I2C 主控制器 i2c_master_top 与 oc_i2c_master、彩条检查器 color_bar_checker、视频信息检测 vid_info_det_v6、面板配置 panel_config 等文件，但顶层都没有例化它们，接收回环与 I2C 摄像头控制并不在这条顶层通路里。顶层端口表里也没有任何 DPHY 接收端口和 I2C 端口。\n\n硬核配置在 rtl/mipi_csi_tx_2p5g_settings.json 等四个 settings 文件里，条目同时带了各 IP 的 tmpl 模板与 define 头文件。约束目录只有 constraints.sdc，说明文档提到的 top.peri.xml 在本条目内不存在，因此 DPHY 收发引脚分配无法从本条目确认。SDC 给 mipi_dphy_tx_pclk 定义 6.4 纳秒、给 dphy_byte_clk 与 dbg_clk 定义 4 纳秒、给 mipi_rx_cfg_clk 与 pll_inst2__CLKOUT0 定义 10 纳秒、给 i_fb_clk 与 mipi_ref_clk 定义 40 纳秒、给 esc_clk 定义 50 纳秒即 20MHz、给 CLK_5M 定义 200 纳秒即 5MHz、给 i_sysclk_div2 定义 6.8 纳秒，并把各时钟分别放进独立的异步时钟组。RTL 注释把 dphy_byte_clk 标为 312.5MHz，与 SDC 的 4 纳秒不一致；SDC 还引用了顶层端口表里不存在的 dbg_clk 与 mipi_ref_clk。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层只直接例化复位控制 reset_ctrl、视频图案发生器 video_pattern_gen 和发送硬核封装 mipi_csi_tx_2p5g",
+    "默认视频参数为 3840x2160 有效区、4 个数据通道、像素位宽 16、打包位宽 64、数据类型 YUV422",
+    "发送侧每通道输出 16 位高速数据、字有效、请求、偏斜校准、ESC 请求与 ULPS 相关信号",
+    "顶层输出三个 PLL 复位信号，其中 MIPI 与字节时钟两个复位直接等于内部复位信号",
+    "内部锁定信号要求 pll0_locked、pll_mipi_locked 与 pll_byteclk_locked 三者同时为高",
+    "条目带的接收封装、DSI 发送、I2C 主控制器、彩条检查与视频信息检测模块都没有被顶层例化",
+    "SDC 为十个时钟分别定义周期，并把各时钟放进独立的异步时钟组",
+    "RTL 注释的 312.5MHz 字节时钟与 SDC 的 4 纳秒周期不一致，SDC 还引用了顶层不存在的端口名"
+  ],
+  "interfaces": [
+    {
+      "name": "i_fb_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "帧缓冲时钟，SDC 周期 40 纳秒"
+    },
+    {
+      "name": "i_sysclk_div2",
+      "direction": "input",
+      "width": 1,
+      "description": "二分频系统时钟，SDC 周期 6.8 纳秒"
+    },
+    {
+      "name": "dphy_byte_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY 字节时钟，RTL 注释标 312.5MHz，SDC 周期 4 纳秒"
+    },
+    {
+      "name": "mipi_rx_cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "接收侧配置时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "CLK_5M",
+      "direction": "input",
+      "width": 1,
+      "description": "5MHz 时钟，SDC 周期 200 纳秒"
+    },
+    {
+      "name": "mipi_dphy_tx_pclk",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 发送侧高速字节时钟，SDC 周期 6.4 纳秒"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "ESC 时钟，RTL 注释标 20MHz，SDC 周期 50 纳秒"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL0 锁定指示，参与内部锁定信号"
+    },
+    {
+      "name": "pll_mipi_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI PLL 锁定指示，参与内部锁定信号"
+    },
+    {
+      "name": "pll_byteclk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "字节时钟 PLL 锁定指示，参与内部锁定信号"
+    },
+    {
+      "name": "pll0_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "PLL0 复位输出"
+    },
+    {
+      "name": "pll_mipi_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "MIPI PLL 复位输出，等于内部复位信号"
+    },
+    {
+      "name": "pll_byteclk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "字节时钟 PLL 复位输出，等于内部复位信号"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_UNLOCK",
+      "direction": "input",
+      "width": 1,
+      "description": "发送侧 DPHY PLL 失锁指示"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_RESET_N",
+      "direction": "output",
+      "width": 1,
+      "description": "发送侧 DPHY 低有效复位"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_SSC_EN",
+      "direction": "output",
+      "width": 1,
+      "description": "发送侧 DPHY 扩频使能"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道高速发送请求"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_CLK",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道进入超低功耗态请求"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_EXIT",
+      "direction": "output",
+      "width": 1,
+      "description": "退出超低功耗态请求"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_STOPSTATE_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道停止态指示"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_HS_LAN0",
+      "direction": "output",
+      "width": 16,
+      "description": "通道 0 高速发送数据；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_WORD_VALID_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 高速发送字有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 高速发送请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_READY_HS_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 高速发送就绪；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_SKEW_CAL_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 高速偏斜校准；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_REQUEST_ESC_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 ESC 发送请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_STOPSTATE_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 停止态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_ESC_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 ESC 超低功耗请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_EXIT_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 退出超低功耗请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_ULPS_ACTIVE_NOT_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 超低功耗激活指示，低有效；通道 1 到 3 同名规律"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "HACT",
+      "default": "3840",
+      "description": "一行有效像素数"
+    },
+    {
+      "name": "VACT",
+      "default": "2160",
+      "description": "一场有效行数"
+    },
+    {
+      "name": "HSP",
+      "default": "88",
+      "description": "行同步脉冲宽度"
+    },
+    {
+      "name": "HBP",
+      "default": "296",
+      "description": "行后肩宽度"
+    },
+    {
+      "name": "HFP",
+      "default": "176",
+      "description": "行前肩宽度"
+    },
+    {
+      "name": "VSP",
+      "default": "10",
+      "description": "场同步脉冲宽度，单位为行"
+    },
+    {
+      "name": "VBP",
+      "default": "72",
+      "description": "场后肩宽度，单位为行"
+    },
+    {
+      "name": "VFP",
+      "default": "8",
+      "description": "场前肩宽度，单位为行"
+    },
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "MIPI 数据通道数"
+    },
+    {
+      "name": "PIXEL_BIT",
+      "default": "16",
+      "description": "像素位宽"
+    },
+    {
+      "name": "PACK_BIT",
+      "default": "64",
+      "description": "打包后的数据位宽"
+    },
+    {
+      "name": "DATATYPE",
+      "default": "6'h1E",
+      "description": "CSI-2 数据类型，默认 0x1E 即 YUV422"
+    }
+  ],
+  "id": "mipi-csi-tx-2p5g"
+}

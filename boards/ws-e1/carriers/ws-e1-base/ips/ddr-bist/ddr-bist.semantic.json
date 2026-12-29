@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 LPDDR4 内存自测逻辑，含独立双端口 AXI BIST 顶层与 SoC 集成 APB 可控版本。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用来对板载 LPDDR4 做内存自测。条目只含纯 RTL 的 BIST 逻辑层，不含 DDR 控制器硬核，控制器要靠 Interface Designer 配置生成。条目给了两种用法：独立模式用 rtl/mem_test.v（模块名是 test_ddr_start，不是文件名 mem_test）加 memory_checker_standalone.v 和 reset.v，上电后自动跑测试并用 LED 报结果；SoC 集成模式用 rtl/top_soc_ddr.v（模块名 top_soc）加 design_modules.v，由 RISC-V 通过 APB3 寄存器控制启停并读回结果。\n\n独立模式的流程是：先等 21 位计数器计满，置起 DDR 配置控制器的启动信号并等它的完成信号，进入配置完成态后才释放两个 AXI 端口的复位，再把启动信号经两个 10 级复位同步器分别同步到 axi0_ACLK 与 axi1_ACLK 域，然后两个 memory_checker 各占一个 512 位 AXI 端口做写读比对，端口 0 覆盖地址 0 到 0x201900，端口 1 覆盖 0x1000000 到 0x2001900。LED 定义为 5 号位表示配置完成、4 号与 3 号位表示两路完成、2 号与 1 号位表示两路各自通过、0 号位表示两路都通过。i_sw 开关只出现在端口列表里，对应代码已被注释，当前不参与逻辑；sys_pll_rstn 与 ddr_pll_rstn 恒为 1。\n\nSoC 集成模式的顶层同样有一套配置状态机，输出 cfg_start、cfg_reset、cfg_sel 与 cfg_ok，io_memoryResetn 直接等于 cfg_ok，内部复位要求系统时钟锁定、DDR PLL 锁定和配置完成三者同时成立，memoryCheckerPass 输出第 0 路校验结果，顶层还例化了 design_modules.v 里的 timer_start、apb3_slave 和 memory_checker。design_modules.v 另外带 axi4_slave、ext_mem、custom_instruction_tea、tiny_encrytion、fd_to_hd_wrapper、reset_synchronizer、pulse_synchronizer 以及 Asic256To512UpsizerAxi4 系列的升宽模块。两个顶层端口都很多，test_ddr_start 共 91 个、top_soc 共 78 个，本语义层只列功能上重要的端口，axi1 端口与 axi0 端口信号集完全相同，只把前缀换成 axi1。约束 constrain.sdc 给 axi0_ACLK 与 axi1_ACLK 定义 4 纳秒周期即 250MHz，ddr_clk 与 phy_clk_dbg 的时钟定义已被注释。说明文档提到的 constraints/mem_test.peri.xml 在本条目目录内不存在，DDR 控制器的具体配置参数无法从本条目确认。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "独立模式顶层模块名为 test_ddr_start，两个 512 位 AXI4 主端口各由一个 memory_checker 驱动",
+    "配置状态机先等 21 位计数计满，再启动 DDR 配置控制器并等其完成，完成后才释放 AXI 端口复位",
+    "启动信号经两个 10 级复位同步器分别同步到 axi0_ACLK 与 axi1_ACLK 域",
+    "端口 0 校验地址 0 到 0x201900，端口 1 校验地址 0x1000000 到 0x2001900",
+    "六位 LED 分别指示配置完成、两路完成、两路各自通过和两路全部通过",
+    "i_sw 开关只在端口列表中声明，对应逻辑已注释，当前不参与功能；两个 PLL 复位输出恒为 1",
+    "SoC 集成顶层输出 cfg_start、cfg_reset、cfg_sel、cfg_ok，内部复位要求锁定与配置完成同时成立",
+    "SDC 给两个 AXI 时钟定义 4 纳秒周期即 250MHz，DDR 控制器时钟定义已被注释"
+  ],
+  "interfaces": [
+    {
+      "name": "o_led",
+      "direction": "output",
+      "width": 6,
+      "description": "test_ddr_start 的测试状态指示，位定义见功能点"
+    },
+    {
+      "name": "i_sw",
+      "direction": "input",
+      "width": 2,
+      "description": "test_ddr_start 的模式开关，源码中对应逻辑已注释，当前未使用"
+    },
+    {
+      "name": "i_sys_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "test_ddr_start 的系统时钟，驱动配置状态机"
+    },
+    {
+      "name": "sys_pll_lock",
+      "direction": "input",
+      "width": 1,
+      "description": "test_ddr_start 的系统 PLL 锁定指示，与 ddr_pll_lock 相与得到内部复位"
+    },
+    {
+      "name": "ddr_pll_lock",
+      "direction": "input",
+      "width": 1,
+      "description": "test_ddr_start 的 DDR PLL 锁定指示"
+    },
+    {
+      "name": "sys_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "test_ddr_start 的系统 PLL 复位输出，恒为 1"
+    },
+    {
+      "name": "ddr_pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "test_ddr_start 的 DDR PLL 复位输出，恒为 1"
+    },
+    {
+      "name": "ddr_inst_CFG_RST",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置控制器高有效复位，配置状态机处于空闲态时为 1"
+    },
+    {
+      "name": "ddr_inst_CFG_START",
+      "direction": "output",
+      "width": 1,
+      "description": "启动 DDR 配置控制器，状态机离开空闲态后为 1"
+    },
+    {
+      "name": "ddr_inst_CFG_DONE",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 配置控制器完成指示"
+    },
+    {
+      "name": "ddr_inst_CFG_SEL",
+      "direction": "output",
+      "width": 1,
+      "description": "配置来源选择，恒为 0 即使用内部配置控制器"
+    },
+    {
+      "name": "axi0_ACLK",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 的 AXI 时钟，SDC 周期 4 纳秒；axi1_ACLK 同理"
+    },
+    {
+      "name": "axi0_ARESETn",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 的 AXI 低有效复位，配置完成后释放；axi1_ARESETn 同理"
+    },
+    {
+      "name": "axi0_AWADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "端口 0 写地址；axi1_AWADDR 同理"
+    },
+    {
+      "name": "axi0_AWLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "端口 0 写突发长度；axi1_AWLEN 同理"
+    },
+    {
+      "name": "axi0_AWSIZE",
+      "direction": "output",
+      "width": 3,
+      "description": "端口 0 写突发大小；axi1_AWSIZE 同理"
+    },
+    {
+      "name": "axi0_AWBURST",
+      "direction": "output",
+      "width": 2,
+      "description": "端口 0 写突发类型；axi1_AWBURST 同理"
+    },
+    {
+      "name": "axi0_AWVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 写地址有效；axi1_AWVALID 同理"
+    },
+    {
+      "name": "axi0_AWREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 写地址就绪，来自 DDR 控制器；axi1_AWREADY 同理"
+    },
+    {
+      "name": "axi0_WDATA",
+      "direction": "output",
+      "width": 512,
+      "description": "端口 0 写数据；axi1_WDATA 同理"
+    },
+    {
+      "name": "axi0_WSTRB",
+      "direction": "output",
+      "width": 64,
+      "description": "端口 0 写字节选通；axi1_WSTRB 同理"
+    },
+    {
+      "name": "axi0_WLAST",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 写突发最后一拍；axi1_WLAST 同理"
+    },
+    {
+      "name": "axi0_WVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 写数据有效；axi1_WVALID 同理"
+    },
+    {
+      "name": "axi0_WREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 写数据就绪；axi1_WREADY 同理"
+    },
+    {
+      "name": "axi0_BVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 写响应有效；axi1_BVALID 同理"
+    },
+    {
+      "name": "axi0_BREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 写响应就绪；axi1_BREADY 同理"
+    },
+    {
+      "name": "axi0_ARADDR",
+      "direction": "output",
+      "width": 33,
+      "description": "端口 0 读地址；axi1_ARADDR 同理"
+    },
+    {
+      "name": "axi0_ARLEN",
+      "direction": "output",
+      "width": 8,
+      "description": "端口 0 读突发长度；axi1_ARLEN 同理"
+    },
+    {
+      "name": "axi0_ARVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 读地址有效；axi1_ARVALID 同理"
+    },
+    {
+      "name": "axi0_ARREADY",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 读地址就绪；axi1_ARREADY 同理"
+    },
+    {
+      "name": "axi0_RDATA",
+      "direction": "input",
+      "width": 512,
+      "description": "端口 0 读数据；axi1_RDATA 同理"
+    },
+    {
+      "name": "axi0_RVALID",
+      "direction": "input",
+      "width": 1,
+      "description": "端口 0 读数据有效；axi1_RVALID 同理"
+    },
+    {
+      "name": "axi0_RREADY",
+      "direction": "output",
+      "width": 1,
+      "description": "端口 0 读数据就绪；axi1_RREADY 同理"
+    },
+    {
+      "name": "cfg_start",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的 DDR 配置启动输出"
+    },
+    {
+      "name": "cfg_reset",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的 DDR 配置复位输出"
+    },
+    {
+      "name": "cfg_sel",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的配置来源选择，恒为 0"
+    },
+    {
+      "name": "cfg_done",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc 的 DDR 配置完成输入"
+    },
+    {
+      "name": "cfg_ok",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的配置完成状态输出"
+    },
+    {
+      "name": "io_memoryResetn",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的存储器复位输出，等于 cfg_ok"
+    },
+    {
+      "name": "memoryCheckerPass",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的校验通过输出，等于第 0 路校验结果"
+    },
+    {
+      "name": "io_memoryClk",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc 的存储器时钟输入"
+    },
+    {
+      "name": "io_systemClk",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc 的系统时钟输入"
+    },
+    {
+      "name": "systemClk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc 的系统时钟锁定指示，参与内部复位"
+    },
+    {
+      "name": "ddr_pll_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "top_soc 的 DDR PLL 锁定指示，参与内部复位"
+    },
+    {
+      "name": "io_ddrA_aw_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "top_soc 的 DDR AXI 写地址有效"
+    },
+    {
+      "name": "io_ddrA_w_payload_data",
+      "direction": "output",
+      "width": 512,
+      "description": "top_soc 的 DDR AXI 写数据"
+    },
+    {
+      "name": "io_ddrA_r_payload_data",
+      "direction": "input",
+      "width": 512,
+      "description": "top_soc 的 DDR AXI 读数据"
+    }
+  ],
+  "id": "ddr-bist"
+}

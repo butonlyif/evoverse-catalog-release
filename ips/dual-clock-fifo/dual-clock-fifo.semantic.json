@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "跨时钟域异步 FIFO 条目，含自包含格雷码实现与带计数和预空满的 Efinix 风格实现两套。",
+  "introduction": "这个条目提供两套互相独立的双时钟异步 FIFO 实现，用来做跨时钟域数据缓冲，典型用途是千兆以太网和 MIPI CSI 接收的视频流缓冲。第一套是 rtl/DaulClkFifo.v 里的 DC_FIFO，自包含，同一文件内还带 FifoAddrCnt、GrayCnt、GrayDecode 三个子模块，存储体是模块内的寄存器数组。第二套是 rtl/dual_clock_fifo.v 里的 dual_clock_fifo 及其封装 dual_clock_fifo_wrapper，存储体用同目录的 simple_dual_port_ram，并额外提供 almost-full、almost-empty 与读写计数。\n\n两套实现的复位都是高有效异步复位：DC_FIFO 的 Reset 与 dual_clock_fifo 的 i_arst 都在上升沿敏感列表里。DC_FIFO 内部为写侧和读侧各生成一条复位同步链，一侧释放复位要等另一侧的复位寄存器全为 1，因此集成时两个时钟域必须都跑起来复位才会释放。跨时钟域部分两套都用格雷码指针，DC_FIFO 还用 GrayDecode 把格雷码还原成二进制来算数据个数。\n\n来源是 TJ180A484_TSE（DaulClkFifo 实现）与 MIPI_RX_sc850（dual_clock_fifo 与 simple_dual_port_ram）两个 demo 工程。条目目录内只有三个 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "条目含两套互不依赖的实现：自包含的 DC_FIFO 与依赖 simple_dual_port_ram 的 dual_clock_fifo",
+    "两套实现都用格雷码指针跨时钟域传递地址，避免多比特指针同时翻转",
+    "DC_FIFO 用 GrayDecode 把格雷码还原成二进制，输出写侧与读侧的 FIFO 内数据个数",
+    "DC_FIFO 两侧各有独立复位同步链，复位释放需两侧复位寄存器都就绪",
+    "DC_FIFO 的 FIFO_MODE 取 Normal 或 ShowAhead，ShowAhead 下内部自动预读第一拍",
+    "dual_clock_fifo 额外输出 o_afull、o_aempty、o_wcnt、o_rcnt 四个状态信号",
+    "dual_clock_fifo 支持 STD_FIFO 与 BYPASS 两种模式，BYPASS 下读使能恒为 1 并按 i_re 选读地址",
+    "simple_dual_port_ram 读侧带两级寄存器，可用 RAM_INIT_FILE 通过 readmemh 预置内容"
+  ],
+  "interfaces": [
+    {
+      "name": "Reset",
+      "direction": "input",
+      "width": 1,
+      "description": "DC_FIFO 的系统复位，高有效异步"
+    },
+    {
+      "name": "WrClk",
+      "direction": "input",
+      "width": 1,
+      "description": "DC_FIFO 的写时钟"
+    },
+    {
+      "name": "WrEn",
+      "direction": "input",
+      "width": 1,
+      "description": "DC_FIFO 的写使能，写满时写入被忽略"
+    },
+    {
+      "name": "WrData",
+      "direction": "input",
+      "width": 8,
+      "description": "DC_FIFO 的写数据，位宽为参数 DW_C，默认等于 DATA_WIDTH 即 8"
+    },
+    {
+      "name": "WrFull",
+      "direction": "output",
+      "width": 1,
+      "description": "DC_FIFO 的写满标志"
+    },
+    {
+      "name": "WrDNum",
+      "direction": "output",
+      "width": 9,
+      "description": "DC_FIFO 写侧看到的 FIFO 内数据个数，位宽为参数 AW_C，默认 FIFO_DEPTH 为 512 时是 9"
+    },
+    {
+      "name": "RdClk",
+      "direction": "input",
+      "width": 1,
+      "description": "DC_FIFO 的读时钟"
+    },
+    {
+      "name": "RdEn",
+      "direction": "input",
+      "width": 1,
+      "description": "DC_FIFO 的读使能"
+    },
+    {
+      "name": "RdData",
+      "direction": "output",
+      "width": 8,
+      "description": "DC_FIFO 的读数据，位宽为参数 DW_C，默认 8"
+    },
+    {
+      "name": "RdEmpty",
+      "direction": "output",
+      "width": 1,
+      "description": "DC_FIFO 的读空标志，ShowAhead 模式下来自额外的 EmptyReg"
+    },
+    {
+      "name": "RdDNum",
+      "direction": "output",
+      "width": 9,
+      "description": "DC_FIFO 读侧看到的 FIFO 内数据个数，位宽为参数 AW_C，默认 9"
+    },
+    {
+      "name": "i_arst",
+      "direction": "input",
+      "width": 1,
+      "description": "dual_clock_fifo 与其封装的高有效异步复位"
+    },
+    {
+      "name": "i_wclk",
+      "direction": "input",
+      "width": 1,
+      "description": "dual_clock_fifo 的写时钟"
+    },
+    {
+      "name": "i_we",
+      "direction": "input",
+      "width": 1,
+      "description": "dual_clock_fifo 的写使能"
+    },
+    {
+      "name": "i_wdata",
+      "direction": "input",
+      "width": 8,
+      "description": "dual_clock_fifo 的写数据，位宽为参数 DATA_WIDTH，默认 8"
+    },
+    {
+      "name": "i_rclk",
+      "direction": "input",
+      "width": 1,
+      "description": "dual_clock_fifo 的读时钟"
+    },
+    {
+      "name": "i_re",
+      "direction": "input",
+      "width": 1,
+      "description": "dual_clock_fifo 的读使能"
+    },
+    {
+      "name": "o_full",
+      "direction": "output",
+      "width": 1,
+      "description": "dual_clock_fifo 的满标志，经 LATENCY 级流水后的结果"
+    },
+    {
+      "name": "o_empty",
+      "direction": "output",
+      "width": 1,
+      "description": "dual_clock_fifo 的空标志，经 LATENCY 级流水后的结果"
+    },
+    {
+      "name": "o_rdata",
+      "direction": "output",
+      "width": 8,
+      "description": "dual_clock_fifo 的读数据，位宽为参数 DATA_WIDTH，默认 8"
+    },
+    {
+      "name": "o_afull",
+      "direction": "output",
+      "width": 1,
+      "description": "dual_clock_fifo 的几乎满标志，满或写计数高三位同时为 1 时置位"
+    },
+    {
+      "name": "o_aempty",
+      "direction": "output",
+      "width": 1,
+      "description": "dual_clock_fifo 的几乎空标志，空或读计数高三位同时为 1 时置位"
+    },
+    {
+      "name": "o_wcnt",
+      "direction": "output",
+      "width": 8,
+      "description": "dual_clock_fifo 的写侧数据计数，位宽为参数 ADDR_WIDTH，默认 8"
+    },
+    {
+      "name": "o_rcnt",
+      "direction": "output",
+      "width": 8,
+      "description": "dual_clock_fifo 的读侧数据计数，位宽为参数 ADDR_WIDTH，默认 8，满时输出 0"
+    },
+    {
+      "name": "wdata",
+      "direction": "input",
+      "width": 8,
+      "description": "simple_dual_port_ram 的写数据，位宽为参数 DATA_WIDTH，默认 8"
+    },
+    {
+      "name": "waddr",
+      "direction": "input",
+      "width": 9,
+      "description": "simple_dual_port_ram 的写地址，位宽为参数 ADDR_WIDTH，默认 9"
+    },
+    {
+      "name": "raddr",
+      "direction": "input",
+      "width": 9,
+      "description": "simple_dual_port_ram 的读地址，位宽为参数 ADDR_WIDTH，默认 9"
+    },
+    {
+      "name": "we",
+      "direction": "input",
+      "width": 1,
+      "description": "simple_dual_port_ram 的写使能"
+    },
+    {
+      "name": "wclk",
+      "direction": "input",
+      "width": 1,
+      "description": "simple_dual_port_ram 的写时钟"
+    },
+    {
+      "name": "re",
+      "direction": "input",
+      "width": 1,
+      "description": "simple_dual_port_ram 的读使能"
+    },
+    {
+      "name": "rclk",
+      "direction": "input",
+      "width": 1,
+      "description": "simple_dual_port_ram 的读时钟"
+    },
+    {
+      "name": "rdata",
+      "direction": "output",
+      "width": 8,
+      "description": "simple_dual_port_ram 的读数据，OUTPUT_REG 为 TRUE 时取第二级寄存器"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "FIFO_MODE",
+      "default": "Normal（DC_FIFO）/ STD_FIFO（dual_clock_fifo）",
+      "description": "工作模式。DC_FIFO 取 Normal 或 ShowAhead；dual_clock_fifo 取 STD_FIFO 或 BYPASS"
+    },
+    {
+      "name": "DATA_WIDTH",
+      "default": "8",
+      "description": "数据位宽，DC_FIFO、dual_clock_fifo 与 simple_dual_port_ram 都有这个参数"
+    },
+    {
+      "name": "FIFO_DEPTH",
+      "default": "512",
+      "description": "DC_FIFO 的 FIFO 深度，存储体大小由它推导"
+    },
+    {
+      "name": "AW_C",
+      "default": "$clog2(FIFO_DEPTH)",
+      "description": "DC_FIFO 的地址位宽，由 FIFO_DEPTH 推导，决定 WrDNum 与 RdDNum 位宽"
+    },
+    {
+      "name": "DW_C",
+      "default": "DATA_WIDTH",
+      "description": "DC_FIFO 的数据位宽，默认跟随 DATA_WIDTH"
+    },
+    {
+      "name": "DD_C",
+      "default": "2**AW_C",
+      "description": "DC_FIFO 存储体条目数，默认等于 2 的地址位宽次方"
+    },
+    {
+      "name": "ADDR_WIDTH",
+      "default": "8（dual_clock_fifo）/ 9（simple_dual_port_ram）",
+      "description": "地址位宽，决定 FIFO 深度为 2 的该次方，也决定 o_wcnt 与 o_rcnt 位宽"
+    },
+    {
+      "name": "LATENCY",
+      "default": "1",
+      "description": "dual_clock_fifo 的空满标志流水级数，封装层在 COMPATIBILITY 为 X 时会自动加 2 或加 4"
+    },
+    {
+      "name": "RAM_INIT_FILE",
+      "default": "\"\"（空字符串）",
+      "description": "dual_clock_fifo 与 simple_dual_port_ram 的存储初始化文件，非空时用 readmemh 预置"
+    },
+    {
+      "name": "COMPATIBILITY",
+      "default": "E",
+      "description": "dual_clock_fifo 的兼容模式，可取 E、X、A，影响空满流水抽头与检查开关是否强制"
+    },
+    {
+      "name": "OUTPUT_REG",
+      "default": "TRUE（封装层）/ FALSE（dual_clock_fifo 内核）/ TRUE（simple_dual_port_ram）",
+      "description": "读数据是否多打一拍输出"
+    },
+    {
+      "name": "CHECK_FULL",
+      "default": "TRUE",
+      "description": "dual_clock_fifo 的溢出检查开关；源码中读侧的空检查也由这个参数控制"
+    },
+    {
+      "name": "CHECK_EMPTY",
+      "default": "TRUE",
+      "description": "dual_clock_fifo 的下溢检查开关，控制读使能是否受空标志门控"
+    },
+    {
+      "name": "AFULL_THRESHOLD",
+      "default": "2**ADDR_WIDTH-1",
+      "description": "dual_clock_fifo 声明的几乎满阈值参数"
+    },
+    {
+      "name": "AEMPTY_THRESHOLD",
+      "default": "1",
+      "description": "dual_clock_fifo 声明的几乎空阈值参数"
+    }
+  ],
+  "id": "dual-clock-fifo"
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "ws-e1 双 IMX415 相机参考：CSI-2 采集、LPDDR4X 帧缓存回放、双路 MIPI TX 输出",
+  "introduction": "这是 ws-e1 核心板加 ws-e1-base 载板上的双相机参考 jacket：器件 Titanium TJ180A484S（timing model C4），Efinity 2026.1 工程 ws-e1-cam-ddr-csi2.xml，顶层 top_cam_demo。两条同构链路各自从 IMX415 传感器经 MIPI CSI-2（DPHY RX0 与 RX2）进入 my_csi2_rx，RAW10 数据在 sys_clk_200m 域由 frame_writer 整帧写入 LPDDR4X 硬核（peri.xml 记录 mem_type=LPDDR4x、mem_density=2G、data_width=16），再由 frame_reader 按显示节拍回放，经 demosaic、白平衡、RGB 转 YUV、行缓冲与显示时序后由 my_csi2_tx 送 DPHY TX0（cam0，4K60，148.5 MHz 显示域）与 DPHY TX2（cam1，1080p60，37.125 MHz 显示域）到面板。riscv_soc（SaxonSoc/VexRiscv）负责传感器 I2C 配置与运行时 CSR 调节。\n\n顶层 top_cam_demo 共 366 个端口（212 个输入、154 个输出），全部带 syn_peri_port = 0 面向硬核与外设。本语义层只列功能上重要的时钟、复位、PLL 锁定、UART、相机 I2C 与使能、DDR AXI 关键信号和 DPHY 高速数据；DDR 与 DPHY 的其余握手、错误、escape、ULPS 信号以及 JTAG 全组从略。\n\n验证状态：doc/milestone-v4.11-cam1-replay.md（2026-10-24）记录 v4.11 双链板测可用，cam0 4K60 与 cam1 1080p60 端到端出图，tb_phase4、tb_phase4_ddrm、tb_phase5_cam1 三个回归全绿，efx map/pnr/pgm 全 PASS，遗留冷启动与温复位后的板级状态类偶发（外部芯片异常后无自恢复）。条目 md 写的 DDR3 缓存与 peri.xml 的 LPDDR4x 不一致；doc/readme.md（2026-09-27）与 top_cam_demo.sv 头部注释描述的无 DDR 直通是旧状态，当前 RTL 的 FRAME_WRITER=1、DDR_MEMTEST=0，显示唯一来源为 DDR 回放。",
+  "features": [
+    "双路同构相机链：cam0 走 DPHY RX0 到 TX0（4K60），cam1 走 DPHY RX2 到 TX2（1080p60）",
+    "LPDDR4X 硬核帧乒乓缓存，2G 密度、16 位，frame_writer 整帧写入、frame_reader 按显示节拍回放",
+    "显示唯一来源为 DDR 回放，无直通旁路；写读经 axi_wr_arb、axi_rd_arb、axi_rd_cdc 仲裁与跨域",
+    "图像流水：raw_2_axi4st 解包、demosaic、wb_axis 白平衡、rgb2yuv_axis、tx_line_buf、disp_timing",
+    "riscv_soc 经 APB 提供每路 CSR，I2C0 与 I2C1 配置 IMX415，GPIO 控制 cam_0_en 与 cam_1_en",
+    "多时钟域：sys_clk_200m 采集与写，pixel_clk 148.5 MHz 与 pixel_clk_1080 37.125 MHz 显示",
+    "pattern_gen 自诊断图案可经 CSR 切换源，替代传感器用于隔离定位",
+    "工程含 3 个 Efinity IP：riscv_soc、my_csi2_rx、my_csi2_tx；unified_flow=false，约束来自 sdc 与 peri.xml"
+  ],
+  "interfaces": [
+    {
+      "name": "sys_clk_100m",
+      "direction": "input",
+      "width": 1,
+      "description": "SoC 与 my_csi2_rx 控制器时钟，SDC 周期 8.000 ns（100 MHz）"
+    },
+    {
+      "name": "sys_clk_200m",
+      "direction": "input",
+      "width": 1,
+      "description": "采集 raw 域、DDR 写、AXI 仲裁与 APB 时钟，SDC 周期 5.000 ns（200 MHz）"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "cam0 显示像素时钟，pll_csi 输出 148.5 MHz（SDC 周期 6.734 ns），也是 cam0 读侧 AXI 时钟"
+    },
+    {
+      "name": "pixel_clk_1080",
+      "direction": "input",
+      "width": 1,
+      "description": "cam1 显示像素时钟，pll_csi2 输出 37.125 MHz（SDC 周期 26.936 ns）"
+    },
+    {
+      "name": "i_clk_27m",
+      "direction": "input",
+      "width": 1,
+      "description": "板晶 27 MHz，TX 上电复位链基准，SDC 周期 37.037 ns"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX escape 时钟，SDC 周期 66.667 ns"
+    },
+    {
+      "name": "mipi_refclk_25m",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 参考时钟，SDC 周期 40.000 ns（25 MHz）"
+    },
+    {
+      "name": "dphy_rx0_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY RX0 恢复字时钟，无流时停振，SDC 周期 8.9787 ns"
+    },
+    {
+      "name": "dphy_rx2_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY RX2（cam1）恢复字时钟，无流时停振"
+    },
+    {
+      "name": "dphy_tx0_WORD_CLKOUT_HS",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX0 高速字时钟，cam0 发送像素域"
+    },
+    {
+      "name": "dphy_tx2_WORD_CLKOUT_HS",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX2 高速字时钟，cam1 发送像素域，SDC 周期 6.4000 ns"
+    },
+    {
+      "name": "pll_sys_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_sys 锁定指示，用于 sys_clk_100m 与 sys_clk_200m 域复位释放"
+    },
+    {
+      "name": "pll_ddr_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_ddr 锁定指示，DDR 配置状态机的门控条件"
+    },
+    {
+      "name": "pll_mipi_refclk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 参考 PLL 锁定指示，TX 链复位由此起算"
+    },
+    {
+      "name": "pll_csi_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_csi 锁定指示（cam0 148.5 MHz 显示域）"
+    },
+    {
+      "name": "pll_csi2_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_csi2 锁定指示（cam1 37.125 MHz 显示域）"
+    },
+    {
+      "name": "pll_sys_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "输出到 pll_sys 硬核的复位信号"
+    },
+    {
+      "name": "pll_ddr_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "输出到 pll_ddr 硬核的复位信号"
+    },
+    {
+      "name": "pll_mipi_refclk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "输出到 MIPI 参考 PLL 硬核的复位信号"
+    },
+    {
+      "name": "pll_csi_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "输出到 pll_csi 硬核的复位信号"
+    },
+    {
+      "name": "pll_csi2_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "输出到 pll_csi2 硬核的复位信号"
+    },
+    {
+      "name": "uart_0_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "SoC UART 接收，固件菜单与心跳诊断用"
+    },
+    {
+      "name": "uart_0_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "SoC UART 发送，固件菜单与心跳诊断用"
+    },
+    {
+      "name": "cam_0_en",
+      "direction": "output",
+      "width": 1,
+      "description": "cam0 传感器使能，由 SoC GPIO0 bit0 驱动"
+    },
+    {
+      "name": "cam_0_scl_i",
+      "direction": "input",
+      "width": 1,
+      "description": "cam0 I2C 时钟输入，开漏模拟三态的读回脚"
+    },
+    {
+      "name": "cam_0_scl_o",
+      "direction": "output",
+      "width": 1,
+      "description": "cam0 I2C 时钟输出"
+    },
+    {
+      "name": "cam_0_scl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "cam0 I2C 时钟输出使能"
+    },
+    {
+      "name": "cam_0_sda_i",
+      "direction": "input",
+      "width": 1,
+      "description": "cam0 I2C 数据输入，开漏模拟三态的读回脚"
+    },
+    {
+      "name": "cam_0_sda_o",
+      "direction": "output",
+      "width": 1,
+      "description": "cam0 I2C 数据输出"
+    },
+    {
+      "name": "cam_0_sda_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "cam0 I2C 数据输出使能"
+    },
+    {
+      "name": "cam_1_en",
+      "direction": "output",
+      "width": 1,
+      "description": "cam1 传感器使能，由 SoC GPIO0 bit1 驱动"
+    },
+    {
+      "name": "cam_1_scl_i",
+      "direction": "input",
+      "width": 1,
+      "description": "cam1 I2C 时钟输入，开漏模拟三态的读回脚"
+    },
+    {
+      "name": "cam_1_scl_o",
+      "direction": "output",
+      "width": 1,
+      "description": "cam1 I2C 时钟输出"
+    },
+    {
+      "name": "cam_1_scl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "cam1 I2C 时钟输出使能"
+    },
+    {
+      "name": "cam_1_sda_i",
+      "direction": "input",
+      "width": 1,
+      "description": "cam1 I2C 数据输入，开漏模拟三态的读回脚"
+    },
+    {
+      "name": "cam_1_sda_o",
+      "direction": "output",
+      "width": 1,
+      "description": "cam1 I2C 数据输出"
+    },
+    {
+      "name": "cam_1_sda_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "cam1 I2C 数据输出使能"
+    },
+    {
+      "name": "ddr_inst_CFG_START",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 硬核配置启动，由顶层配置状态机驱动"
+    },
+    {
+      "name": "ddr_inst_CFG_DONE",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 硬核配置完成指示"
+    },
+    {
+      "name": "ddr_inst_CFG_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 硬核配置复位，RTL 中在配置状态机处于 IDLE 时置位"
+    },
+    {
+      "name": "ddr_inst_ARSTN_0",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR AXI 端口 0 复位，由 ddr_cfg_ok 驱动"
+    },
+    {
+      "name": "ddr_inst_AWADDR_0",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 端口 0 写地址；端口 0 为纯写口，读通道已 tie-off"
+    },
+    {
+      "name": "ddr_inst_WDATA_0",
+      "direction": "output",
+      "width": 512,
+      "description": "DDR 端口 0 写数据（512 位），由 axi_wr_arb 汇总两路 frame_writer"
+    },
+    {
+      "name": "ddr_inst_WSTRB_0",
+      "direction": "output",
+      "width": 64,
+      "description": "DDR 端口 0 写字节选通（64 位）"
+    },
+    {
+      "name": "ddr_inst_ARADDR_1",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 端口 1 读地址；端口 1 为纯读口，写通道已 tie-off"
+    },
+    {
+      "name": "ddr_inst_RDATA_1",
+      "direction": "input",
+      "width": 512,
+      "description": "DDR 端口 1 读数据（512 位），供 frame_reader 回放"
+    },
+    {
+      "name": "dphy_rx0_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "DPHY RX0 高速数据 lane0（另有 lane1 至 lane3 同宽），cam0 相机输入"
+    },
+    {
+      "name": "dphy_rx2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "DPHY RX2 高速数据 lane0（另有 lane1 至 lane3 同宽），cam1 相机输入"
+    },
+    {
+      "name": "dphy_tx0_TX_DATA_HS_LAN0",
+      "direction": "output",
+      "width": 16,
+      "description": "DPHY TX0 高速数据 lane0（另有 lane1 至 lane3 同宽），cam0 面板输出"
+    },
+    {
+      "name": "dphy_tx2_TX_DATA_HS_LAN0",
+      "direction": "output",
+      "width": 16,
+      "description": "DPHY TX2 高速数据 lane0（另有 lane1 至 lane3 同宽），cam1 面板输出"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 时钟，BRAM 固件经 UPDATE 与 RESET 路径加载，不可改"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG 数据输出"
+    }
+  ],
+  "id": "ws-e1-cam-4K-1080-60fps-ref"
+}

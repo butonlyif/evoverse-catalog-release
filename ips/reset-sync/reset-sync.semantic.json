@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "异步复位转同步复位的同步器条目，含基础版、带 async_reg 属性版与多路复位控制器。",
+  "introduction": "这个条目把异步复位转换成同步复位：复位有效时立即异步置位，复位释放时在目标时钟域逐级同步后再放开输出，避免释放沿引发亚稳态。典型用途是 DDR 控制器初始化复位、MIPI 通路复位同步和多时钟域复位控制。\n\n三份 RTL 都定义了同一个模块名 reset。rtl/reset.v 与 rtl/reset_mipi.v 的端口、参数和逻辑完全一致，区别只有 reset_mipi.v 给同步寄存器加了 async_reg 属性；因此这两个文件不能同时编译进同一个工程，选用其中一个即可。rtl/reset_ctrl.v 自带一份 reset 的拷贝并在其上封装 reset_ctrl，按 NUM_RST 路并行例化，每一路有独立的时钟输入，适合多时钟域各自同步复位。\n\n集成时注意 reset_ctrl 的输入与输出有效电平参数是位掩码而不是字符串：默认各为 1 位的 1'b1，源码对每一路用该参数与左移通道号位的 1 做按位与来选高有效或低有效，多路场景需要自己传入按通道置位的掩码。CYCLE 为 1 时同步链只有一级寄存器，输出直接取这一级。来源是 DDR_TEST、TJ180MIPI_loopback 与 TJ180J484_CSI_4k_2370Ma 三个 demo 工程。条目目录内只有 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "复位异步置位、同步释放：输入低有效时用下降沿触发，高有效时用上升沿触发",
+    "输入与输出有效电平可独立配置为 LOW 或 HIGH，四种组合各生成一套逻辑",
+    "CYCLE 决定同步寄存器级数，输出取最后一级，CYCLE 为 1 时只有一级寄存器",
+    "reset_mipi.v 与 reset.v 逻辑相同，只多了 async_reg 属性，模块名也一样",
+    "reset_ctrl 在同一文件内带一份 reset 拷贝，按 NUM_RST 路并行例化",
+    "reset_ctrl 每一路有独立的 i_clk 输入，可给不同时钟域分别做复位同步",
+    "reset_ctrl 的输入与输出有效电平按通道位掩码选择，默认各为 1 位 1'b1"
+  ],
+  "interfaces": [
+    {
+      "name": "i_arst",
+      "direction": "input",
+      "width": 1,
+      "description": "reset 模块（reset.v 与 reset_mipi.v）的异步复位输入，有效电平由 IN_RST_ACTIVE 决定"
+    },
+    {
+      "name": "i_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "reset 模块的同步时钟，复位释放沿对它同步"
+    },
+    {
+      "name": "o_srst",
+      "direction": "output",
+      "width": 1,
+      "description": "reset 模块的同步复位输出，有效电平由 OUT_RST_ACTIVE 决定"
+    },
+    {
+      "name": "i_arst",
+      "direction": "input",
+      "width": 1,
+      "description": "reset_ctrl 的异步复位总线，位宽为参数 NUM_RST，默认 1；第 i 位对应第 i 路"
+    },
+    {
+      "name": "i_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "reset_ctrl 的时钟总线，位宽为参数 NUM_RST，默认 1；每一路可接不同时钟域"
+    },
+    {
+      "name": "o_srst",
+      "direction": "output",
+      "width": 1,
+      "description": "reset_ctrl 的同步复位总线，位宽为参数 NUM_RST，默认 1"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "IN_RST_ACTIVE",
+      "default": "LOW（reset 模块）/ 1'b1（reset_ctrl）",
+      "description": "输入复位有效电平。reset 模块取字符串 LOW 或 HIGH；reset_ctrl 是位掩码，第 i 位为 1 表示第 i 路输入高有效"
+    },
+    {
+      "name": "OUT_RST_ACTIVE",
+      "default": "HIGH（reset 模块）/ 1'b1（reset_ctrl）",
+      "description": "输出复位有效电平。reset 模块取字符串 LOW 或 HIGH；reset_ctrl 是位掩码，第 i 位为 1 表示第 i 路输出高有效"
+    },
+    {
+      "name": "CYCLE",
+      "default": "1",
+      "description": "同步寄存器级数，reset 模块与 reset_ctrl 都有；为 1 时只有一级寄存器"
+    },
+    {
+      "name": "NUM_RST",
+      "default": "1",
+      "description": "reset_ctrl 的并行复位通道数，同时决定三个总线端口的位宽"
+    }
+  ],
+  "id": "reset-sync"
+}

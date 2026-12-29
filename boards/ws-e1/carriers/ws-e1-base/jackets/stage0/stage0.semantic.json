@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "ws-e1 核心板加 ws-e1-base 载板的 stage0 骨架：24 位计数器驱动单颗 LED 闪烁",
+  "introduction": "stage0 是 EvoVerse SDK（evoverse new-project）为 ws-e1 模块板加 ws-e1-base 载板组合生成的最小可运行骨架工程：一个 LED 闪烁设计，只占用时钟、复位、LED 三类骨架信号，用于打通选板选载板、工程生成、综合、烧录、板上观察的完整链路。目录内文件全部由 SDK 从载板 pin map 生成，不应手工编辑。该条目同时是 jacket 的 item manifest，初始导入时曾因缺少 manifest 被隔离，自 0.9.1 起提升为 active。\n\n顶层 ws_e1_base_stage0（器件 Titanium TJ180A484S，timing model C4）为单时钟域逻辑：24 位计数器 cnt 在 clk_50m 上升沿递增，arst_n 为低时清零（RTL 敏感列表只含时钟上升沿，属同步清零），cnt[23] 直接驱动 led_user，50 MHz 下完整闪烁周期约 0.34 s；无 PLL、无 IP 依赖。约束以 constraints/ws_e1_base_stage0.pins.isf 为准：clk_50m 实际分配到 AA12（GPIOL_30_CLK31，TL bank，3.3 V LVCMOS），ISF 注释说明载板晶振球 T18 是 PLL_CLKIN 专用、stage0 不用 PLL，因此改走 GCLK 能力球 AA12（载板网络 sdio1_clk）；md、RTL 与 sdc 注释中写的 T18 与此不一致。arst_n 在 H21、led_user 在 F21，ISF 均显式设为 1.8 V LVCMOS。\n\n验证状态：目录内附带 Efinity 编译产物（outflow 下的 .bit、.hex 等），没有仿真目录；md 给出的验收标准是烧录上电后用户 LED 以约 0.34 s 周期闪烁，未声明硬件验证结论。",
+  "features": [
+    "最小骨架：顶层只有 clk_50m、arst_n、led_user 三个信号",
+    "24 位计数器最高位 cnt[23] 直驱 LED，50 MHz 下闪烁周期约 0.34 s",
+    "单时钟域、无 PLL、无 IP 依赖，用于复核核心板与载板组合健康状态",
+    "ISF 权威管脚：clk_50m 走 AA12（3.3 V LVCMOS），arst_n 走 H21，led_user 走 F21（均 1.8 V LVCMOS）",
+    "ISF 说明载板晶振球 T18 为 PLL_CLKIN 专用，stage0 不用 PLL 故改用 GCLK 能力球 AA12",
+    "载板 bank 电压：2A_2B、2C、3A、3B、3C、4A、4B、4C 为 1.8 V，BL、BR、TL、TR 为 3.3 V",
+    "sdc 只声明 create_clock -name clk_50m -period 20.000"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "50 MHz 系统时钟；ISF 实际分配管脚 AA12（GPIOL_30_CLK31，TL bank，3.3 V LVCMOS），因载板晶振球 T18 为 PLL_CLKIN 专用；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效复位，接板上复位按键；管脚 H21（bank 2C），1.8 V LVCMOS；RTL 中在 clk_50m 上升沿采样清零计数器"
+    },
+    {
+      "name": "led_user",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 LED 驱动，由计数器最高位 cnt[23] 直接驱动；管脚 F21（bank 2C），1.8 V LVCMOS"
+    }
+  ],
+  "id": "stage0"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "ws-e2 模组加 rk3588j-evm 载板的 FPGA stage0 骨架：24 位计数器驱动单颗 LED 闪烁",
+  "introduction": "stage0 是 EvoVerse SDK 为 ws-e2（TBS2009_SOM_NOR 模组加 TJ375_RK3588J_EVM 载板）生成的最小可运行骨架工程：FPGA（Titanium TJ375N1156X，timing model C4）上的 LED 闪烁设计，只占用时钟、复位、LED 三类骨架信号，用于打通工程生成、综合、布局布线、烧录、板上观察的完整链路。目录内文件全部由 SDK 从模组 pin map 生成，不应手工编辑。\n\n顶层 rk3588j_evm_stage0 为单时钟域逻辑：24 位计数器 cnt 在 clk_50m 上升沿递增，arst_n 为低时清零（RTL 敏感列表只含时钟上升沿，属同步清零），cnt[23] 直接驱动 led_user，50 MHz 下完整闪烁周期约 0.34 s；无 PLL、无 IP 依赖。\n\n引导状态与验证：条目处于 PT 引导前状态，仓库内没有 rk3588j-evm-stage0.peri.xml，ISF 中 create_input_clock_gpio、create_input_gpio、create_output_gpio 三行仍为启用状态，供首次编译生成 peri.xml；md 说明 2026-10-15 生成的旧 PT 数据库（bank 2D 仍为 1.8 V）已随 2026-12-07 重生成废弃，ISF 已把 2D 改为 1.2 V。目录内没有仿真目录，也没有编译产物；md 的验收标准是烧录上电后用户 LED 周期性闪烁，未声明硬件验证结论。",
+  "features": [
+    "最小骨架：顶层只有 clk_50m、arst_n、led_user 三个信号",
+    "24 位计数器最高位 cnt[23] 直驱 LED，50 MHz 下闪烁周期约 0.34 s",
+    "单时钟域、无 PLL、无 IP 依赖，用于复核模组加载板 FPGA 链路健康状态",
+    "ISF 管脚：clk_50m 走 M10（3.3 V LVCMOS），arst_n 走 F2、led_user 走 K1（均 1.8 V LVCMOS）",
+    "ISF bank 电压：2A、2B、2C、2E、4A 至 4D 为 1.8 V，2D 为 1.2 V，BL、BR、TL、TR 各 bank 为 3.3 V",
+    "sdc 只声明 create_clock -name clk_50m -period 20.000",
+    "处于 PT 引导前状态：无 peri.xml，ISF 中三条 create_ 创建行保持启用"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "板载系统时钟输入；管脚 M10，3.3 V LVCMOS；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效复位；管脚 F2，1.8 V LVCMOS；RTL 中在 clk_50m 上升沿采样清零计数器"
+    },
+    {
+      "name": "led_user",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 LED 驱动，由计数器最高位 cnt[23] 直接驱动；管脚 K1，1.8 V LVCMOS"
+    }
+  ],
+  "id": "stage0"
+}

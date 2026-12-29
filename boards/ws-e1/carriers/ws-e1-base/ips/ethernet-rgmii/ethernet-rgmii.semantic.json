@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载千兆以太网工程：TSE MAC 加 RGMII PHY 接口，带 MAC/UDP 发包与接收环回。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 RGMII 接口连接外部 PHY 芯片（如 RTL8211）实现千兆以太网通信，并自带 MAC 层与 UDP 层数据包生成器和接收转发送的环回通路，便于做链路测试。顶层是 rtl/temac_ex.v，模块名 temac_ex，共 35 个端口。\n\n数据通路是两个 AXI4-Stream 多路选择器串起来的：第一个选择器在 UDP 图案与 MAC 图案之间选一路，第二个选择器在图案与接收环回之间选一路，两个选择信号 axi4_st_mux_select 与 pat_mux_select 都由 APB3 寄存器模块 reg_apb3 输出，取值为 0 时分别是 UDP 图案和图案直通，取值为 1 时分别是 MAC 图案和接收转发送环回。寄存器访问经 apb3_2_axi4_lite 桥转成 AXI4-Lite 再进 TSE MAC。TSE MAC 封装是 rtl/test_tse.v，由 Efinity IP Manager 生成，内部带 FIFO、tsemac 核以及 mii_if、rgmii_if、rgmii_sync、rgmii、rmii_if 等接口模块；硬核配置在 rtl/settings.json，标识为 efinixinc.com 的 ethernet 库 efx_tsemac 4.3 版，收发 FIFO 都使能、深度都是 2048、AXIS 数据位宽 8 位、PHY 接口模式 0。\n\n实际端口名与说明文档不一致：RGMII 发送与接收的数据、控制和时钟都拆成了 HI 与 LO 两组，例如 rgmii_txd_HI 与 rgmii_txd_LO、rgmii_rx_ctl_HI 与 rgmii_rx_ctl_LO，而文档里写的 rgmii_txd、rgmii_tx_ctl 等单组名字在源码中不存在。顶层还有两点要知道：pll_rstn 输出恒为 1，PHY 复位 phy_rstn 直接由开关 sw6 驱动。条目里另有 rgmii_2_rmii.v 与 DaulClkFifo.v 两个文件，顶层 temac_ex 与 test_tse 都没有例化它们。约束目录只有 timing_Ti60.sdc，说明文档提到的 temac_ex.peri.xml 在本条目内不存在；SDC 给 clk 定义 20 纳秒即 50MHz、给 clk_125m 与 rgmii_rxc 定义 8 纳秒即 125MHz、给 clk_125m_90deg 定义带 2 到 6 纳秒波形的 8 纳秒时钟、给 JTAG 时钟定义 100 纳秒，并把五个时钟设为互斥组；SDC 里还残留一条未注释的占位约束 create_clock -period <USER_PERIOD>，并引用了顶层不存在的端口名 rgmii_rx_ctl 与 jtag_inst2 系列端口。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层 temac_ex 把 TSE MAC、RGMII 接口、APB3 寄存器、两个 AXI4-Stream 选择器和两个发包器串成一条测试通路",
+    "第一个选择器在 UDP 图案与 MAC 图案之间切换，第二个选择器在图案与接收转发送环回之间切换",
+    "两个选择信号由 reg_apb3 寄存器模块输出，寄存器访问经 apb3_2_axi4_lite 桥转成 AXI4-Lite",
+    "RGMII 发送与接收的数据、控制和时钟都拆成 HI 与 LO 两组端口，没有单组的 rgmii_txd 这类名字",
+    "TSE MAC 配置为收发 FIFO 都使能、深度 2048、AXIS 数据位宽 8 位、PHY 接口模式 0",
+    "pll_rstn 输出恒为 1，PHY 复位 phy_rstn 直接由开关 sw6 驱动",
+    "条目内的 rgmii_2_rmii.v 与 DaulClkFifo.v 未被顶层或 TSE MAC 封装例化",
+    "SDC 定义 50MHz 系统时钟、125MHz 的 RGMII 收发时钟与 90 度相移时钟、10MHz JTAG 时钟并设为互斥组"
+  ],
+  "interfaces": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟，SDC 周期 20 纳秒即 50MHz"
+    },
+    {
+      "name": "clk_125m",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 125MHz 参考时钟，SDC 周期 8 纳秒"
+    },
+    {
+      "name": "pll_0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL 锁定指示"
+    },
+    {
+      "name": "pll_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "PLL 复位输出，顶层恒定驱动为 1"
+    },
+    {
+      "name": "sw6",
+      "direction": "input",
+      "width": 1,
+      "description": "板载开关，直接驱动 phy_rstn"
+    },
+    {
+      "name": "phy_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 复位输出，等于 sw6"
+    },
+    {
+      "name": "rgmii_txd_HI",
+      "direction": "output",
+      "width": 4,
+      "description": "RGMII 发送数据高半组"
+    },
+    {
+      "name": "rgmii_txd_LO",
+      "direction": "output",
+      "width": 4,
+      "description": "RGMII 发送数据低半组"
+    },
+    {
+      "name": "rgmii_tx_ctl_HI",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送控制高半组"
+    },
+    {
+      "name": "rgmii_tx_ctl_LO",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送控制低半组"
+    },
+    {
+      "name": "rgmii_txc_HI",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送时钟高半组"
+    },
+    {
+      "name": "rgmii_txc_LO",
+      "direction": "output",
+      "width": 1,
+      "description": "RGMII 发送时钟低半组"
+    },
+    {
+      "name": "rgmii_rxd_HI",
+      "direction": "input",
+      "width": 4,
+      "description": "RGMII 接收数据高半组"
+    },
+    {
+      "name": "rgmii_rxd_LO",
+      "direction": "input",
+      "width": 4,
+      "description": "RGMII 接收数据低半组"
+    },
+    {
+      "name": "rgmii_rx_ctl_HI",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收控制高半组"
+    },
+    {
+      "name": "rgmii_rx_ctl_LO",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收控制低半组"
+    },
+    {
+      "name": "rgmii_rxc",
+      "direction": "input",
+      "width": 1,
+      "description": "RGMII 接收时钟，SDC 周期 8 纳秒"
+    },
+    {
+      "name": "phy_mdi",
+      "direction": "input",
+      "width": 1,
+      "description": "PHY 管理接口数据输入"
+    },
+    {
+      "name": "phy_mdo",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理接口数据输出"
+    },
+    {
+      "name": "phy_mdo_en",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理接口数据输出使能"
+    },
+    {
+      "name": "phy_mdc",
+      "direction": "output",
+      "width": 1,
+      "description": "PHY 管理接口时钟"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "UART 发送"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "UART 接收"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 时钟，SDC 周期 100 纳秒"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 数据输入"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "硬核 JTAG 数据输出"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 选择"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 捕获控制"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 移位控制"
+    },
+    {
+      "name": "jtag_inst1_UPDATE",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 更新控制"
+    },
+    {
+      "name": "jtag_inst1_RESET",
+      "direction": "input",
+      "width": 1,
+      "description": "硬核 JTAG 复位"
+    },
+    {
+      "name": "io_jtag_tms",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 模式选择"
+    },
+    {
+      "name": "io_jtag_tdi",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 数据输入"
+    },
+    {
+      "name": "io_jtag_tdo",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 JTAG 数据输出"
+    },
+    {
+      "name": "io_jtag_tck",
+      "direction": "input",
+      "width": 1,
+      "description": "用户 JTAG 时钟"
+    }
+  ],
+  "id": "ethernet-rgmii"
+}

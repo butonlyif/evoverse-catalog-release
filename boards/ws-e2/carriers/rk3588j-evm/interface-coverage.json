@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "target": {
+    "boardId": "ws-e2",
+    "carrierId": "rk3588j-evm",
+    "moduleId": "ws-e2",
+    "revision": "V01"
+  },
+  "interfaces": [
+    {
+      "id": "pcie3-0-x4",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "pcie2-0-x3",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "typec0-typec1",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "usb2-0-host0-host1",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "hdmi-tx0-hdmi-tx1-hdmi-rx",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "gmac1-gigabit-ethernet",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "sata",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "sdmmc0",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "audio",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    },
+    {
+      "id": "tj375-sfp-x2-sdi-12g-x2-fmc-hpc-ethercat-lan9252-can-fd-x2-emmc-32gb",
+      "hardware": "UNVERIFIED",
+      "firmware": "UNVERIFIED",
+      "rootfs": "UNVERIFIED",
+      "sysroot": "UNVERIFIED",
+      "hardwareTest": "NOT_RUN",
+      "evidence": [
+        "platforms/rk3588/platform.yaml"
+      ]
+    }
+  ]
+}
