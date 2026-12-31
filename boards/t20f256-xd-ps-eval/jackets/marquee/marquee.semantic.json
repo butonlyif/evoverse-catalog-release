@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "T20F256 评估板入门 jacket：10 位 one-hot LED 跑马灯，含自检仿真与权威约束",
+  "introduction": "marquee 是 t20f256-xd-ps-eval 独立评估板（Trion T20F256，timing model C4）上的入门级 jacket 交付物：用参数化 one-hot 跑马灯核心驱动板上 10 个用户 LED，演示 jacket 的标准交付形态，即 RTL、自检仿真、权威约束与 Efinity 2026.1 工程快照。它给第一次接触该板卡的工程师一个可直接编译烧录、行为可预测的最小完整设计。\n\n设计为单时钟域同步逻辑：arst_n_i 异步低有效，经 3 级同步器在时钟域内同步释放；STEP_CYCLES 计数器以 clock enable 语义产生单周期 step_tick，不生成派生时钟；one-hot 寄存器循环左移驱动 led_o[9:0]。顶层 t20f256_xd_ps_eval_marquee 只做端口直连，以 LEDS=10 实例化核心 led_marquee。\n\n验证状态：工程 XML 的 description 字段标记 hardware-validated，已在硬件上验证（板上观察到 10 个 LED 的 one-hot 跑马灯，按 BUT1 复位后从 LED0 重新开始）；sim/tb_led_marquee.v 为自检 testbench，以 STEP_CYCLES=4 提速，校验复位值、one-hot、循环左移、保持间隔四条性质。",
+  "features": [
+    "10 位 one-hot 跑马灯：led_o[9:0] 循环左移，复位值 bit0 亮",
+    "复位异步置位、3 级同步器同步释放，内部逻辑只用同步后的 rst_n",
+    "步进节拍用 clock enable 语义的单周期 step_tick，不生成派生时钟",
+    "参数化核心 led_marquee：LEDS 默认 10，STEP_CYCLES 默认 6250000",
+    "权威约束：pins.isf 给管脚与 3.3 V LVTTL/LVCMOS 电平，sdc 只声明 20 ns 主时钟",
+    "自检仿真 tb_led_marquee 校验复位值、one-hot、循环左移、保持间隔四条性质",
+    "Efinity 2026.1 工程快照，unified_flow，seed=1，Debugger auto_instantiation 关闭"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m_i",
+      "direction": "input",
+      "width": 1,
+      "description": "50 MHz 系统时钟输入，接 GCLK；管脚 H13（bank 3D_3E），3.3 V LVTTL/LVCMOS；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n_i",
+      "direction": "input",
+      "width": 1,
+      "description": "异步低有效复位，接板上按键 BUT1；管脚 A4（bank 1D_1E），3.3 V LVTTL/LVCMOS"
+    },
+    {
+      "name": "led_o",
+      "direction": "output",
+      "width": 10,
+      "description": "10 个用户 LED 驱动，one-hot 输出；led_o[0] 管脚 T8（bank 4B），led_o[1] 至 led_o[9] 管脚 T9/T10/T11/T12/R13/T14/R14/T15/R15（bank 4A），3.3 V LVTTL/LVCMOS"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "STEP_CYCLES",
+      "default": "6250000",
+      "description": "步进周期数，顶层与核心 led_marquee 共用；50 MHz 下 6250000 对应 8 Hz 步进、整圈约 1.25 s；仿真以 4 提速"
+    },
+    {
+      "name": "LEDS",
+      "default": "10",
+      "description": "核心 led_marquee 的 LED 位数；顶层固定以 10 实例化"
+    }
+  ],
+  "id": "marquee"
+}

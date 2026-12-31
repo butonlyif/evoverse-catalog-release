@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "target": {
+    "boardId": "wec-23588",
+    "carrierId": "wec-23588",
+    "moduleId": "wec-23588",
+    "revision": "v10"
+  },
+  "inputs": {
+    "bspManifest": "bsp/manifest.json",
+    "layout": "bsp/layouts/wec-23588-parameter.txt"
+  },
+  "build": {
+    "br2External": "board-wec-23588",
+    "buildrootDefconfig": "wec23588_rk3588_defconfig",
+    "ubootDefconfig": "rk3588_defconfig",
+    "socFamily": "rk3588",
+    "imageDirectory": "wec-23588-image",
+    "parameterArtifact": "wec-23588-parameter.txt",
+    "ubootSource": "u-boot",
+    "rkbinSource": "rkbin",
+    "bl31": "bin/rk35/rk3588_bl31_v1.56.elf",
+    "bl32": "bin/rk35/rk3588_bl32_v1.23.bin",
+    "flashPackage": {
+      "format": "rkaf",
+      "model": "WEC-23588",
+      "manufacturer": "EvoVerse",
+      "entries": [
+        { "name": "idbloader", "artifact": "idbloader.img", "role": "loader" },
+        { "name": "parameter", "artifact": "wec-23588-parameter.txt", "role": "parameter" },
+        { "name": "uboot", "artifact": "u-boot.itb", "partition": "uboot" },
+        { "name": "boot", "artifact": "boot.img", "partition": "boot" },
+        { "name": "rootfs", "artifact": "rootfs.ext4", "partition": "rootfs" }
+      ]
+    }
+  }
+}

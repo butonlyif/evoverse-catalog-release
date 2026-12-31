@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 MIPI CSI-2 环回测试工程：TX 发 PRBS9 图案、RX 校验误码。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 MIPI DPHY TX 与 RX 硬核做板级环回信号完整性测试：发送侧生成 PRBS9 伪随机图案，经板载走线环回到接收侧，接收侧逐字节校验并统计误码。顶层是 rtl/Top.v，模块名 Top，共 145 个端口，本语义层只列功能上重要的端口，通道 1 到 3 与通道 0 同名规律。顶层直接例化的模块有：7 个参数化复位同步器 reset、发送时序控制 MipiTxCtrl、发送数据发生 MipiTxData8B、发送硬核封装 hard_csi_tx、接收监测 MipiRxMoni、接收数据校验 MipiRxData8B、接收复位控制 MipiRxCtrl、接收硬核封装 hard_csi_rx，以及调试核 edb_top。\n\n发送数据通路由 MipiTxData8B 用 PRBS9GenX8 产生 8 位伪随机位，再扩展成 64 位、每字节取 0xAA 或 0x55 的测试图案；接收侧 MipiRxData8B 先判断每字节是否为 0xAA 或 0x55，把偏差折算成校验位后送入 PRBS9ChkX8，输出 8 位错误与 8 位正确指示，顶层再用 RxErrCnt 累计误码并按秒统计 TxDataRate 与测试时长。收发两侧各有一个 AXI4-Lite 读轮询状态机：发送侧地址从 0x00 每拍加 4、到 0x18 归零，但只对 0x00、0x04、0x08、0x0c 四个地址解码出中断状态、中断使能、通道停止态与 ULPS 状态；接收侧地址到 0x28 归零，但只解码 0x00 到 0x14 六个地址，0x18 到 0x28 的通道 4 到 7 与时钟通道 ULPS 状态寄存器声明了却没有写入。两个硬核的 AXI 写通道都被固定接死，写不生效。分辨率、帧率、消隐、数据类型、通道数等配置来自 edb_top 调试核，源码注释标为 VIO 控制，不来自 AXI。\n\n按源码核对，说明文档与源码有多处不一致。文档说 2 通道，但 ISF 给 mipi_dphy_tx_inst1 与 mipi_dphy_rx_inst2 都配了 4 个数据通道，顶层参数 NUM_DATA_LANE 也是 4，只有硬核封装 hard_csi_tx 与 hard_csi_rx 是按 2 通道生成的。文档列出的 constraints/Ti180MIPI.peri.xml 在本条目内不存在，约束目录只有 top.sdc、mipi.sdc 与 Ti180_mipi_io.isf。ISF 为 gpio_inst1 声明了 reset_n 输入引脚、为 gpio_inst6 声明了 pll_refclk 输入引脚，但顶层把 reset_n 端口注释掉并把内部 reset_n 恒置为 1，顶层也没有 pll_refclk 端口。文档说 AXI4-Lite 轮询 FSM 控制测试流程，实际只有读轮询，写通道被接死。条目自身还缺依赖：顶层与 MIPITest.v 例化的 edb_top 调试核不在条目内，MIPITxProcess.v 例化的 EFX_RAM10 与 efx_ram_10k.v 定义的 EFX_RAM_10K 名字不一致，Top.v、MipiRxProcess.v、MIPITxProcess.v 引用 的 include 路径 source/MIPI_RAW/MIPI_Parameter.v 在条目内不存在。MIPITest.v 的 MipiTest 模块、efx_csi2_rx.sv 与 efx_csi_tx.sv 都没有被顶层例化。顶层还有若干未声明信号被直接使用：MipiRx_VALID、RxUlpsActiveClkNot、rx_axi_rdata、RxsyncHs、mipi_dphy_tx_inst1_ESC_CLK、mipi_dphy_rx_inst2_CAL_CLK；datatype 与 word_count 各被声明两次；r_pass、r_fail、flash_cnt、error_bit 声明后没有任何驱动，导致 led[1] 到 led[3] 无驱动。SDC 方面，top.sdc 对 mipi_dphy_rx_clk_CLKOUT 与 mipi_dphy_tx_SLOWCLK 各定义两次 create_clock，周期分别是 8 纳秒与 6.4 纳秒，mipi.sdc 又各定义一次 10 纳秒；top.sdc 还给非端口信号 mipi_dphy_rx_inst2_CAL_CLK 与 mipi_dphy_tx_inst1_ESC_CLK 定义时钟。mipi.sdc 的输入输出延迟约束引用的端口名在顶层端口表里不存在，还把 pixel_clk 定义为 15 纳秒，与 top.sdc 的 5 纳秒冲突。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层模块名为 Top，共 145 个端口，直接例化 7 个复位同步器与收发两侧控制逻辑",
+    "发送侧由 MipiTxCtrl 计算时序，MipiTxData8B 用 PRBS9GenX8 生成 0xAA 与 0x55 图案",
+    "接收侧由 MipiRxMoni 测分辨率与消隐，MipiRxData8B 用 PRBS9ChkX8 校验并输出误码",
+    "收发两侧各有 AXI4-Lite 读轮询状态机，发送侧读 0x00 到 0x18，接收侧读 0x00 到 0x28",
+    "硬核封装 hard_csi_tx 与 hard_csi_rx 按 2 数据通道生成，条目端口与 ISF 却是 4 通道",
+    "复位由 pll_inst1_LOCKED 与 pll_inst2_LOCKED 相与产生，内部 reset_n 恒为 1",
+    "两个 DPHY 字节时钟被两份 SDC 重复定义三次，周期互不相同",
+    "条目缺少 edb_top 调试核与 EFX_RAM10 模块，include 路径 source/MIPI_RAW 也不存在"
+  ],
+  "interfaces": [
+    {
+      "name": "MIPI_REF_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 参考时钟输入，顶层端口表里未被内部逻辑使用"
+    },
+    {
+      "name": "pll_inst1_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL1 锁定指示，与 pll_inst2_LOCKED 相与生成内部复位 Reset_N"
+    },
+    {
+      "name": "pll_inst2_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL2 锁定指示，与 pll_inst1_LOCKED 相与生成内部复位 Reset_N"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "像素时钟，top.sdc 周期 5 纳秒，mipi.sdc 周期 15 纳秒"
+    },
+    {
+      "name": "mipi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 侧时钟，同时作为两个硬核的 AXI 时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "接收侧校准时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "发送侧 ESC 时钟，SDC 周期 50 纳秒"
+    },
+    {
+      "name": "clk0",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL1 输出时钟，SDC 周期 40 纳秒，顶层未使用"
+    },
+    {
+      "name": "pll_inst2_CLKOUT2",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL2 输出时钟，SDC 周期 20 纳秒"
+    },
+    {
+      "name": "pll_inst2_CLKOUT3",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL2 输出时钟，SDC 周期 40 纳秒"
+    },
+    {
+      "name": "mipi_pll_refclkp",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI PLL 外部参考时钟输入"
+    },
+    {
+      "name": "mipi_dphy_rx_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "接收 DPHY 输出的高速字节时钟，top.sdc 定义 8 与 6.4 纳秒，mipi.sdc 定义 10 纳秒"
+    },
+    {
+      "name": "mipi_dphy_tx_SLOWCLK",
+      "direction": "input",
+      "width": 1,
+      "description": "发送 DPHY 输出的高速字节时钟，top.sdc 定义 8 与 6.4 纳秒，mipi.sdc 定义 10 纳秒"
+    },
+    {
+      "name": "start_transfer_n",
+      "direction": "input",
+      "width": 1,
+      "description": "启动传输输入，低有效，顶层未使用"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "接收通道 0 高速数据；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 高速数据有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SKEWCAL",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 偏斜校准指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SYNC",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 同步指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_SOTSYNC_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 起始同步错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ERR_SOT_HS_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 高速起始错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ESC_LAN0_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 ESC 时钟；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ESC_LAN0_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 ESC 错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_LINESTATE_LAN0_ERROR",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 线状态错误；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_STOPSTATE_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 停止态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_LAN0_ENTER",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 进入超低功耗态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ULPS_LAN0_ACTIVEN",
+      "direction": "input",
+      "width": 1,
+      "description": "接收通道 0 超低功耗态激活指示，低有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RX_DATA_ESC",
+      "direction": "input",
+      "width": 8,
+      "description": "接收侧 ESC 数据输入"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RX_TRIGGER_ESC",
+      "direction": "input",
+      "width": 4,
+      "description": "接收侧 ESC 触发输入"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_ERR_CONTENTION_LP0",
+      "direction": "input",
+      "width": 1,
+      "description": "接收侧 LP0 竞争错误指示；LP1 同名规律"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "接收 DPHY 复位输出，源码直接赋为内部恒 1 的 reset_n"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RST0_N",
+      "direction": "output",
+      "width": 1,
+      "description": "接收 FIFO 复位输出，源码同样直接赋为内部 reset_n"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_FORCE_RX_MODE",
+      "direction": "output",
+      "width": 1,
+      "description": "接收侧强制接收模式输出，顶层未赋值"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_DATA",
+      "direction": "output",
+      "width": 16,
+      "description": "发送通道 0 高速数据；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_REQUEST",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 高速发送请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_HIGHVALID",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 高位字有效；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_SKEWCAL",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 偏斜校准输出；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_LAN0_READY",
+      "direction": "input",
+      "width": 1,
+      "description": "发送通道 0 高速发送就绪；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_HS_CLK_REQUEST",
+      "direction": "output",
+      "width": 1,
+      "description": "发送时钟通道高速发送请求"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_DATA_ESC",
+      "direction": "output",
+      "width": 8,
+      "description": "发送侧 ESC 数据输出"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_TX_TRIGGER_ESC",
+      "direction": "output",
+      "width": 4,
+      "description": "发送侧 ESC 触发输出"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_REQUESTESC_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 ESC 请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_STOPSTATE_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "发送通道 0 停止态指示；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_ULPS_LAN0_ENTER",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 进入超低功耗态请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_ULPS_LAN0_EXIT",
+      "direction": "output",
+      "width": 1,
+      "description": "发送通道 0 退出超低功耗态请求；通道 1 到 3 同名规律"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "发送 DPHY 复位输出，直接赋为内部 reset_n"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_UNLOCK",
+      "direction": "input",
+      "width": 1,
+      "description": "发送 DPHY PLL 失锁指示"
+    },
+    {
+      "name": "mipi_dphy_tx_inst1_PLL_SSC_EN",
+      "direction": "output",
+      "width": 1,
+      "description": "发送 DPHY 扩频使能输出，顶层未赋值"
+    },
+    {
+      "name": "led",
+      "direction": "output",
+      "width": 4,
+      "description": "指示灯输出，只有 led[0] 由接收字节时钟计数器驱动，led[1] 到 led[3] 无驱动"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "调试核 JTAG 时钟，接 edb_top，SDC 周期 100 纳秒"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "调试核 JTAG 数据输入，接 edb_top"
+    },
+    {
+      "name": "jtag_inst1_TMS",
+      "direction": "input",
+      "width": 1,
+      "description": "调试核 JTAG 模式选择，接 edb_top"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "调试核 JTAG 数据输出，接 edb_top"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "顶层数据通道数，用于收发两侧 DPHY 映射总线位宽"
+    },
+    {
+      "name": "TCo_C",
+      "default": "1",
+      "description": "仿真用寄存器输出延迟，单位为 100ps"
+    },
+    {
+      "name": "RightCntWidth_C",
+      "default": "24",
+      "description": "接收校验模块 PRBS9ChkX8 的正确计数位宽"
+    }
+  ],
+  "id": "mipi-loopback-test"
+}

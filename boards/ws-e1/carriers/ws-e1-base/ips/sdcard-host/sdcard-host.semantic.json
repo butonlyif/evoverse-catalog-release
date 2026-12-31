@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "ws-e1 板载 SD 卡主机工程：RISC-V SoC 加 SD Host 硬核与 APB 桥。",
+  "introduction": "这是 ws-e1-base 载板上的板载专用 IP，用 RISC-V SoC 配合 SD Host 控制器硬核访问 SD 卡。顶层是 rtl/TJ180A484S.v，模块名 TJ180A484S，共 129 个端口，本语义层只列功能上重要的端口，DDR 第二个端口与第一个端口同名规律。顶层只直接例化一个模块 top_soc_sd；top_soc_sd 再例化 APB3 到 AXI4-Lite 桥 apb3_2_axi4_lite_sdhost、SD Host 封装 tj180a484s_sdhost 和 SoC 封装 soc_ti180。数据通路是 SoC 的 APB 从机 2 经 APB 桥读写 SD Host 寄存器，SD Host 的 ADMA 主端口接到 SoC 的 DDR 主端口 1，SoC 的 DDR 从端口 io_ddrA 接到顶层 ddr_inst 的 AXI 端口 0。\n\n顶层自己做三件事：由 pll_sys_LOCKED 与 pll_ddr_LOCKED 相与产生高有效异步复位并送入 SoC；用一个三态配置状态机驱动 DDR 配置引脚，IDLE 状态计数到 0xff 后拉高 CFG_START，等到 ddr_inst_CFG_DONE 后停在 CFG_DONE，并把 ddr_cfg_ok 作为两个 AXI 端口的 ARSTN；把 SoC 的 8 位 DDR 事务 ID 压成 6 位送给 DDR，并按 6 位返回。DDR AXI 端口 1 在顶层被整组接死，注释写明本板没有 DMA 引擎。top_soc_sd 内部把写保护 sd_wp 恒置 0，把 SD Host 的 sd_dat_oe 一位复制成 4 位，SD Host 的 AXI4-Lite 写选通固定为 4'hF、写响应悬空、bready 恒为 1，SoC 的 jtagCtrl_update 与 jtagCtrl_reset 固定为 0。\n\n按源码核对，说明文档与源码有多处不一致。文档列出的 SD 总线端口名 sd_cmd、sd_dat、sd_clk 在顶层并不存在，实际是拆成输入、输出、输出使能的三态端口 sd_cmd_i、sd_cmd_o、sd_cmd_oe、sd_dat_i、sd_dat_o、sd_dat_oe 以及 sd_clk_hi。文档列出的约束文件 TJ180A484S.peri.xml 在本条目内不存在，约束目录只有 tj180a484.sdc。文档列出的 RTL 文件 soc_ti180.v 在本条目内也不存在，条目只带了它的 settings.json、define 头文件和 tmpl 模板。文档没有提到顶层还有 i_ref_clk_ddr、pll_sys_CLKOUT0、pll_ddr_CLKOUT0、pll_sys_LOCKED、pll_ddr_LOCKED 这些端口，其中 clk_50M、pll_sys_CLKOUT0、pll_ddr_CLKOUT0、i_ref_clk_ddr、i_axi1_mem_clk 在顶层只接到未使用信号。SDC 给 jtag_inst1_TCK 与 jtag_inst2_TCK 的 create_clock 都被注释成占位符，却仍然用这两个时钟名写输入输出延迟；SDC 引用的 jtag_inst2 端口在顶层端口表里不存在；SDC 里没有任何生效的 set_clock_groups；SD 总线数据线的输入输出延迟全部是注释占位。条目里的 top_soc_oob.v 是另一套 OOB 顶层，没有被 TJ180A484S 例化；axi4_to_axi4l.v 只在文件末尾留了注释形式的例化模板，也没有任何模块例化它。条目内没有 testbench 或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "顶层模块名为 TJ180A484S，共 129 个端口，只直接例化 top_soc_sd",
+    "SoC 经 APB 从机 2 与 APB 桥读写 SD Host 寄存器，SD Host 的 ADMA 走 SoC 的 DDR 主端口 1",
+    "SD Host 硬核配置为数据缓冲深度 512、ADMA 数据位宽 32，APB 桥地址位宽为 10",
+    "SoC 配置为 100MHz、512 位 DDR、两个 AXI 主端口与四个 APB 从机",
+    "顶层用三态状态机驱动 DDR 配置引脚，并把配置完成信号作为两个 AXI 端口的复位",
+    "DDR AXI 端口 1 在顶层被整组接死，注释写明本板没有 DMA 引擎",
+    "文档列出的 peri.xml 与 soc_ti180.v 在条目内不存在，SD 端口名也与源码不同",
+    "SDC 的两个 JTAG 时钟定义被注释成占位符，却仍被延迟约束引用，且没有生效的时钟组"
+  ],
+  "interfaces": [
+    {
+      "name": "sd_cd_n",
+      "direction": "input",
+      "width": 1,
+      "description": "SD 卡检测输入，低有效，直接送入 SD Host"
+    },
+    {
+      "name": "sd_cmd_i",
+      "direction": "input",
+      "width": 1,
+      "description": "SD 命令线输入"
+    },
+    {
+      "name": "sd_cmd_o",
+      "direction": "output",
+      "width": 1,
+      "description": "SD 命令线输出值"
+    },
+    {
+      "name": "sd_cmd_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "SD 命令线输出使能"
+    },
+    {
+      "name": "sd_dat_i",
+      "direction": "input",
+      "width": 4,
+      "description": "SD 数据线输入，4 位"
+    },
+    {
+      "name": "sd_dat_o",
+      "direction": "output",
+      "width": 4,
+      "description": "SD 数据线输出值，4 位"
+    },
+    {
+      "name": "sd_dat_oe",
+      "direction": "output",
+      "width": 4,
+      "description": "SD 数据线输出使能，内部由一位复制成 4 位"
+    },
+    {
+      "name": "sd_clk_hi",
+      "direction": "output",
+      "width": 1,
+      "description": "SD 卡时钟输出，SDC 以 i_sd_clk 为参考给输出延迟"
+    },
+    {
+      "name": "clk_50M",
+      "direction": "input",
+      "width": 1,
+      "description": "50MHz 板级时钟，顶层只接到未使用信号，SDC 未定义时钟"
+    },
+    {
+      "name": "i_soc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "SoC 系统时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "i_sd_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "SD 基准时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "i_axi0_mem_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR AXI 端口 0 时钟，SDC 周期 10 纳秒"
+    },
+    {
+      "name": "i_axi1_mem_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR AXI 端口 1 时钟，SDC 周期 10.001 纳秒，顶层只接到未使用信号"
+    },
+    {
+      "name": "pll_sys_CLKOUT0",
+      "direction": "input",
+      "width": 1,
+      "description": "系统 PLL 输出时钟，SDC 周期 10 纳秒，顶层只接到未使用信号"
+    },
+    {
+      "name": "pll_ddr_CLKOUT0",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR PLL 输出时钟，SDC 周期 7.501 纳秒，顶层只接到未使用信号"
+    },
+    {
+      "name": "pll_sys_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "系统 PLL 锁定指示，参与顶层异步复位"
+    },
+    {
+      "name": "pll_ddr_LOCKED",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR PLL 锁定指示，参与顶层异步复位"
+    },
+    {
+      "name": "i_ref_clk_ddr",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 参考时钟输入，顶层只接到未使用信号，SDC 未定义时钟"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "调试串口接收"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "调试串口发送"
+    },
+    {
+      "name": "system_spi_0_io_sclk_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI Flash 时钟输出"
+    },
+    {
+      "name": "system_spi_0_io_ss",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI Flash 片选输出"
+    },
+    {
+      "name": "system_spi_0_io_data_0_read",
+      "direction": "input",
+      "width": 1,
+      "description": "SPI Flash 数据 0 输入；数据 1 输入同名规律"
+    },
+    {
+      "name": "system_spi_0_io_data_0_write",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI Flash 数据 0 输出值；数据 1 同名规律"
+    },
+    {
+      "name": "system_spi_0_io_data_0_writeEnable",
+      "direction": "output",
+      "width": 1,
+      "description": "SPI Flash 数据 0 输出使能；数据 1 同名规律"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 时钟，接 SoC 调试桥；SDC 的时钟定义被注释成占位符"
+    },
+    {
+      "name": "jtag_inst1_TDI",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 数据输入"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG USER1 数据输出"
+    },
+    {
+      "name": "jtag_inst1_SEL",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 选择，接 SoC 调试桥使能"
+    },
+    {
+      "name": "jtag_inst1_CAPTURE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 捕获，接 SoC 调试桥"
+    },
+    {
+      "name": "jtag_inst1_SHIFT",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 移位，接 SoC 调试桥"
+    },
+    {
+      "name": "jtag_inst1_UPDATE",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 更新，顶层未接入 SoC，SoC 侧固定为 0"
+    },
+    {
+      "name": "jtag_inst1_RESET",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG USER1 复位，顶层未接入 SoC，SoC 侧固定为 0"
+    },
+    {
+      "name": "ddr_inst_ARADDR_0",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR AXI 端口 0 读地址，高位补 0；端口 1 在顶层被接死"
+    },
+    {
+      "name": "ddr_inst_AWADDR_0",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR AXI 端口 0 写地址，高位补 0"
+    },
+    {
+      "name": "ddr_inst_WDATA_0",
+      "direction": "output",
+      "width": 512,
+      "description": "DDR AXI 端口 0 写数据"
+    },
+    {
+      "name": "ddr_inst_WSTRB_0",
+      "direction": "output",
+      "width": 64,
+      "description": "DDR AXI 端口 0 写选通"
+    },
+    {
+      "name": "ddr_inst_RDATA_0",
+      "direction": "input",
+      "width": 512,
+      "description": "DDR AXI 端口 0 读数据"
+    },
+    {
+      "name": "ddr_inst_ARVALID_0",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR AXI 端口 0 读地址有效；端口 1 恒为 0"
+    },
+    {
+      "name": "ddr_inst_AWVALID_0",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR AXI 端口 0 写地址有效；端口 1 恒为 0"
+    },
+    {
+      "name": "ddr_inst_ARID_0",
+      "direction": "output",
+      "width": 6,
+      "description": "DDR AXI 端口 0 读事务 ID，由 SoC 的 8 位 ID 取高低两段拼成"
+    },
+    {
+      "name": "ddr_inst_ARLEN_0",
+      "direction": "output",
+      "width": 8,
+      "description": "DDR AXI 端口 0 读突发长度"
+    },
+    {
+      "name": "ddr_inst_ARSIZE_0",
+      "direction": "output",
+      "width": 3,
+      "description": "DDR AXI 端口 0 读突发尺寸"
+    },
+    {
+      "name": "ddr_inst_ARBURST_0",
+      "direction": "output",
+      "width": 2,
+      "description": "DDR AXI 端口 0 读突发类型"
+    },
+    {
+      "name": "ddr_inst_ARSTN_0",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR AXI 端口 0 低有效复位，等于顶层配置状态机的完成标志"
+    },
+    {
+      "name": "ddr_inst_CFG_START",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置启动，状态机离开 IDLE 后为高"
+    },
+    {
+      "name": "ddr_inst_CFG_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置复位，状态机处于 IDLE 时为高"
+    },
+    {
+      "name": "ddr_inst_CFG_SEL",
+      "direction": "output",
+      "width": 1,
+      "description": "DDR 配置选择，顶层固定为 0"
+    },
+    {
+      "name": "ddr_inst_CFG_DONE",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 配置完成输入，状态机等待它为高"
+    },
+    {
+      "name": "ddr_inst_CTRL_BUSY",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 控制器忙指示"
+    },
+    {
+      "name": "ddr_inst_CTRL_MEM_RST_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 存储器复位有效指示，顶层未使用"
+    },
+    {
+      "name": "ddr_inst_CTRL_INT",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR 控制器中断指示，顶层未使用"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "DATA_BUFFER_DEPTH",
+      "default": "512",
+      "description": "SD Host 硬核数据缓冲深度"
+    },
+    {
+      "name": "ADMA_DATA_WIDTH",
+      "default": "32",
+      "description": "SD Host 硬核 ADMA 数据位宽"
+    },
+    {
+      "name": "ADDR_WTH",
+      "default": "10",
+      "description": "APB3 到 AXI4-Lite 桥的地址位宽"
+    }
+  ],
+  "id": "sdcard-host"
+}

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "SC850SL MIPI CSI-2 接收验证：DPHY RX 4 通道 2Gbps 加 I2C 寄存器初始化。",
+  "introduction": "这个 demo 验证 WS-E1 Base 载板上的 MIPI CSI-2 摄像头接收链路。FPGA 上电后由 smartsens_init 与 sc535_i2c_init 组成的初始化逻辑，经 i2c_master IP 向 SmartSens 摄像头模块（I2C 写地址 0x60）顺序下发 ROM 中的 200 条寄存器写入，每条 3 字节（16 位寄存器地址加 8 位数据），寄存器表是 sc535_init/sc850sl_init.mem，实际初始化的是 SC850SL；模块与目录名沿用了同厂的 sc535 命名。随后 MIPI DPHY RX 硬核（mipi_dphy_rx_inst2，MIPI_RX0，4 通道、data_rate 2000 Mbps 每通道、data_width 16）接收 CSI-2 数据流，hard_csi_rx IP 解包后输出像素流，顶层只接行与像素计数器，没有任何 UART 或显示输出。\n\n时钟与状态方面，pll_inst1（PLL_BL1）产生 clk0、pixel_clk 与 mipi_clk，pll_inst2（PLL_TL0）产生 cfg_clk、esc_clk、clk_50m 与 clk_24m，其中 clk_24m 经 GPIOL_46 的 clkout 引脚作为传感器参考时钟输出；SDC 约束 mipi_clk 10.0 ns、pixel_clk 5 ns、mipi_dphy_rx_clk_CLKOUT 6.4 ns、cfg_clk 10 ns、esc_clk 50 ns，并把 mipi_clk、字节时钟、pixel_clk 与 JTAG 时钟设为互斥时钟组。顶层另有一个 mipi_clk 域的调试状态机，循环用 AXI4-Lite 读 hard_csi_rx 的 0x00 至 0x28 寄存器并存入 r_rx_dbg_reg_1P[0:15]，供 Efinity Debugger 在线观察；trig_o（GPIOL_07）按 30fps 周期输出触发脉冲。\n\n验证状态方面，工程 XML 记录 last_run_state=pass、last_run_flow=bitstream（passive 配置模式），但 Debugger 自动例化为关闭、顶层也没有调试核实例，目录内没有 bitstream 产物或板上验证记录，因此链路是否正常收图需要自行重新使能 Debugger 观察 init_done、datatype 与 word_count 以及 pcnt 与 lcnt 计数。顶层 top 共 62 个端口，此处列出时钟、复位、四条通道的 HS 数据与有效、触发与 I2C 共 24 个，其余 38 个为 DPHY RX 的 ESC、ULPS、STOPSTATE、SKEWCAL、SYNC、SOTSYNC、LINESTATE 状态信号，未逐一列出。",
+  "features": [
+    "上电后经 i2c_master IP 向传感器写地址 0x60 顺序下发 ROM 中 200 条寄存器，每条 3 字节。",
+    "寄存器表为 sc535_init/sc850sl_init.mem，实际初始化 SC850SL，模块与目录名沿用同厂 sc535 命名。",
+    "MIPI DPHY RX 硬核 mipi_dphy_rx_inst2 为 MIPI_RX0、4 通道、2000 Mbps/通道、data_width 16。",
+    "hard_csi_rx IP 解包后输出 48 位像素流与 hs/vs，顶层只用它驱动 pcnt/lcnt 行像素计数器。",
+    "调试状态机在 mipi_clk 域循环 AXI4-Lite 读 hard_csi_rx 的 0x00 至 0x28 寄存器存入 16 项数组。",
+    "clk_24m 经 GPIOL_46 的 clkout 引脚输出作传感器参考时钟，xshutdn（GPIOL_01）在 peri 中固定拉高。",
+    "trig_o（GPIOL_07）按 30fps 周期输出触发脉冲；I2C 走 GPIOL_43（SCL）与 GPIOL_02（SDA），3.3V。",
+    "顶层 12 个参数中只有 NUM_DATA_LANE 与 PACK_BIT 被逻辑使用，其余 10 个为 1080p 示例遗留。"
+  ],
+  "interfaces": [
+    {
+      "name": "mipi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY RX 与 hard_csi_rx 的工作时钟，来自 pll_inst1，SDC 约束周期 10.0 ns。"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "像素域时钟，来自 pll_inst1，SDC 约束周期 5 ns，驱动行像素计数器。"
+    },
+    {
+      "name": "cfg_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "配置时钟，来自 pll_inst2，同时在顶层被赋给 DPHY RX 的 CAL_CLK，SDC 约束周期 10 ns。"
+    },
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "I2C 初始化与触发脉冲的参考时钟，来自 pll_inst2。"
+    },
+    {
+      "name": "pll0_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst2 锁定指示，与 pll1_locked 相与后作为设计复位。"
+    },
+    {
+      "name": "pll1_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "pll_inst1 锁定指示，与 pll0_locked 相与后作为设计复位。"
+    },
+    {
+      "name": "mipi_dphy_rx_clk_CLKOUT",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY RX 高速字节时钟，SDC 约束周期 6.4 ns，接 hard_csi_rx 的 clk_byte_HS。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RESET",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX 异步复位（低有效），等于两路 PLL 锁定相与。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_RST0_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY RX FIFO 复位（低有效），等于两路 PLL 锁定相与。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 0 的 HS 数据，接 hard_csi_rx 的 RxDataHS0。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN1_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 1 的 HS 数据，接 hard_csi_rx 的 RxDataHS1。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN2_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 2 的 HS 数据，接 hard_csi_rx 的 RxDataHS2。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN3_DATA",
+      "direction": "input",
+      "width": 16,
+      "description": "数据通道 3 的 HS 数据，接 hard_csi_rx 的 RxDataHS3。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN0_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 数据有效，顶层把同一信号复制两位送入 hard_csi_rx。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN1_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 1 的 HS 数据有效，顶层把同一信号复制两位送入 hard_csi_rx。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN2_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 2 的 HS 数据有效，顶层把同一信号复制两位送入 hard_csi_rx。"
+    },
+    {
+      "name": "mipi_dphy_rx_inst2_HS_LAN3_VALID",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 3 的 HS 数据有效，顶层把同一信号复制两位送入 hard_csi_rx。"
+    },
+    {
+      "name": "trig_o",
+      "direction": "output",
+      "width": 1,
+      "description": "摄像头触发脉冲输出，接引脚 GPIOL_07（3.3V），在 30fps 周期内的第 100 到 500 个计数之间为高。"
+    },
+    {
+      "name": "scl_o",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C SCL 输出数据，接引脚 GPIOL_43（3.3V LVCMOS 双向）。"
+    },
+    {
+      "name": "scl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C SCL 输出使能。"
+    },
+    {
+      "name": "scl_i",
+      "direction": "input",
+      "width": 1,
+      "description": "传感器 I2C SCL 输入回读。"
+    },
+    {
+      "name": "sda_o",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C SDA 输出数据，接引脚 GPIOL_02（3.3V LVCMOS 双向）。"
+    },
+    {
+      "name": "sda_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "传感器 I2C SDA 输出使能。"
+    },
+    {
+      "name": "sda_i",
+      "direction": "input",
+      "width": 1,
+      "description": "传感器 I2C SDA 输入回读。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "数据通道数，决定 DPHY RX 各通道状态向量的位宽。"
+    },
+    {
+      "name": "PACK_BIT",
+      "default": "48",
+      "description": "像素流打包位宽，决定 rx_out_data 的宽度。"
+    },
+    {
+      "name": "PIXEL_BIT",
+      "default": "24",
+      "description": "像素位宽，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "HSA",
+      "default": "5",
+      "description": "行同步前肩像素数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "HBP",
+      "default": "5",
+      "description": "行后肩像素数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "HFP",
+      "default": "1024",
+      "description": "行前肩像素数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "HACT_CNT",
+      "default": "1920",
+      "description": "行有效像素数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "VSA",
+      "default": "1",
+      "description": "场同步前肩行数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "VBP",
+      "default": "1",
+      "description": "场后肩行数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "VFP",
+      "default": "100",
+      "description": "场前肩行数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "VACT_CNT",
+      "default": "1080",
+      "description": "场有效行数，顶层逻辑未使用，属 1080p 示例遗留。"
+    },
+    {
+      "name": "DATATYPE",
+      "default": "6'h24",
+      "description": "CSI-2 数据类型参数（注释标为 RGB888），顶层逻辑未使用，属 1080p 示例遗留。"
+    }
+  ],
+  "id": "mipi-csi-rx-sc850sl"
+}

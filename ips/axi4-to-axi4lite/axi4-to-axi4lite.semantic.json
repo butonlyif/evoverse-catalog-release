@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "AXI4 从接口到 AXI4-Lite 主接口的单拍协议桥，地址数据握手直通并回传事务 ID。",
+  "introduction": "这个 IP 用在 SoC 的 AXI4 主总线需要接一个只懂 AXI4-Lite 的外设（比如 SD Host 控制器）时，把 AXI4 事务降级成 AXI4-Lite 单拍事务。实现方式是纯直通：地址、数据、字节选通、valid 与 ready 全部用组合逻辑直接相连，两侧握手在同一拍完成，除两个事务 ID 寄存器外没有任何状态逻辑，也没有缓冲或 outstanding 队列。\n\n集成时有两点必须按源码理解。第一，AXI4 从接口上并没有 AWLEN、AWSIZE、AWBURST 这类突发信号，说明文档里提到的突发信号在源码中不存在，因此这个桥只支持单拍事务，突发传输无法通过；读通道的 s_axi4_rlast 被恒定驱动为 1。第二，写 ID 与读 ID 在地址握手成功时锁存，随后分别作为 BID 与 RID 返回给上游，响应码 BRESP 与 RRESP 直接透传 AXI4-Lite 侧的响应。\n\n模块 axi4_to_axi4l 共 41 个端口，全部列出：每个端口都是标准 AXI 通道信号，没有可以省略的纯边带信号。来源是从 TJ180A484S_SDHOST demo 工程提取的 RTL（rtl/axi4_to_axi4l.v）。条目目录内只有这一个 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "地址、数据、字节选通、valid 与 ready 全部组合直通，两侧握手同拍完成",
+    "AXI4 从接口不含 AWLEN、AWSIZE、AWBURST 等突发信号，只支持单拍事务",
+    "读通道 s_axi4_rlast 恒为 1，读事务按单拍结束",
+    "写 ID 在写地址握手成功时锁存并作为 BID 返回，读 ID 同理作为 RID 返回",
+    "BRESP 与 RRESP 直接透传 AXI4-Lite 侧返回的响应码",
+    "除两个 8 位 ID 寄存器外无状态逻辑，无缓冲、无 outstanding 队列",
+    "地址位宽与数据位宽由参数控制，字节选通位宽等于数据位宽除以 8"
+  ],
+  "interfaces": [
+    {
+      "name": "axi_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "工作时钟，只用于锁存写 ID 与读 ID"
+    },
+    {
+      "name": "axi_rstn",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效异步复位，复位后两个 ID 寄存器清零"
+    },
+    {
+      "name": "s_axi4_awaddr",
+      "direction": "input",
+      "width": 32,
+      "description": "AXI4 从侧写地址，位宽为参数 AWIDTH"
+    },
+    {
+      "name": "s_axi4_awid",
+      "direction": "input",
+      "width": 8,
+      "description": "AXI4 从侧写事务 ID，握手成功时锁存"
+    },
+    {
+      "name": "s_axi4_awvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4 从侧写地址有效，直通到 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_awready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧写地址就绪，来自 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_wdata",
+      "direction": "input",
+      "width": 32,
+      "description": "AXI4 从侧写数据，位宽为参数 DWIDTH"
+    },
+    {
+      "name": "s_axi4_wstrb",
+      "direction": "input",
+      "width": 4,
+      "description": "AXI4 从侧写字节选通，位宽为 DWIDTH/8"
+    },
+    {
+      "name": "s_axi4_wvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4 从侧写数据有效，直通到 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_wready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧写数据就绪，来自 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_bresp",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI4 从侧写响应码，透传 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_bid",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI4 从侧写响应 ID，等于锁存的写事务 ID"
+    },
+    {
+      "name": "s_axi4_bvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧写响应有效，透传 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_bready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4 从侧写响应就绪，直通到 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_araddr",
+      "direction": "input",
+      "width": 32,
+      "description": "AXI4 从侧读地址，位宽为参数 AWIDTH"
+    },
+    {
+      "name": "s_axi4_arid",
+      "direction": "input",
+      "width": 8,
+      "description": "AXI4 从侧读事务 ID，握手成功时锁存"
+    },
+    {
+      "name": "s_axi4_arvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4 从侧读地址有效，直通到 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_arready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧读地址就绪，来自 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_rdata",
+      "direction": "output",
+      "width": 32,
+      "description": "AXI4 从侧读数据，透传 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_rresp",
+      "direction": "output",
+      "width": 2,
+      "description": "AXI4 从侧读响应码，透传 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_rid",
+      "direction": "output",
+      "width": 8,
+      "description": "AXI4 从侧读响应 ID，等于锁存的读事务 ID"
+    },
+    {
+      "name": "s_axi4_rvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧读数据有效，透传 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_rready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4 从侧读数据就绪，直通到 AXI4-Lite 侧"
+    },
+    {
+      "name": "s_axi4_rlast",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4 从侧读最后一拍标志，模块内部恒为 1"
+    },
+    {
+      "name": "m_axi4l_awaddr",
+      "direction": "output",
+      "width": 32,
+      "description": "AXI4-Lite 主侧写地址，等于 s_axi4_awaddr"
+    },
+    {
+      "name": "m_axi4l_awvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写地址有效，等于 s_axi4_awvalid"
+    },
+    {
+      "name": "m_axi4l_awready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写地址就绪，回传给 s_axi4_awready"
+    },
+    {
+      "name": "m_axi4l_wdata",
+      "direction": "output",
+      "width": 32,
+      "description": "AXI4-Lite 主侧写数据，等于 s_axi4_wdata"
+    },
+    {
+      "name": "m_axi4l_wstrb",
+      "direction": "output",
+      "width": 4,
+      "description": "AXI4-Lite 主侧写字节选通，等于 s_axi4_wstrb"
+    },
+    {
+      "name": "m_axi4l_wvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写数据有效，等于 s_axi4_wvalid"
+    },
+    {
+      "name": "m_axi4l_wready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写数据就绪，回传给 s_axi4_wready"
+    },
+    {
+      "name": "m_axi4l_bresp",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI4-Lite 主侧写响应码，回传给 s_axi4_bresp"
+    },
+    {
+      "name": "m_axi4l_bvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写响应有效，回传给 s_axi4_bvalid"
+    },
+    {
+      "name": "m_axi4l_bready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4-Lite 主侧写响应就绪，等于 s_axi4_bready"
+    },
+    {
+      "name": "m_axi4l_araddr",
+      "direction": "output",
+      "width": 32,
+      "description": "AXI4-Lite 主侧读地址，等于 s_axi4_araddr"
+    },
+    {
+      "name": "m_axi4l_arvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4-Lite 主侧读地址有效，等于 s_axi4_arvalid"
+    },
+    {
+      "name": "m_axi4l_arready",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4-Lite 主侧读地址就绪，回传给 s_axi4_arready"
+    },
+    {
+      "name": "m_axi4l_rdata",
+      "direction": "input",
+      "width": 32,
+      "description": "AXI4-Lite 主侧读数据，回传给 s_axi4_rdata"
+    },
+    {
+      "name": "m_axi4l_rresp",
+      "direction": "input",
+      "width": 2,
+      "description": "AXI4-Lite 主侧读响应码，回传给 s_axi4_rresp"
+    },
+    {
+      "name": "m_axi4l_rvalid",
+      "direction": "input",
+      "width": 1,
+      "description": "AXI4-Lite 主侧读数据有效，回传给 s_axi4_rvalid"
+    },
+    {
+      "name": "m_axi4l_rready",
+      "direction": "output",
+      "width": 1,
+      "description": "AXI4-Lite 主侧读数据就绪，等于 s_axi4_rready"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "AWIDTH",
+      "default": "32",
+      "description": "地址位宽，同时决定 s_axi4_awaddr、s_axi4_araddr、m_axi4l_awaddr、m_axi4l_araddr"
+    },
+    {
+      "name": "DWIDTH",
+      "default": "32",
+      "description": "数据位宽，同时决定两侧数据总线位宽，写字节选通位宽为 DWIDTH/8"
+    }
+  ],
+  "id": "axi4-to-axi4lite"
+}

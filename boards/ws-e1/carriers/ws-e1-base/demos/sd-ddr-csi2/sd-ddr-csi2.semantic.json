@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "kind": "demo",
+  "summary": "SD 卡图案经 DDR 与 RISC-V 读出，720p60 YUV422 由 MIPI CSI-2 TX 发出。",
+  "introduction": "这个 demo 在 TJ180A484S 上构成 SD 卡到 DDR 再到 MIPI CSI-2 发送的图像通路。顶层 rtl/top_demo.v 实例化 top_soc_sd 与 mipi_tx_top：top_soc_sd 内含 Sapphire RISC-V SOC、APB3 转 AXI4-Lite 桥与 sdhost_ctrl（SDIO 加 ADMA）、ddr_port1_reader 与 video_reader，并用 video_reader 的 CTRL.OWN_P1 位在 SOC 与 video_reader 之间切换 DDR AXI port1 的 AR/R 通路（默认 0 归 SOC，置 1 归 video_reader）。mipi_tx_top 内含 shape_video_data（2048 深异步 FIFO 加行场对齐，PPC 为 4）与 mipi_csi_tx_2p5g IP，IP 的 PPI 信号直接连到 DPHY TX2 硬核端口。\n\n视频参数在 top_demo.v 例化 mipi_tx_top 时固定为 HACT 1280、VACT 720、HSP 40、HBP 220、HFP 112、VSP 5、VBP 20、VFP 5、NUM_DATA_LANE 4、DATATYPE 0x1E（YUV422 8bit，每时钟 4 像素共 64 位），top_demo.v 顶部定义了 MIPI_TX_ENABLE，因此 MIPI 发送链路处于启用状态；注释说明取消该宏可退回只测 DDR 的隔离构建，此时 PLL 与 DPHY TX2 被拉在复位、所有通道请求置 0。video_reader 的寄存器表显示它从 ADDR（本工程 0x02000000）起循环读 NFRAME 帧、每帧 FBYTES 字节（本工程 1843200）、每 NSWITCH 帧（本工程 180，即 60 fps 下 3 秒）换一帧地址，固件按 8 帧配置，因此是 8 个图案循环。\n\n时钟与约束方面，ws-e1-sd-ddr-csi2.sdc 约束 sd_clk_100m 10 ns、sys_clk_125m 8 ns、pixel_clk 53.872 ns、esc_clk 66.667 ns、dphy_tx2_WORD_CLKOUT_HS 6.4 ns，并把 sd_clk_100m 与 sys_clk_125m 设为异步、其余时钟各自成组；JTAG 时钟约束被注释掉。文档 architecture.md 描述的时钟树为 50 MHz 外部参考进 pll_sys，PLL_TL0 输出 sd_clk_100m 与 sys_clk_125m，另有一组 MIPI PLL 提供 i_clk_27m、pixel_clk、esc_clk 与 mipi_refclk_25m。固件为 sw/top_demo 裸机工程（Eclipse 工程名 top_demo，含 makefile 与 bsp），寄存器基址为 UART 0xF8010000、ddr_port1_reader 0xF8100000、video_reader 0xF8110000、SDHC 0xF8120000。\n\n验证状态方面，目录内没有工程 XML、peri.xml、package_settings.xml，也没有 outflow、work_syn、work_pnr 与 timing.rpt，只保留了 SDC、RTL、IP、固件与文档，因此无法从工程文件确认器件绑定、PLL 与引脚配置、lane 使能以及最后一次编译状态；文档声称原工程基线已在板上验证、timing.rpt 存在 10 条 -0.3 到 -0.4 ns 的小负 slack，但这些产物当前不在目录中。顶层 top_demo 共 186 个端口（75 输入、111 输出），此处列出 SD、时钟与 PLL 锁定、DPHY TX2 的 HS 数据与握手、DDR AXI 端口代表信号、UART 与 JTAG 共 43 个，其余为 DDR 双端口的完整 AXI 信号、ESC 与 ULPS 状态信号，未逐一列出。",
+  "features": [
+    "固件用 sdhost_ctrl（SDIO 加 ADMA）把 SD 卡尾的 8 个 720p 图案读入 DDR。",
+    "video_reader 从 DDR 0x02000000 循环读 8 帧，每 180 帧换图案，OWN_P1 决定 port1 归属。",
+    "shape_video_data 用 2048 深异步 FIFO 做行场对齐，PPC 为 4，输出 1280×720 时序。",
+    "mipi_csi_tx_2p5g IP 以 datatype 0x1E 打包，驱动 DPHY TX2 的 4 条通道端口。",
+    "ddr_port1_reader 提供单突发校验读与 64 位校验和，用于 port1 通路回归。",
+    "SDC 约束 sd_clk_100m 10 ns、sys_clk_125m 8 ns、pixel_clk 53.872 ns。",
+    "目录内缺少工程 XML、peri.xml 与构建产物，无法直接打开编译或确认引脚与 lane 配置。",
+    "文档称 2 lane D-PHY，但顶层按 NUM_DATA_LANE 4 例化，实际 lane 使能无法从现有文件确认。"
+  ],
+  "interfaces": [
+    {
+      "name": "sd_cd_n",
+      "direction": "input",
+      "width": 1,
+      "description": "SD 卡检测输入（低有效），接 top_soc_sd 的 SD 主机控制器。"
+    },
+    {
+      "name": "sd_cmd_i",
+      "direction": "input",
+      "width": 1,
+      "description": "SD CMD 输入回读。"
+    },
+    {
+      "name": "sd_cmd_o",
+      "direction": "output",
+      "width": 1,
+      "description": "SD CMD 输出数据。"
+    },
+    {
+      "name": "sd_cmd_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "SD CMD 输出使能。"
+    },
+    {
+      "name": "sd_dat_i",
+      "direction": "input",
+      "width": 4,
+      "description": "SD DAT 4 位输入回读。"
+    },
+    {
+      "name": "sd_dat_o",
+      "direction": "output",
+      "width": 4,
+      "description": "SD DAT 4 位输出数据。"
+    },
+    {
+      "name": "sd_dat_oe",
+      "direction": "output",
+      "width": 4,
+      "description": "SD DAT 4 位输出使能。"
+    },
+    {
+      "name": "sd_clk_hi",
+      "direction": "output",
+      "width": 1,
+      "description": "SD 卡时钟输出。"
+    },
+    {
+      "name": "sd_clk_100m",
+      "direction": "input",
+      "width": 1,
+      "description": "SD 基时钟，SDC 约束周期 10 ns，文档说明总线时钟为其二分频 50 MHz。"
+    },
+    {
+      "name": "sys_clk_125m",
+      "direction": "input",
+      "width": 1,
+      "description": "系统时钟，SDC 约束周期 8 ns，驱动 SOC、两个 DDR AXI 口与 video_reader。"
+    },
+    {
+      "name": "pll_sys_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "系统 PLL 锁定指示，与 pll_ddr_locked 相与得到 io_asyncResetn。"
+    },
+    {
+      "name": "pll_ddr_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "DDR PLL 锁定指示，参与 io_asyncResetn。"
+    },
+    {
+      "name": "i_clk_27m",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI PLL 组的 27 MHz 时钟输入，接 mipi_tx_top。"
+    },
+    {
+      "name": "int_fb_clk_27m",
+      "direction": "input",
+      "width": 1,
+      "description": "27 MHz 反馈时钟输入端口，顶层未在逻辑中使用。"
+    },
+    {
+      "name": "pll_mipi_refclk_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 参考时钟 PLL 锁定指示，接 mipi_tx_top。"
+    },
+    {
+      "name": "pll_csi_locked",
+      "direction": "input",
+      "width": 1,
+      "description": "CSI PLL 锁定指示，接 mipi_tx_top。"
+    },
+    {
+      "name": "pll_mipi_refclk_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "MIPI 参考时钟 PLL 复位输出，由 mipi_tx_top 驱动。"
+    },
+    {
+      "name": "pll_csi_rstn",
+      "direction": "output",
+      "width": 1,
+      "description": "CSI PLL 复位输出，由 mipi_tx_top 驱动。"
+    },
+    {
+      "name": "pixel_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "像素时钟，SDC 约束周期 53.872 ns，驱动 shape_video_data 读端与 IP 的 clk_pixel。"
+    },
+    {
+      "name": "esc_clk",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY ESC 时钟，SDC 约束周期 66.667 ns。"
+    },
+    {
+      "name": "mipi_refclk_25m",
+      "direction": "input",
+      "width": 1,
+      "description": "MIPI 25 MHz 参考时钟输入，接 mipi_tx_top。"
+    },
+    {
+      "name": "dphy_tx2_WORD_CLKOUT_HS",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX2 字时钟，接 IP 的 clk_byte_HS，SDC 约束周期 6.4 ns。"
+    },
+    {
+      "name": "dphy_tx2_PLL_UNLOCK",
+      "direction": "input",
+      "width": 1,
+      "description": "DPHY TX2 PLL 失锁指示输入。"
+    },
+    {
+      "name": "dphy_tx2_RESET_N",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX2 复位输出（低有效），由 mipi_tx_top 驱动。"
+    },
+    {
+      "name": "dphy_tx2_PLL_SSC_EN",
+      "direction": "output",
+      "width": 1,
+      "description": "DPHY TX2 扩频使能输出。"
+    },
+    {
+      "name": "dphy_tx2_TX_REQUEST_HS",
+      "direction": "output",
+      "width": 1,
+      "description": "时钟通道 HS 发送请求。"
+    },
+    {
+      "name": "dphy_tx2_TX_DATA_HS_LAN0",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 0 的 HS 发送数据。"
+    },
+    {
+      "name": "dphy_tx2_TX_DATA_HS_LAN1",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 1 的 HS 发送数据。"
+    },
+    {
+      "name": "dphy_tx2_TX_DATA_HS_LAN2",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 2 的 HS 发送数据。"
+    },
+    {
+      "name": "dphy_tx2_TX_DATA_HS_LAN3",
+      "direction": "output",
+      "width": 16,
+      "description": "数据通道 3 的 HS 发送数据。"
+    },
+    {
+      "name": "dphy_tx2_TX_WORD_VALID_HS_LAN0",
+      "direction": "output",
+      "width": 1,
+      "description": "数据通道 0 的 HS 字有效。"
+    },
+    {
+      "name": "dphy_tx2_TX_READY_HS_LAN0",
+      "direction": "input",
+      "width": 1,
+      "description": "数据通道 0 的 HS 就绪输入。"
+    },
+    {
+      "name": "dphy_tx2_STOPSTATE_CLK",
+      "direction": "input",
+      "width": 1,
+      "description": "时钟通道 STOPSTATE 状态输入。"
+    },
+    {
+      "name": "ddr_inst_RDATA_0",
+      "direction": "input",
+      "width": 512,
+      "description": "DDR 硬核端口 0 的读数据，512 位。"
+    },
+    {
+      "name": "ddr_inst_WDATA_0",
+      "direction": "output",
+      "width": 512,
+      "description": "DDR 硬核端口 0 的写数据，512 位。"
+    },
+    {
+      "name": "ddr_inst_ARADDR_0",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 端口 0 读地址，33 位。"
+    },
+    {
+      "name": "ddr_inst_ARADDR_1",
+      "direction": "output",
+      "width": 33,
+      "description": "DDR 端口 1 读地址，33 位，由 OWN_P1 仲裁选择 SOC 或 video_reader。"
+    },
+    {
+      "name": "ddr_inst_ARSIZE_1",
+      "direction": "output",
+      "width": 3,
+      "description": "DDR 端口 1 读突发大小，文档说明板上验证值为 3'b110（64 字节）。"
+    },
+    {
+      "name": "ddr_inst_ARLEN_1",
+      "direction": "output",
+      "width": 8,
+      "description": "DDR 端口 1 读突发长度，文档说明由 video_reader 按行需求动态驱动。"
+    },
+    {
+      "name": "system_uart_0_io_rxd",
+      "direction": "input",
+      "width": 1,
+      "description": "SOC UART 接收输入，文档说明板载串口为 115200 8N1。"
+    },
+    {
+      "name": "system_uart_0_io_txd",
+      "direction": "output",
+      "width": 1,
+      "description": "SOC UART 发送输出。"
+    },
+    {
+      "name": "jtag_inst1_TCK",
+      "direction": "input",
+      "width": 1,
+      "description": "JTAG 时钟输入，SDC 中对应约束被注释掉。"
+    },
+    {
+      "name": "jtag_inst1_TDO",
+      "direction": "output",
+      "width": 1,
+      "description": "JTAG 数据输出。"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "HACT",
+      "default": "16'd1280",
+      "description": "mipi_tx_top 行有效像素数，top_demo 例化时固定为 1280。"
+    },
+    {
+      "name": "VACT",
+      "default": "14'd720",
+      "description": "mipi_tx_top 场有效行数，top_demo 例化时固定为 720。"
+    },
+    {
+      "name": "HSP",
+      "default": "12'd40",
+      "description": "行同步像素数，top_demo 例化时固定为 40。"
+    },
+    {
+      "name": "HBP",
+      "default": "12'd220",
+      "description": "行后肩像素数，top_demo 例化时固定为 220。"
+    },
+    {
+      "name": "HFP",
+      "default": "12'd112",
+      "description": "行前肩像素数，top_demo 例化时固定为 112。"
+    },
+    {
+      "name": "VSP",
+      "default": "12'd5",
+      "description": "场同步行数，top_demo 例化时固定为 5。"
+    },
+    {
+      "name": "VBP",
+      "default": "12'd20",
+      "description": "场后肩行数，top_demo 例化时固定为 20。"
+    },
+    {
+      "name": "VFP",
+      "default": "12'd5",
+      "description": "场前肩行数，top_demo 例化时固定为 5。"
+    },
+    {
+      "name": "NUM_DATA_LANE",
+      "default": "4",
+      "description": "数据通道数，top_demo 例化时固定为 4；文档称实际为 2 lane D-PHY。"
+    },
+    {
+      "name": "PIXEL_BIT",
+      "default": "16",
+      "description": "像素位宽参数，top_demo 例化时未覆盖。"
+    },
+    {
+      "name": "PACK_BIT",
+      "default": "64",
+      "description": "打包位宽参数，top_demo 例化时未覆盖。"
+    },
+    {
+      "name": "DATATYPE",
+      "default": "6'h1E",
+      "description": "CSI-2 数据类型，注释标为 YUV422 8bit，top_demo 例化时固定为 0x1E。"
+    }
+  ],
+  "id": "sd-ddr-csi2"
+}

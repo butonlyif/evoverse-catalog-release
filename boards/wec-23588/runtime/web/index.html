@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>研智 enabled by EvoVerse · WED-23588</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <div class="brand">
+        <img src="yanzhi.png" alt="研智科技" /> enabled by
+        <b>Evo<span>Verse</span></b>
+      </div>
+      <nav>
+        <button data-to="home">概览</button><button data-to="board">板卡</button
+        ><button data-to="soc">RK3588</button
+        ><button data-to="apps">应用</button
+        ><button data-to="system">系统</button>
+      </nav>
+      <strong id="status">连接中</strong>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="hero card">
+        <div>
+          <small>DEVICE RUNTIME　/　01</small>
+          <h1>WED-23588</h1>
+          <p>Rockchip RK3588 · 八核异构处理器</p>
+          <div class="spec">4 × A76　 4 × A55　 3 核 NPU</div>
+          <button class="blue" data-to="board">探索板卡　↗</button
+          ><button data-to="soc">芯片详情　›</button>
+        </div>
+        <div id="heroBoard"></div>
+      </div>
+      <div class="row">
+        <h2>运行概览</h2>
+        <small id="time"></small>
+      </div>
+      <div id="stats"></div>
+      <div id="quick"></div>
+    </section>
+    <section id="board" hidden>
+      <div class="row">
+        <h2>板卡器件</h2>
+        <button id="zoom">放大 / 还原</button>
+      </div>
+      <div class="split">
+        <div class="card scroll" id="largeBoard"></div>
+        <div class="card">
+          <small>硬件详情</small>
+          <h2 id="part"></h2>
+          <p id="partInfo"></p>
+          <div id="related"></div>
+          <button data-to="soc">查看 RK3588　›</button>
+        </div>
+      </div>
+      <p>
+        功能布局示意 · Catalog 型号未经实板逐颗核对，PHY 和 eMMC
+        以系统识别为准。 位置不代表 PCB 坐标。选择器件查看 Catalog
+        型号，接口活动仅代表相关链路。
+      </p>
+      <div id="parts"></div>
+    </section>
+    <section id="soc" hidden>
+      <div class="row">
+        <h2>RK3588 内部模块</h2>
+        <small>功能分区示意</small>
+      </div>
+      <div id="flow" class="card" hidden>
+        <div class="row">
+          <b id="flowName"></b><button class="red" id="endRun">停止</button>
+        </div>
+        <div id="track"></div>
+        <small
+          >箭头表示应用声明的方向，动画表示进程正在运行。橙框表示捕获到设备句柄，蓝色表示全板负载非零。</small
+        >
+        <p id="inference"></p>
+        <div id="io"></div>
+        <p id="deviceEvidence"></p>
+        <small id="peaks"></small>
+        <div id="flowError"></div>
+      </div>
+      <div class="card die" id="die"></div>
+      <p>
+        点击模块查看读数来源。NPU
+        总负载可能滞留，优先参考各核。链路连接不代表正在处理任务。
+      </p>
+      <div id="details" class="card"></div>
+    </section>
+    <section id="apps" hidden>
+      <div class="row">
+        <h2>板上应用</h2>
+        <div id="categories"></div>
+        <input id="filterApps" placeholder="按名称或模块筛选" />
+      </div>
+      <div class="card">
+        <div class="row"><b id="message"></b><small id="access"></small></div>
+
+        <div id="auth">
+          <input
+            type="password"
+            id="token"
+            placeholder="本次会话控制令牌"
+            autocomplete="off"
+          /><button id="preview">开始预览</button>
+        </div>
+        <img id="frame" hidden alt="应用当前画面" /><small id="notice"></small>
+        <div id="list"></div>
+        <div id="inventory"></div>
+      </div>
+    </section>
+    <section id="system" hidden>
+      <div class="row">
+        <h2>采集明细</h2>
+        <input id="filter" placeholder="筛选名称或来源" />
+      </div>
+      <p id="identity"></p>
+      <div id="table" class="card"></div>
+    </section>
+    <aside class="row">
+      <div>
+        <small>APPLICATIONS</small>
+        <h2 id="summary">板上应用</h2>
+      </div>
+      <button data-to="apps">查看应用　›</button>
+    </aside>
+    <footer>
+      WED-23588　 /　 Device Runtime　 ·　 — 表示暂无有效采样　 ·　
+      温度为已读取的 SoC 与计算核心热区最高值
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "carrier",
+  "summary": "WS-E2 载板 TJ375_RK3588J_EVM：双 BTB 加 SFP+、FMC、SDI 与千兆网",
+  "introduction": "rk3588j-evm 是易灵思 TJ375_RK3588J_EVM 评估底板（board.yaml kind=carrier，composition.mode=carrier，parent_module=ws-e2，display_name 为 TJ375_RK3588J EVM Baseboard，material 1.0.0 / revision V01，status=draft），经 4 个 ADF6-80-03.5-L-4-2-A-TR 板对板连接器承载 WS-E2 核心模组（TJ375 FPGA 加 RK3588）。载板原理图 V01 共 25 页、2026-09-21；载板物料由 2026-12-07 战役从原理图重新生成，生成链全 GENERATED。唯一开发目标是 rk3588（adapter rk3588，器件 Rockchip RK3588，pinout 为 pinout/rk3588.csv 的载板边界视图，platform 为 platforms/rk3588/platform.yaml，environment_requirement REQUIRED，validation_state CONFIRMED）。\n\nBTB 配对（载板侧无位号）：BTB_CONNECTOR_0_1（p23）配对模组 RK3588 BTB U13A/B 加 U14A/B，携带 GPIOB、TYPEC、GPIOL、PCIE20_0-2、HDMI1_TX、HDMI_RX、RK_GMAC1、RK_QSE0-1、RK_I2C、RK_UART、RK_I2S0、USB20_HOST、RK_SDMMC0；BTB_CONNECTOR_2_3（p24）配对模组 TJ375 BTB U9A/B 加 U12A/B，携带 GPIOT、GPIOR、Q1 至 Q3 SERDES 与 RK3588 HDMI0/eDP0 TX 数据对，并在载板侧终接 FMC、SFP、SDI、HS_LVDS、HS_MIPI2 与 eMMC。板上外设按两侧分列：RK3588 侧有调试串口、TF 卡、看门狗、音频、MIPI 摄像头、HDMI、USB、以太网与 PCIe/M.2/SATA；TJ375 侧有 JTAG 调试、工业总线、配置 eMMC、MIPI 与 HS_LVDS、SFP+、SDI 12G、EtherCAT 与 FMCA HPC。\n\n资格边界：interface-coverage.json 是重新播种的缺口清单，10 组接口的 hardware、firmware、rootfs、sysroot 全为 UNVERIFIED、hardwareTest 为 NOT_RUN；板级派生事实以 platforms/rk3588/board-facts.json 为准，其中 dram-device、storage、rootfs-boot 为 BOARD_DERIVED，dram-init、pmic-power、boot-chain、bl31-tee、uboot-config、board-dts 为 VENDOR_PLACEHOLDER，peripheral-facts、avb-secure-boot、licenses 为 UNKNOWN/NOT_RUN。保留的上一战役资产中，固件基线 ws-e2-rk3588j-minimal 为 BUILD_READY（2026-09-24），但 program 与 hardware 均为 NOT_RUN，固件包字节已于 2026-12-13 从仓库退役。载板不携带 hardware PASS 声明。",
+  "features": [
+    "易灵思 TJ375_RK3588J_EVM 底板（原理图 V01，25 页），经 4 个 ADF6 BTB 承载 WS-E2 模组",
+    "BTB 配对：0_1 接模组 RK3588 BTB（U13A/B 加 U14A/B），2_3 接 TJ375 BTB（U9A/B 加 U12A/B）",
+    "RK3588 侧外设：调试串口、TF 卡、ES8388 音频、QSE0/1 摄像头、HDMI、TypeC 与 USB2 HOST、GMAC1 千兆网",
+    "TJ375 侧外设：FT4232HL JTAG、CAN-FD、32GB eMMC、HS_LVDS、SFP+×2、SDI 12G×2、EtherCAT、FMC",
+    "bank 供电：QSE 四角由 P10 选 3V3 或 1V8，2A/2B/2C 为 FMC_VADJ，2E/4D 1.8 V，2D 1.2 V",
+    "12 V 输入加 TPS548A28×2、TPS568230、TPS562211×2、TPS56528 多路 DC/DC，带 SOM_PWR_GOOD 状态网",
+    "保留上一战役资产：BUILD_READY 固件基线 ws-e2-rk3588j-minimal 与 BSP manifest",
+    "资格边界：10 组接口全 UNVERIFIED、hardwareTest NOT_RUN；固件基线未烧录未上板"
+  ],
+  "interfaces": [
+    {
+      "name": "BTB_CONNECTOR_0_1（p23，载板侧无位号）",
+      "direction": "inout",
+      "description": "配对模组 RK3588 BTB U13A/B 加 U14A/B（ADF6-80-03.5-L-4-2-A-TR），携带 RK3588 的 GPIOB、TYPEC、GPIOL、PCIE20_0-2、HDMI1_TX、HDMI_RX、RK_GMAC1、RK_QSE0-1、RK_I2C、RK_UART、RK_I2S0、USB20_HOST、RK_SDMMC0 出板网"
+    },
+    {
+      "name": "BTB_CONNECTOR_2_3（p24，载板侧无位号）",
+      "direction": "inout",
+      "description": "配对模组 TJ375 BTB U9A/B 加 U12A/B（ADF6-80-03.5-L-4-2-A-TR），携带 TJ375 的 GPIOT、GPIOR、Q1 至 Q3 SERDES 与 RK3588 HDMI0/eDP0 TX 数据对；载板侧终接 FMC、SFP、SDI、HS_LVDS、HS_MIPI2 与 eMMC"
+    },
+    {
+      "name": "调试串口（FT232RL-REEL-S U15 加 MAX3232IPWR）",
+      "direction": "inout",
+      "description": "RK3588 UART2 M0 debug 经 BTB 0_1 到 USB-UART 桥；同页还带 RS232 收发器，另有 RS485 与 UART7/8"
+    },
+    {
+      "name": "TF 卡座 J6（LCK-TF-01AH1809-YLG）",
+      "direction": "inout",
+      "description": "RK3588 SDMMC0 经 BTB 到 TF 卡座，含卡检测 DET（p5）"
+    },
+    {
+      "name": "音频编解码 ES8388（U23）",
+      "direction": "inout",
+      "width": 5,
+      "description": "RK3588 I2S0 的 MCLK、LRCK、SCLK、SDI0、SDO0（1.8 V 域）经 BTB 到 ES8388（p6）"
+    },
+    {
+      "name": "MIPI 摄像头端口 QSE0 与 QSE1",
+      "direction": "input",
+      "description": "RK_QSE0/1 端口，含 EN、SCL、SDA、MCLK 控制线（p7）"
+    },
+    {
+      "name": "HDMI 端口 TX0、TX1 与 RX",
+      "direction": "inout",
+      "description": "HDMI0/eDP0 的数据对走 BTB 2_3，HDMI1/eDP1 走 BTB 0_1，另有 HDMI_RX 输入（p8）"
+    },
+    {
+      "name": "USB TypeC0 与 TypeC1（USB3）加 USB2 HOST ×2",
+      "direction": "inout",
+      "description": "TYPEC0/1 OTG 与 USB20_HOST0/1（p9）"
+    },
+    {
+      "name": "千兆以太网（RTL8111HS 加 RJ45）",
+      "direction": "inout",
+      "width": 14,
+      "description": "RK3588 GMAC1 RGMII 14 网（RK_GMAC1_ 前缀，3.3 V 域）经 BTB 0_1 到 RTL8111HS PHY 与 RJ45（p10）"
+    },
+    {
+      "name": "PCIe 网卡以太网（YT6801SH）",
+      "direction": "inout",
+      "description": "YT6801SH 走 PCIe 侧，参考时钟为 25 MHz Y2/Y3（p10）"
+    },
+    {
+      "name": "PCIe / M.2 / SATA（PCIE20_0/1/2 与 PCIE30_PORT0/1）",
+      "direction": "inout",
+      "description": "combo_mux0/1/2 复用 PHY 加 PCIE30（经模组 TJ375 Q0）（p11）"
+    },
+    {
+      "name": "TJ375 JTAG 与调试（FT4232HL-REEL U48）",
+      "direction": "inout",
+      "description": "TJ375 JTAG（TJ_RSICV_ 前缀信号）经 BTB 2_3 到 FT4232HL；含 FT_CRESET_N 与 FT_VQPS_EN（CRESET_N 由载板驱动）以及 FT_UART_TXD0/RXD0（p13）"
+    },
+    {
+      "name": "工业总线 CAN-FD、RS485 与 RS232",
+      "direction": "inout",
+      "description": "TJA1051T/3/1J ×2 与 CMT83085 收发器，TJ375 侧工业总线（p4/p14）"
+    },
+    {
+      "name": "TJ375 配置 eMMC FEMDRW032G-88A19（U61A）",
+      "direction": "inout",
+      "width": 12,
+      "description": "32 GB，载板侧终接 TJ_eMMC_D0-7、CMD、CLKOUT、DATA_STROBE、RSTn（p15）"
+    },
+    {
+      "name": "MIPI 与 HS_LVDS 端口（QSE3、QSE4、HS_LVDS1）",
+      "direction": "inout",
+      "description": "TJ_HS_LVDS0/1（GPIOB 球对）与 TJ_HS_MIPI2（GPIOT 37-47）（p16）"
+    },
+    {
+      "name": "SFP+ ×2（CON8，G72SK210C01）",
+      "direction": "inout",
+      "width": 2,
+      "description": "TJ375 Q1 SERDES：TJ_SFP0/1_RXP/N 与 TXP/N（p17）"
+    },
+    {
+      "name": "SDI 12G ×2",
+      "direction": "inout",
+      "width": 2,
+      "description": "TJ375 Q1 SERDES：TJ_SDI0/1，SMBus 地址 0x2c 与 0x1c（p18）"
+    },
+    {
+      "name": "EtherCAT 从站 LAN9252I/PT",
+      "direction": "inout",
+      "description": "TJ375 侧工业以太网（p19）"
+    },
+    {
+      "name": "FMC HPC（FMCA）",
+      "direction": "inout",
+      "description": "TJ375 Q2/Q3 SERDES：FMCA_DP0-7 加 GBTCLK0/1（p20）"
+    },
+    {
+      "name": "板载辅助器件（看门狗 SGM820B 与 IO 扩展器 XL9555）",
+      "description": "SGM820B-3.0XTDB8G/TR 看门狗（p5）与 XL9555 I2C IO 扩展器（p21 LEVEL SHIFTER 区）"
+    },
+    {
+      "name": "12 V 电源输入与 SOM_PWR_GOOD",
+      "direction": "input",
+      "description": "12V_IN 输入，经 TPS548A28RWWR×2、TPS568230RJER、TPS562211DRLR×2、TPS56528DDAR 多路 DC/DC；SOM_PWR_GOOD 状态网在 p22/p23 共 7 处"
+    },
+    {
+      "name": "供电跳线 P9 与 P10",
+      "description": "P10 选择四角 QSE bank 的 TJ_VCC_QSE 电压（3V3 或 1V8，默认 3V3）；P9 选择 2A/2B/2C 的 FMC_VADJ（NC 时为 1.8 V）"
+    }
+  ],
+  "id": "rk3588j-evm"
+}

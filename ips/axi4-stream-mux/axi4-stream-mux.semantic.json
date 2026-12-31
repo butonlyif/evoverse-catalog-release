@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "两路 8 位 AXI4-Stream 输入的纯组合多路选择器，用一根选择信号切换到单路输出。",
+  "introduction": "这个 IP 把两路 AXI4-Stream 数据流合并成一路输出，由 mux_select 决定当前转发哪一路，典型用途是千兆以太网数据通路里在多个流数据源之间切换。整个模块只有组合逻辑，没有时钟和复位，输出随输入与选择信号立即变化。\n\n实现上有两点必须在集成时注意。数据位宽固定为 8 位，通道数固定为 2，源文件里没有任何 parameter 声明，所以通道数和数据位宽都不可配置；说明文档里提到的参数需要以源码为准，实际不存在。另外反压只传给被选中的那一路：未被选中的通道其 tready 被恒定驱动为 1，它的 TVALID 数据不会被转发到输出，相当于被静默丢弃。\n\n来源是从 TJ180A484_TSE demo 工程提取的 Efinix 原始 RTL（rtl/axi4_st_mux.v，文件头版权为 Efinix Inc.）。条目目录内只有这一个 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "纯组合逻辑实现，无时钟无复位，输出与输入同拍",
+    "两路输入通道，通道 0 为 tdata0/tvalid0/tlast0/tuser0，通道 1 为 tdata1/tvalid1/tlast1/tuser1",
+    "mux_select 为 0 选通道 0，为 1 选通道 1，TDATA/TVALID/TLAST/TUSER 四组信号同步切换",
+    "反压只作用于被选中的通道，未选中通道的 tready 恒为 1",
+    "数据位宽固定 8 位，TUSER 与 TLAST 各 1 位，无参数可配置"
+  ],
+  "interfaces": [
+    {
+      "name": "mux_select",
+      "direction": "input",
+      "width": 1,
+      "description": "通道选择，0 选择通道 0，1 选择通道 1"
+    },
+    {
+      "name": "tdata0",
+      "direction": "input",
+      "width": 8,
+      "description": "通道 0 的 AXI4-Stream 数据"
+    },
+    {
+      "name": "tvalid0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 的数据有效"
+    },
+    {
+      "name": "tlast0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 的包尾标志"
+    },
+    {
+      "name": "tuser0",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 0 的用户边带信号"
+    },
+    {
+      "name": "tready0",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 0 的就绪输出，未选中时恒为 1，选中时等于下游 tready"
+    },
+    {
+      "name": "tdata1",
+      "direction": "input",
+      "width": 8,
+      "description": "通道 1 的 AXI4-Stream 数据"
+    },
+    {
+      "name": "tvalid1",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 1 的数据有效"
+    },
+    {
+      "name": "tlast1",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 1 的包尾标志"
+    },
+    {
+      "name": "tuser1",
+      "direction": "input",
+      "width": 1,
+      "description": "通道 1 的用户边带信号"
+    },
+    {
+      "name": "tready1",
+      "direction": "output",
+      "width": 1,
+      "description": "通道 1 的就绪输出，未选中时恒为 1，选中时等于下游 tready"
+    },
+    {
+      "name": "tdata",
+      "direction": "output",
+      "width": 8,
+      "description": "输出 AXI4-Stream 数据，取自被选中通道"
+    },
+    {
+      "name": "tvalid",
+      "direction": "output",
+      "width": 1,
+      "description": "输出数据有效，取自被选中通道"
+    },
+    {
+      "name": "tlast",
+      "direction": "output",
+      "width": 1,
+      "description": "输出包尾标志，取自被选中通道"
+    },
+    {
+      "name": "tuser",
+      "direction": "output",
+      "width": 1,
+      "description": "输出用户边带信号，取自被选中通道"
+    },
+    {
+      "name": "tready",
+      "direction": "input",
+      "width": 1,
+      "description": "下游就绪输入，只反压被选中的那一路通道"
+    }
+  ],
+  "id": "axi4-stream-mux"
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "jacket",
+  "summary": "TJ375N1156X 开发板 stage0 骨架：PLL 产生 50 MHz，24 位计数驱动 LED 闪烁",
+  "introduction": "stage0 是 EvoVerse SDK 为 tj375n1156x-devkit 独立板（Titanium TJ375N1156X，timing model C4）生成的最小可运行骨架工程：一个 LED 闪烁设计，只占用时钟、复位、LED 三类骨架信号，用于打通工程生成、综合、布局布线、烧录、板上观察的完整链路。目录内文件全部由 SDK 从板卡 pin map 生成，不应手工编辑。\n\n板载 100 MHz 晶振落在 PLLIN 专用引脚 L25（bank TR2，3.3 V），无法直接上 GCLK 网络，因此由 ISF 中的硬核 PLL pll_inst1（PLL_TR2，REFCLK 100 MHz，M=4、N=1、O=2、CLKOUT0_DIV=4，CLKOUT0 以 gclk 方式连到 clk_50m）产生 50 MHz 系统时钟；RTL 端口 clk_50m 带 syn_peri_port = 0，避免 map 把它误判为外部 GPIO。顶层 tj375n1156x_devkit_stage0 内 24 位计数器 cnt 在 clk_50m 上升沿递增，arst_n 为低时清零（RTL 敏感列表只含时钟上升沿，属同步清零），cnt[23] 直接驱动 led_user，50 MHz 下闪烁周期约 0.336 s（约 2.98 Hz）。PLL 的 LOCKED_PIN 为空，RTL 没有 locked 端口。\n\n验证状态：条目内只有 rtl、constraints、工程 XML 与 peri.xml，没有仿真目录，也没有编译产物；md 给出的验收标准是烧录上电后用户 LED 周期性闪烁，LED 不亮时优先核对 bank TR2（3.3 V）与 bank 4B（1.8 V）电平、PLL 锁定与复位极性。",
+  "features": [
+    "最小骨架：RTL 顶层只有 clk_50m、arst_n、led_user 三个端口",
+    "硬核 PLL pll_inst1（PLL_TR2）把 L25 的 100 MHz 参考时钟变成 50 MHz GCLK",
+    "PLL 参数：REFCLK 100 MHz，M=4、N=1、O=2、CLKOUT0_DIV=4，CLKOUT0 以 gclk 连接",
+    "clk_50m 端口带 syn_peri_port = 0，避免 map 把 PLL 输出推断为外部 GPIO",
+    "24 位计数器最高位 cnt[23] 直驱 LED，50 MHz 下闪烁周期约 0.336 s",
+    "电平分区：pll_refclk 为 3.3 V LVCMOS，arst_n 与 led_user 为 1.8 V LVCMOS",
+    "sdc 只声明 create_clock -name clk_50m -period 20.000；arst_n 配 WEAK_PULLUP"
+  ],
+  "interfaces": [
+    {
+      "name": "clk_50m",
+      "direction": "input",
+      "width": 1,
+      "description": "50 MHz 系统时钟，由 ISF 中 pll_inst1 的 CLKOUT0 以 gclk 方式驱动，无外部管脚；RTL 端口带 syn_peri_port = 0；SDC 以 clk_50m 周期 20 ns 约束"
+    },
+    {
+      "name": "arst_n",
+      "direction": "input",
+      "width": 1,
+      "description": "低有效复位，接板上复位按键；管脚 U4，1.8 V LVCMOS，ISF 配 WEAK_PULLUP；RTL 中在 clk_50m 上升沿采样清零计数器"
+    },
+    {
+      "name": "led_user",
+      "direction": "output",
+      "width": 1,
+      "description": "用户 LED 驱动，由计数器最高位 cnt[23] 直接驱动；管脚 N6，1.8 V LVCMOS"
+    },
+    {
+      "name": "pll_refclk",
+      "direction": "input",
+      "width": 1,
+      "description": "PLL 参考时钟输入，接板载 100 MHz 晶振；管脚 L25（bank TR2），3.3 V LVCMOS；由 ISF 的 create_pll_input_clock_gpio 创建，不是 RTL 端口"
+    }
+  ],
+  "id": "stage0"
+}

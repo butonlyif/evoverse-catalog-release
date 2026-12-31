@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "boardId": "ws-e2",
+  "carrierId": "rk3588j-evm",
+  "platformId": "rk3588",
+  "boardRevision": "1",
+  "status": "DRAFT",
+  "minting": {
+    "basis": "Next-generation Firmware Builder identity placeholder (design: awesomsdk docs/superpowers/specs/2026-12-13-next-gen-firmware-builder-design.md section 5.1, catalog batch 1). Fresh component selection is not yet executed; this file flips to MINTED (bspVersion, components, licenses, lockReceipt) only after the minting ritual completes and a verification build returns LOCK_READY. Sources are fetched directly from each component URL by pinned commit — the catalog ships no bundles and no release assets. It never inherits the legacy bsp-source-lock / superproject 7e9ff1f9 identity, and the in-tree legacy boards/ws-e2/carriers/rk3588j-evm/bsp/manifest.json keeps serving the legacy BSP selection flow only."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "WS-E1 核心板：Ti180 SiP、4 路 MIPI D-PHY 与 USB3.2，配 ws-e1-base 载板",
+  "introduction": "ws-e1 是 WS 系列 FPGA 核心板（board.yaml kind=module，composition.mode=module，carriers=[ws-e1-base]，display_name 为 WS-E1 Titanium TJ180A484S Core Module，revision 1，material 1.0.0，status=validated，product_category=module_product）。主器件为 Efinix Titanium Ti180 的 SiP 封装 TJ180A484S（484-FBGA，timing model C4），SiP 内集成 2 Gbit LPDDR4x（x16、1 rank）；开发目标走 efinity adapter，validation_state 为 CONFIRMED。管脚约束归属载板 ws-e1-base，模块自身 pin map 按设计为 0 行，模块级接口以 docs/ws-e1.md 的连接器引脚表为准。\n\n模块原生集成 4 组 MIPI D-PHY 2.5 Gbps 收发（2 TX 加 2 RX，每组 5 对差分：1 时钟加 4 数据）与 USB 3.2 高速串行接口，按 USB PHY 控制器分 4 个变体（MC-00-U00 无 USB、MC-00-U05 FX5 5 Gbps、MC-00-U10 FX10 10 Gbps、MC-00-U20 FX20 20 Gbps），共用同一连接器与 PCB 布局；hardware.yaml 登记的 USB3 控制器为 Infineon CYUSB4014-FCAXI。板载 W25Q256JWPIQ（QSPI 256 Mb）存 FPGA 启动镜像，RJGT05T3 安全芯片保护启动镜像，三路晶振分别提供 50 MHz 主逻辑参考、33.33 MHz DDR 参考与 27 MHz MIPI 参考。模块通过 P1/P2/P3 三个板对板连接器与载板互联，尺寸约 40 mm × 45 mm。\n\n证据源为模块原理图 TJ180A484_MA_260313A2_SCH（版本 A2，sheets 1-16，observed_at 2026-09-27）、Efinity pinout 报告 2026.1.132.1.15、Efinix Ti180 数据手册 v3.6 与 jacket 的 DDR peri.xml；封装闭合审计为 484 球（177 电源、299 信号、2 板级 NC、6 器件 NC）。模块规格文档标注版本 v1.0.0、日期 2026-07-20、状态 released。",
+  "features": [
+    "主器件 Efinix Ti180 SiP TJ180A484S（484-FBGA，C4），内集成 2 Gbit LPDDR4x x16",
+    "4 组 MIPI D-PHY 2.5 Gbps（2 TX 加 2 RX，每组 1 时钟加 4 数据差分对）经 P1 引出",
+    "USB 3.2 高速串行接口按 FX5/FX10/FX20 分 4 个变体（5/10/20 Gbps，U00 无 USB），共用连接器与布局",
+    "P1/P2/P3 板对板连接器共引出 73 个 HVIO 与 124 个 HSIO（62 对）用户 IO",
+    "板载 W25Q256JWPIQ QSPI 256 Mb 启动 Flash、RJGT05T3 安全芯片与 50/33.33/27 MHz 三路晶振",
+    "5 V DC 主供电（峰值 < 3 A，纹波 ≤ 50 mV）经 P3 由载板输入，P5 支持脱离载板独立供电与配置",
+    "SW1 USB 控制器复位、SW2 FPGA 复位、SW3 2 位拨码选启动镜像；D2/D3/D4 三个绿色指示灯",
+    "模块 pin map 按设计为 0 行，管脚约束归属载板 ws-e1-base"
+  ],
+  "interfaces": [
+    {
+      "name": "P1（DF40C-100DP）",
+      "direction": "inout",
+      "description": "板对板连接器：4 组 MIPI D-PHY 2.5 Gbps 4-lane（MIPI0/MIPI2 各含 TX 与 RX，每组 5 对差分）加 32 个 FPGA 用户 IO；另带 VDD33/VDD18/VDD5V/VQPS 电源、CRESET_N、FPGA JTAG、FX10 信号与 CC1/CC2"
+    },
+    {
+      "name": "P2（DF40C-120DP）",
+      "direction": "inout",
+      "description": "板对板连接器：USB PHY 控制器接口（USB3.2 Gen2 RX/TX 差分、USB2.0 DP/DN、USB FS、CC1/CC2、VBUS、FX10 SWD/JTAG 与并行信号）加 42 个 FPGA 用户 IO"
+    },
+    {
+      "name": "P3（DF40C-120DP）",
+      "direction": "inout",
+      "description": "板对板连接器：78 个 FPGA 用户 IO、核心板 5 V 主电源输入、FPGA JTAG（TCK/TMS/TDI/TDO/CRESET_N），以及 VDD33/VDD18/VQPS/VDD11/VDD095/VDD085/VDD06 电源轨"
+    },
+    {
+      "name": "P4（预留）",
+      "description": "20 脚预留连接器；模块文档说明原理图版本 A 不带此连接器"
+    },
+    {
+      "name": "P5（DF40C-20DP）",
+      "direction": "inout",
+      "description": "独立供电与配置口：5 V 输入、FPGA JTAG（TCK/TMS/TDI/TDO/CRESET_N）与 EZ USB 控制器 SWD/JTAG；需专用转接配件接编程器，且 P5 与 P3 不得同时连接其他系统"
+    },
+    {
+      "name": "MIPI0（Efinix MIPI 硬核）",
+      "direction": "inout",
+      "width": 10,
+      "description": "5 对 RX 加 5 对 TX 差分，参考时钟 mipi0_refclk 位于 AA10（27 MHz，来自 U15）"
+    },
+    {
+      "name": "MIPI2（Efinix MIPI 硬核）",
+      "direction": "inout",
+      "width": 10,
+      "description": "5 对 RX 加 5 对 TX 差分，参考时钟 mipi2_refclk 位于 AA15（27 MHz，来自 U15）"
+    },
+    {
+      "name": "板载时钟入口（U13/U14/U15）",
+      "direction": "input",
+      "width": 3,
+      "description": "U13 50 MHz 接 T18 作主逻辑参考时钟，U14 33.33 MHz 接 Y14 作 DDR 参考时钟，U15 27 MHz 输出接 AA10 与 AA15 作 MIPI 参考时钟"
+    },
+    {
+      "name": "FPGA JTAG（fpga-jtag）",
+      "direction": "inout",
+      "width": 4,
+      "description": "TCK/TDI/TMS/TDO，3.3 V 域，经 P1/P3/P5 引出，用于 FPGA 配置与内部软核调试"
+    },
+    {
+      "name": "FX10 JTAG/SWD（fx10-jtag-swd）",
+      "direction": "inout",
+      "description": "USB PHY 控制器 CYUSB4014-FCAXI 的 SWD/JTAG 调试口（FX10_TCK_SWDCLK、FX10_TMS_SWDIO、FX10_TDO、FX10_TDI）"
+    },
+    {
+      "name": "QSPI 配置 Flash（W25Q256JWPIQ）",
+      "direction": "inout",
+      "description": "Winbond QSPI 256 Mb，存放 FPGA 启动镜像；FPGA 主动从 Flash 加载时由 SW3 2 位拨码选择启动镜像（CBSEL）"
+    },
+    {
+      "name": "复位与模式按键（SW1/SW2/SW3）",
+      "direction": "input",
+      "width": 3,
+      "description": "FX_RST(SW1) 为 USB PHY 控制器复位按键，FPGA_RST(SW2) 为 FPGA 复位按键，SW3 为 2 位拨码开关用于启动镜像选择"
+    },
+    {
+      "name": "指示灯（D2/D3/D4）",
+      "direction": "output",
+      "width": 3,
+      "description": "D2 绿色为 EZ USB PHY 控制器指示，D3 绿色为 FPGA 配置完成（CDONE）指示，D4 绿色为用户可控指示（接 FPGA 引脚 AA11）"
+    },
+    {
+      "name": "SiP 内置 LPDDR4x（lpddr-interface）",
+      "direction": "inout",
+      "width": 16,
+      "description": "TJ180A484S（封装 J484D1）SiP 内集成 2 Gbit LPDDR4x，x16、1 rank，作系统内存；jacket demo peri.xml 的 adv_ddr 与之一致（mem_density=2G、data_width=16、physical_rank=1）"
+    },
+    {
+      "name": "5 V 主电源输入",
+      "direction": "input",
+      "description": "核心板工作电压 5 V DC，理论最大电流 < 3 A，期望纹波 ≤ 50 mV；工作时经 P3 由载板系统供电"
+    }
+  ],
+  "id": "ws-e1"
+}

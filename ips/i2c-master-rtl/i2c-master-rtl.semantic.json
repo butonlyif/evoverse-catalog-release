@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "kind": "ip",
+  "summary": "纯 RTL 的 I2C 主控制器，含 Efinix 与 OpenCores 两套实现及摄像头寄存器序列。",
+  "introduction": "这个条目提供两套互不依赖的 I2C 主控制器 RTL，外加一套给摄像头用的寄存器配置序列发生器。Efinix 风格只有 rtl/i2c_master.v，由 Efinity IP Manager 生成，顶层 i2c_master 是一个薄封装，内部带 i2c_controller、主机控制、主机从机控制和从机控制等模块；它靠 mst_read 与 mst_write 选通加命令字节、字节数和从机地址发起一次读写。OpenCores 风格由 i2c_master_top、字节级 i2c_master_byte_ctrl、位级 i2c_master_bit_ctrl 和宏定义 i2c_master_defines 组成，走 Wishbone 寄存器接口。典型用途是 SC850 与 SC535 摄像头传感器的 I2C 初始化，以及 4K MIPI 摄像头的寄存器配置序列。\n\n按源码核对，本条目内的 OpenCores 侧两个顶层不能独立编译：i2c_master_ctrl_top 例化的 i2c_16addr_8data 模块不在本条目目录内（只存在于板载 demo 的 cam_i2c_ctrl 目录），i2c_master_top 用 include 引用的 timescale.v 也不在本条目目录内（只存在于板载 demo 与 mipi-csi-tx-2p5g 物料里）。集成时需要从板载 demo 补齐这两个文件，或只使用 Efinix 风格的 i2c_master。\n\n三个顶层的对外端口合计 46 个，本语义层列出 i2c_master 的 22 个与 i2c_master_top 的 16 个共 38 个；i2c_master_ctrl_top 的 8 个端口未列，其中 6 个 SCL 与 SDA 端口直接连到 i2c_master_top 的同名端口，clk 与 rst_n 就是同一组时钟和复位。来源是 MIPI_RX_sc850 与 TJ180J484_CSI_4k_2370Ma 两个 demo 工程。条目目录内只有 RTL 与中英文说明，没有 testbench、约束或编译报告，因此本条目自身不带独立验证证据。",
+  "features": [
+    "Efinix 风格 i2c_master 是薄封装，内部固定从机地址 84、快速模式关闭、主机模式、数据位宽 16、时钟频率 50、尖峰滤波 2 拍",
+    "Efinix 风格用 mst_read 与 mst_write 选通发起传输，由两个完成标志回报结果",
+    "Efinix 风格的 SCL 与 SDA 都拆成输出值和输出使能两个端口，由外部三态缓冲驱动总线",
+    "OpenCores 风格 i2c_master_top 用 3 位 Wishbone 地址访问预分频、控制、发送、接收、命令与状态寄存器，并给出应答和中断输出",
+    "OpenCores 风格分字节级与位级两层，位级按 4 位命令宏（空操作、起始、停止、写、读）推进",
+    "OpenCores 风格的 SCL 与 SDA 输出值恒为 0，靠低有效的 padoen 打开驱动",
+    "i2c_master_reg_rom 每条 25 位：高 16 位是寄存器地址，中间 8 位是配置数据，最低 1 位是读写标志",
+    "i2c_master_reg_set 用五状态机按 ROM 顺序逐条发起写或读，收到 rd_done 或 wr_done 后 ROM 地址加一"
+  ],
+  "interfaces": [
+    {
+      "name": "clk",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的工作时钟"
+    },
+    {
+      "name": "rst",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的复位，内部控制器注释标为同步复位"
+    },
+    {
+      "name": "mst_scl_in",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的 SCL 线输入"
+    },
+    {
+      "name": "mst_sda_in",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的 SDA 线输入"
+    },
+    {
+      "name": "mst_scl_out",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的 SCL 输出值"
+    },
+    {
+      "name": "mst_sda_out",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的 SDA 输出值"
+    },
+    {
+      "name": "mst_scl_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的 SCL 输出使能"
+    },
+    {
+      "name": "mst_sda_oe",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的 SDA 输出使能"
+    },
+    {
+      "name": "i2c_busy",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的总线忙标志"
+    },
+    {
+      "name": "i2c_soft_rst",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的 I2C 软复位"
+    },
+    {
+      "name": "i2c_rxak",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的应答接收标志"
+    },
+    {
+      "name": "i2c_arb_lost",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的仲裁丢失标志"
+    },
+    {
+      "name": "i2c_arb_lost_clr",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的仲裁丢失清除"
+    },
+    {
+      "name": "i2c_slave_addr",
+      "direction": "input",
+      "width": 8,
+      "description": "i2c_master 的从机地址输入"
+    },
+    {
+      "name": "mst_command_byte",
+      "direction": "input",
+      "width": 8,
+      "description": "i2c_master 的命令字节"
+    },
+    {
+      "name": "mst_num_bytes",
+      "direction": "input",
+      "width": 8,
+      "description": "i2c_master 的本次读写字节数"
+    },
+    {
+      "name": "mst_read",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的读选通"
+    },
+    {
+      "name": "mst_write",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master 的写选通"
+    },
+    {
+      "name": "mst_write_done",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的写完成标志"
+    },
+    {
+      "name": "mst_data_out_valid",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master 的读出数据有效标志"
+    },
+    {
+      "name": "mst_data_out",
+      "direction": "output",
+      "width": 16,
+      "description": "i2c_master 的读出数据，封装内固定 16 位"
+    },
+    {
+      "name": "mst_din",
+      "direction": "input",
+      "width": 16,
+      "description": "i2c_master 的写入数据，封装内固定 16 位"
+    },
+    {
+      "name": "wb_clk_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的 Wishbone 主时钟"
+    },
+    {
+      "name": "wb_rst_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的同步高有效复位"
+    },
+    {
+      "name": "arst_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的异步低有效复位"
+    },
+    {
+      "name": "wb_adr_i",
+      "direction": "input",
+      "width": 3,
+      "description": "i2c_master_top 的寄存器地址低 3 位"
+    },
+    {
+      "name": "wb_dat_i",
+      "direction": "input",
+      "width": 8,
+      "description": "i2c_master_top 的写数据总线"
+    },
+    {
+      "name": "wb_dat_o",
+      "direction": "output",
+      "width": 8,
+      "description": "i2c_master_top 的读数据总线"
+    },
+    {
+      "name": "wb_we_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的写使能"
+    },
+    {
+      "name": "wb_stb_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的选通与核选择信号"
+    },
+    {
+      "name": "wb_ack_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的总线周期应答"
+    },
+    {
+      "name": "wb_inta_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的中断请求输出"
+    },
+    {
+      "name": "scl_pad_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的 SCL 线输入"
+    },
+    {
+      "name": "scl_pad_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的 SCL 输出值，源码注释标明恒为 0"
+    },
+    {
+      "name": "scl_padoen_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的 SCL 输出使能，低有效"
+    },
+    {
+      "name": "sda_pad_i",
+      "direction": "input",
+      "width": 1,
+      "description": "i2c_master_top 的 SDA 线输入"
+    },
+    {
+      "name": "sda_pad_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的 SDA 输出值，源码注释标明恒为 0"
+    },
+    {
+      "name": "sda_padoen_o",
+      "direction": "output",
+      "width": 1,
+      "description": "i2c_master_top 的 SDA 输出使能，低有效"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "CLOCK_FREQ",
+      "default": "100",
+      "description": "Efinix 内部 i2c_controller 与 i2c_master_ctl 的时钟频率配置；i2c_master_ctl 注释标明 2 为 150MHz、1 为 100MHz、0 为 50MHz；顶层 i2c_master 例化时传 50"
+    },
+    {
+      "name": "DATA_BYTE_WIDTH",
+      "default": "32",
+      "description": "Efinix 内部 i2c_controller 与 i2c_master_ctl 的数据位宽，注释标明最大 32；顶层 i2c_master 例化时传 16"
+    },
+    {
+      "name": "I2C_FAST_MODE",
+      "default": "1（i2c_controller）/ 0（i2c_master_ctl）",
+      "description": "快速模式开关，i2c_master_ctl 注释标明 1 为 400kHz、0 为 100kHz；顶层 i2c_master 例化时传 0"
+    },
+    {
+      "name": "SPIKE_FILTER_CYCLE",
+      "default": "2",
+      "description": "Efinix 内部尖峰滤波周期数，注释标明最小为 1"
+    },
+    {
+      "name": "SLAVE_ADDR",
+      "default": "8'h54",
+      "description": "Efinix 内部从机地址；顶层 i2c_master 例化时传 84 即 0x54"
+    },
+    {
+      "name": "I2C_MODE",
+      "default": "MASTER",
+      "description": "Efinix 内部 i2c_controller 的工作模式，顶层 i2c_master 例化时传 MASTER"
+    },
+    {
+      "name": "DATA_LENGTH",
+      "default": "161（i2c_master_ctrl_top）/ 61（i2c_master_reg_set）",
+      "description": "寄存器配置序列的条目数，决定 ROM 深度与 ROM 地址位宽"
+    },
+    {
+      "name": "I2C_REG_ADDR_WIDTH",
+      "default": "16",
+      "description": "摄像头寄存器地址位宽，ROM 高 16 位对应它"
+    },
+    {
+      "name": "I2C_DATA_WIDTH",
+      "default": "8",
+      "description": "摄像头寄存器数据位宽，ROM 中间 8 位对应它"
+    },
+    {
+      "name": "I2C_DEVICE_ADDR",
+      "default": "8'h60（i2c_master_ctrl_top）/ 8'h20（i2c_master_reg_set）",
+      "description": "摄像头 I2C 器件地址，含读写位共 8 位"
+    },
+    {
+      "name": "CLK_DIV",
+      "default": "16'h0020",
+      "description": "i2c_master_ctrl_top 传给下层 i2c_16addr_8data 的时钟分频值"
+    },
+    {
+      "name": "ROM_SIZE",
+      "default": "25",
+      "description": "i2c_master_reg_rom 每条数据的位宽"
+    },
+    {
+      "name": "TOTAL_ROM_DEPTH",
+      "default": "256",
+      "description": "i2c_master_reg_rom 的深度，i2c_master_reg_set 例化时传 DATA_LENGTH"
+    },
+    {
+      "name": "ADDR_WIDTH",
+      "default": "8",
+      "description": "i2c_master_reg_rom 的读地址位宽"
+    }
+  ],
+  "id": "i2c-master-rtl"
+}

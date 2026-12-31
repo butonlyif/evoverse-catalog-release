@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "board",
+  "summary": "WS-E2 异构核心模组：TJ375N1156X 加 RK3588，模组内 PCIe/MIPI/RGMII 直连",
+  "introduction": "ws-e2 是 TJ375 加 RK3588 的异构核心模组（board.yaml kind=module，composition.mode=module，carriers=[rk3588j-evm]，display_name 为 WS-E2 RK3588 (TBS2009 SOM)，material 1.0.0 / revision V01，status=draft，product_category=module_product）。模组原理图权威为 TBS2009_SOM_NOR（深南电路 V1.0，34 页，2026-09-18），载板为 TJ375_RK3588J_EVM（易灵思 Edison V1.0，25 页，2026-09-21）；板级拓扑、接口清单与双端 pinout 由原理图几何读图派生，顶层 soc-major-topology.yaml、hardware.yaml 与 board.yaml 是机器可读权威。开发目标有两个：rk3588（adapter rk3588，Rockchip RK3588，pinout/rk3588.csv，environment_requirement REQUIRED）与 fpga（adapter efinity，Efinix TJ375N1156X Titanium timing model C4，pinout/fpga.csv），两者 validation_state 均为 CONFIRMED。\n\n关键存储与启动（NOR 变体）：GD25LB512MEYIGR（QSPI NOR 512 Mb）作 TJ375 配置源，active-serial x4；FEMDRW128G-88A19（128 GB，HS400 8bit+DS）作 RK3588 启动 eMMC；2 颗 BWMZCX32H2A-64GI-X LPDDR4X（每封装 4 GB 32-bit，U3800 为 CH0 dies A+B、U3801 为 CH1 dies C+D，合计 8 GB / 64-bit 总线，备料 ATL4X8G32M2D-46）；RK806-1 PMIC 负责 RK3588 全域供电并配 RK860-2/RK860-3 核心电；RS2CG5705B 加 Y8100 为 PCIe 时钟发生器（25 MHz 基准）。模组内跨片直连不经 BTB：PCIe 3.0、MIPI CSI0/CSI1 与 GMAC0 RGMII；出板走 4 个 ADF6-80-03.5-L-4-2-A-TR 板对板连接器。\n\n资格边界：本物料由 board-create 战役（2026-12-07）从原理图几何读图全量重新生成，生成链全 GENERATED；Efinity 编译（stage0 jacket）与硬件验证均为 NOT_RUN，本板不携带 compile/hardware PASS 声明。器件级事实已有原理图页级溯源，但板级派生事实仍是 EVB/vendor 占位，逐项状态以 carriers/rk3588j-evm/platforms/rk3588/board-facts.json 为准；另有 7 份器件 datasheet 源（BWMZCX32H、FEMDRW、RK3588、RK806-1、RK860-2、RK860-3、RS2CG5705B）为 UNVERIFIED，BOOT_TESTED 与 BOARD_QUALIFIED 门保持关闭。",
+  "features": [
+    "异构模组：Efinix TJ375N1156X（Titanium，FCBGA1156）加 Rockchip RK3588（FCBGA1088）",
+    "模组内跨片直连不经 BTB：PCIe 3.0、MIPI CSI0/CSI1 与 GMAC0 RGMII",
+    "4 个 ADF6 板对板连接器出板：U13A/B 加 U14A/B 为 RK3588 侧，U9A/B 加 U12A/B 为 TJ375 侧",
+    "存储：GD25LB512MEYIGR QSPI NOR 作 TJ375 配置源，FEMDRW128G-88A19 eMMC 128 GB 作启动",
+    "2 颗 BWMZCX32H2A-64GI-X LPDDR4X（每封装 4 GB 32-bit），合计 8 GB / 64-bit 总线",
+    "RK806-1 PMIC 全域供电加 RK860-2/RK860-3 核心电，RS2CG5705B 加 Y8100 提供 25 MHz PCIe 时钟基准",
+    "stage0 角色：CLK_25MHz@M10 时钟、CRESET_N@F2 复位、TJ_USER_LED0@K1 LED，未编译",
+    "资格边界：Efinity 编译与硬件验证 NOT_RUN，板级派生事实仍为 EVB/vendor 占位，7 份器件 datasheet 未验证"
+  ],
+  "interfaces": [
+    {
+      "name": "BTB U13A/B 加 U14A/B（RK3588 侧，ADF6-80-03.5-L-4-2-A-TR）",
+      "direction": "inout",
+      "description": "RK3588 出板连接器（模组原理图第 32 页），对应载板 BTB_CONNECTOR_0_1：GPIOB、MIPI DPHY、TYPEC0-1、GPIOL、PCIE20_0-2、HDMI1_TX、HDMI_RX、RK_GMAC1（14 网）、RK_QSE0-1、VCCIO、RK_I2C5-6、RK_UART0/2/7/8、RK_I2S0、USB20_HOST0-1、RK_SDMMC0、SARADC、BOOT、RECOVERY、PWRON"
+    },
+    {
+      "name": "BTB U9A/B 加 U12A/B（TJ375 侧，ADF6-80-03.5-L-4-2-A-TR）",
+      "direction": "inout",
+      "description": "TJ375 出板连接器（模组原理图第 33 页），对应载板 BTB_CONNECTOR_2_3：GPIOT、GPIOR 与 Q1 至 Q3 SERDES；RK3588 的 HDMI0/eDP0 TX 数据对（10 对差分）也经此连接器出板"
+    },
+    {
+      "name": "模组内 PCIe 3.0 直连（xc-pcie30-pcie）",
+      "width": 18,
+      "description": "RK3588 PCIE30 PORT0（lane0/1）加 PORT1（lane2/3）接 TJ375 Q0 SERDES，TX/RX 差分加 REFCLK 对共 18 路，串 220 nF AC 耦合；不经 BTB"
+    },
+    {
+      "name": "模组内 MIPI CSI0 直连（xc-mipi_csi0-camera）",
+      "width": 10,
+      "description": "RK3588 MIPI_CSI0 RX 接收来自 TJ375 MIPI0_TX 的 10 路差分（1 时钟加 4 数据）；不经 BTB"
+    },
+    {
+      "name": "模组内 MIPI CSI1 直连（xc-mipi_csi1-camera）",
+      "width": 10,
+      "description": "RK3588 MIPI_CSI1 RX 接收来自 TJ375 MIPI1_TX 的 10 路差分（1 时钟加 4 数据）；不经 BTB"
+    },
+    {
+      "name": "模组内 GMAC0 RGMII 直连（xc-gmac0-ethernet）",
+      "width": 12,
+      "description": "RK3588 GMAC0 的 12 网（TXCLK、RXCLK、TXEN、TXD0-3、RXD0-3、RXDV_CRS）接 TJ375 bank 4B；不经 BTB"
+    },
+    {
+      "name": "GD25LB512MEYIGR QSPI NOR",
+      "direction": "inout",
+      "description": "512 Mb QSPI NOR，作 TJ375 配置源，active-serial x4（FPGA_CDI0-3/SS/CCK，模组原理图第 21 页文字层验证）"
+    },
+    {
+      "name": "BWMZCX32H2A-64GI-X LPDDR4X ×2",
+      "direction": "inout",
+      "width": 64,
+      "description": "RK3588 DRAM：每封装 4 GB 32-bit，U3800 为 CH0（dies A+B）、U3801 为 CH1（dies C+D），合计 8 GB / 64-bit 总线；备料型号 ATL4X8G32M2D-46"
+    },
+    {
+      "name": "FEMDRW128G-88A19 eMMC",
+      "direction": "inout",
+      "description": "RK3588 启动 eMMC，128 GB、HS400、8bit 加 DS（模组原理图第 16 页）"
+    },
+    {
+      "name": "RS2CG5705B 加 Y8100 PCIe 时钟发生器",
+      "direction": "input",
+      "description": "TSSOP20 封装（模组原理图第 19 页），25 MHz 基准时钟；板上网络名 PI6C_ 前缀为遗留命名"
+    },
+    {
+      "name": "Y11 25 MHz 振荡器（CLK_25MHz@M10）",
+      "direction": "input",
+      "width": 1,
+      "description": "模组侧振荡器（模组原理图第 22 页），接 TJ375 球 M10，作 stage0 骨架工程的 main_clock 角色"
+    },
+    {
+      "name": "CRESET_N@F2",
+      "direction": "input",
+      "width": 1,
+      "description": "stage0 骨架工程的 reset 角色；该球为 CRESET_N 与 CDONE 复用球"
+    },
+    {
+      "name": "TJ_USER_LED0@K1",
+      "direction": "output",
+      "width": 1,
+      "description": "stage0 骨架工程的 user_led 角色，驱动载板上的用户 LED"
+    },
+    {
+      "name": "RK806-1 PMIC 与 RK860-2/RK860-3",
+      "direction": "input",
+      "description": "RK3588 全域供电（模组原理图第 13 页）加核心 DC/DC（第 14 页 U2300/U2301）"
+    }
+  ],
+  "id": "ws-e2"
+}
